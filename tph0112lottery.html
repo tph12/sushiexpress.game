@@ -1100,6 +1100,69 @@ a.btn{text-decoration:none;display:inline-flex;align-items:center}
 .mb-warn{margin:0;padding:.6rem .8rem;border:1px solid var(--warn);border-radius:10px;background:rgba(255,210,77,.08);color:var(--warn);font-size:.92rem}
 @media (max-width:640px){.qrstrip canvas{width:64px;height:64px}}
 #mbStatus{white-space:pre-line}
+
+/* 大獎神秘化 */
+.slot.mk{font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;font-weight:900}
+.mask-pv{display:flex;gap:6px;flex-wrap:wrap}
+.mask-pv i{width:36px;height:44px;display:grid;place-items:center;font-style:normal;font-weight:900;font-size:1.25rem;color:#e8fdff;text-shadow:0 0 6px var(--cyan);background:rgba(8,6,20,.75);border:1.5px solid rgba(59,232,255,.55);border-radius:9px;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+.pz-c.mys{border-style:dashed;border-color:var(--yellow);background:rgba(255,225,77,.07)}
+.pz-c.mys .pz-nm{color:var(--yellow);text-shadow:0 0 8px rgba(255,225,77,.55)}
+.pz-c.mys .pz-no{background:linear-gradient(135deg,var(--pink),var(--orange));color:#fff}
+.pz-c.mys .pz-nt{color:var(--yellow)}
+.sc-row .sc-mys{grid-column:1/-1;font-size:.85rem;color:var(--yellow)}
+
+.filters{flex:none;align-content:flex-start}
+.filters .fchip{flex-direction:row;align-items:center;min-height:34px;padding:.2rem .85rem;border-radius:999px;background:transparent;font-size:.9rem;gap:0}
+.filters .fchip[aria-pressed="true"]{background:var(--cyan);border-color:var(--cyan);color:#04202a;font-weight:700;box-shadow:none}
+.sheet input[type="date"]{width:100%;min-width:0;padding:.5rem .6rem;color:var(--ink);background:rgba(5,3,14,.55);border:1px solid var(--line);border-radius:10px;font:inherit;color-scheme:dark}
+.sheet input[type="date"]:focus{border-color:var(--cyan);outline:none;box-shadow:0 0 10px rgba(59,232,255,.35)}
+.r-who .r-el{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:3px}
+.r-who .r-el .r-hl{font-size:.8rem;color:var(--ink-dim)}
+.sheet .r-who input.r-date{width:auto;min-width:0;padding:.15rem .4rem;font-size:.85rem;border-radius:8px}
+.r-who .pill{display:inline-block;padding:0 .6em;border-radius:999px;font-size:.78rem;border:1px solid var(--line);color:var(--ink-dim)}
+.r-who .pill.ok{border-color:var(--ok);color:var(--ok);background:rgba(125,255,176,.1)}
+.r-who .pill.no{border-color:var(--bad);color:#ffd0dc;background:rgba(255,122,156,.18)}
+.r-who .pill.un{border-color:var(--warn);color:var(--warn)}
+
+/* ---------- 活動結束：確認視窗＋片尾 ---------- */
+.fin-dlg{position:fixed;inset:0;z-index:190;display:grid;place-items:center;padding:16px;background:rgba(5,3,14,.84)}
+.fin-box{width:min(520px,100%);display:flex;flex-direction:column;gap:12px;padding:clamp(18px,3vw,28px);border:2px solid var(--bad);border-radius:18px;background:rgba(14,9,36,.98);box-shadow:0 0 18px rgba(255,122,156,.4);text-align:center}
+.fin-step{margin:0;font-size:.85rem;letter-spacing:.3em;color:var(--bad)}
+.fin-box h2{margin:0;font-size:clamp(1.5rem,4vw,2.1rem);color:#fff;text-shadow:0 0 10px rgba(255,122,156,.6)}
+.fin-p{margin:0;color:var(--ink-dim);line-height:1.7;white-space:pre-line}
+.fin-act{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.fin-act .btn{min-width:7.5em;min-height:46px}
+.fin-holdw{display:flex;justify-content:center}
+.fin-hold{position:relative;overflow:hidden;width:100%;min-height:62px;padding:.5rem 1rem;border:2px solid var(--bad);border-radius:14px;background:rgba(255,122,156,.08);color:#fff;font-weight:900;font-size:1.15rem;letter-spacing:.06em;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none}
+.fin-hold i{position:absolute;inset:0;width:0;background:linear-gradient(90deg,rgba(255,122,156,.55),rgba(255,61,139,.85));pointer-events:none}
+.fin-hold span{position:relative}
+.fin-hold.on{box-shadow:0 0 18px rgba(255,122,156,.6)}
+.fin{position:fixed;inset:0;z-index:200;background:#04010d;overflow:hidden;color:#fff}
+.fin[hidden]{display:none}
+.fin canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.fin-flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+.fin-black{position:absolute;inset:0;background:#000;opacity:1;pointer-events:none;transition:opacity 1.4s ease}
+.fin-black.off{opacity:0}
+.fin-txt{position:absolute;inset:0;display:grid;place-items:center;text-align:center;pointer-events:none;padding:0 4vw}
+.f-main,.f-credit{grid-area:1/1;display:flex;flex-direction:column;align-items:center;gap:clamp(8px,2vh,22px);transition:opacity 1s ease,transform 1s ease}
+.f-main{transform:translateY(-4vh)}
+.f-main.gone{opacity:0;transform:translateY(-12vh)}
+.f-eye{margin:0;font-size:clamp(.9rem,1.6vw,1.4rem);letter-spacing:.5em;color:var(--yellow);text-shadow:0 0 10px rgba(255,225,77,.7);opacity:0;transition:opacity 1s}
+.f-title{margin:0;font-family:var(--inF,var(--font-display));font-weight:var(--inW,900);font-size:clamp(3.4rem,13vw,11rem);line-height:1.05;letter-spacing:.08em;color:#fff;-webkit-text-stroke:max(3px,.04em) var(--pink);paint-order:stroke fill;text-shadow:0 0 14px var(--pink),0 0 40px var(--pink),0 0 90px rgba(255,61,139,.6);opacity:0;transform:scale(.6);transition:opacity .9s ease,transform 1.1s cubic-bezier(.2,1.5,.4,1)}
+.f-sub{margin:0;font-family:var(--inF,var(--font-display));font-weight:var(--inW,900);font-size:clamp(1.5rem,4.6vw,3.6rem);letter-spacing:.14em;color:#fff;-webkit-text-stroke:max(2px,.035em) var(--cyan);paint-order:stroke fill;text-shadow:0 0 12px var(--cyan),0 0 32px rgba(59,232,255,.6);opacity:0;transform:translateY(24px);transition:opacity .9s ease,transform .9s ease}
+.f-wish{margin:0;font-size:clamp(1.1rem,3vw,2.3rem);font-weight:700;letter-spacing:.18em;color:#fff3c2;text-shadow:0 0 10px rgba(255,225,77,.8),0 0 28px rgba(255,200,60,.5);opacity:0;transform:translateY(18px);transition:opacity .9s ease,transform .9s ease}
+.fin.s-eye .f-eye,.fin.s-title .f-title,.fin.s-sub .f-sub,.fin.s-wish .f-wish{opacity:1;transform:none}
+.f-credit{opacity:0;gap:clamp(10px,2.4vh,26px)}
+.fin.s-credit .f-credit{opacity:1}
+.f-credit:before,.f-credit:after{content:"";width:min(46vw,520px);height:2px;background:linear-gradient(90deg,transparent,#ffd24d,transparent);box-shadow:0 0 12px rgba(255,210,77,.8);opacity:.9}
+.cl{margin:0;opacity:0;transform:translateY(18px);transition:opacity 1s ease,transform 1s ease;text-align:center;overflow-wrap:anywhere;text-wrap:balance}
+.cl.on{opacity:1;transform:none}
+.cl.s{font-size:clamp(1rem,2.4vw,1.9rem);letter-spacing:.3em;color:#ffe9a8;text-shadow:0 0 10px rgba(255,210,77,.6)}
+.cl.b{font-family:var(--inF,var(--font-display));font-weight:var(--inW,900);font-size:clamp(2rem,6.4vw,5.4rem);letter-spacing:.1em;line-height:1.15;color:#fff;-webkit-text-stroke:max(2px,.03em) #ffb938;paint-order:stroke fill;text-shadow:0 0 12px rgba(255,185,56,.9),0 0 36px rgba(255,160,40,.55)}
+.fin-bar{position:absolute;left:0;right:0;bottom:calc(86px + env(safe-area-inset-bottom,0px));display:flex;gap:10px;justify-content:center;flex-wrap:wrap;opacity:0;transition:opacity 1s ease}
+.fin-bar.on{opacity:1}
+.fin-bar[hidden]{display:none}
+@media (prefers-reduced-motion:reduce){.f-title,.f-sub,.f-wish,.cl{transition:opacity .4s ease;transform:none}}
 </style>
 </head>
 <body>
@@ -1241,6 +1304,38 @@ a.btn{text-decoration:none;display:inline-flex;align-items:center}
     <p class="rates-f">中獎率＝該店已中獎人數 ÷ 該店名單人數，同一人中多次只算一次。按 Esc 或點空白處關閉。</p>
   </div>
 </div>
+<div class="fin-dlg" id="finDlg" hidden role="dialog" aria-modal="true" aria-labelledby="finDlgT">
+  <div class="fin-box">
+    <p class="fin-step" id="finStep"></p>
+    <h2 id="finDlgT"></h2>
+    <p class="fin-p" id="finDlgP"></p>
+    <div class="fin-holdw" id="finHoldW" hidden>
+      <button type="button" class="fin-hold" id="finHold" aria-describedby="finDlgP"><i id="finHoldFill"></i><span id="finHoldTxt">按住 2 秒，確認結束活動</span></button>
+    </div>
+    <div class="fin-act">
+      <button class="btn" id="finNo" type="button">先不要</button>
+      <button class="btn danger" id="finYes" type="button">繼續</button>
+    </div>
+  </div>
+</div>
+<div class="fin" id="fin" hidden aria-hidden="true">
+  <canvas id="finCv"></canvas>
+  <div class="fin-flash" id="finFlash"></div>
+  <div class="fin-txt">
+    <div class="f-main" id="finMain">
+      <p class="f-eye" id="finEye"></p>
+      <h1 class="f-title" id="finT"></h1>
+      <p class="f-sub" id="finS"></p>
+      <p class="f-wish" id="finW"></p>
+    </div>
+    <div class="f-credit" id="finC"></div>
+  </div>
+  <div class="fin-bar" id="finBar" hidden>
+    <button class="btn" id="finAgain" type="button">再看一次</button>
+    <button class="btn primary" id="finBack" type="button">返回抽獎畫面（Esc）</button>
+  </div>
+  <div class="fin-black" id="finBlack"></div>
+</div>
 <div class="pzv" id="pzv" hidden role="dialog" aria-modal="true" aria-labelledby="pzvT">
   <div class="pzv-card">
     <div class="rates-h"><h2 id="pzvT">獎品一覽表</h2><div class="row"><button class="btn" id="pzvEdit" type="button">調整</button><button class="btn" id="pzvX" type="button">關閉</button></div></div>
@@ -1314,6 +1409,7 @@ a.btn{text-decoration:none;display:inline-flex;align-items:center}
     <button class="btn" id="btnFs" type="button">全螢幕</button>
     <button class="btn" id="btnPrizes" type="button">設定</button>
     <button class="btn primary" id="btnRoster" type="button">名單</button>
+    <button class="btn danger" id="btnEnd" type="button" title="活動全部結束後再按（要確認兩次）">活動結束</button>
   </header>
   <div class="mqrow" id="mqrow" hidden><div class="mq" id="mq" hidden role="marquee" aria-label="跑馬燈"><div class="mq-track" id="mqTrack"><span class="mq-t" id="mqT"></span></div></div></div>
   <div class="stats" id="stats" hidden>
@@ -1396,22 +1492,35 @@ a.btn{text-decoration:none;display:inline-flex;align-items:center}
 
   <section class="panel" data-panel="roster" role="tabpanel" aria-labelledby="tab-roster">
     <p class="note" id="rosterState"></p>
+  <details class="grp" open id="grpElig">
+    <summary><h3>抽獎資格（以到職日判斷）</h3></summary>
+    <div class="grp-b">
+      <div class="pf-row">
+        <div class="fld"><label for="elCut">資格日期（含當天）</label><input id="elCut" type="date"></div>
+        <div class="fld"><label for="elDir">到職日在資格日期</label><select id="elDir"><option value="b">以前（含當天）才有資格</option><option value="a">以後（含當天）才有資格</option></select></div>
+      </div>
+      <label class="chk" for="elEnf"><input type="checkbox" id="elEnf"> 不符合資格的人，輸入編號時擋下（不能中獎）</label>
+      <p class="note" id="elSum" role="status"></p>
+      <p class="note">手機登入後會顯示到職日與「符合／不符合」；不符合資格的人仍可登入手機查看畫面。沒填到職日的人視為符合。</p>
+    </div>
+  </details>
   <details class="grp" open>
     <summary><h3>新增人員</h3></summary>
     <div class="grp-b">
     <form id="addPerson" class="pf" autocomplete="off">
       <div class="pf-row">
+        <div class="fld"><label for="pStore">單位名稱（店別）</label><input id="pStore" type="text" list="storeList" placeholder="例如 台北信義店"></div>
         <div class="fld"><label for="pId">員工編號</label><input id="pId" type="text" inputmode="numeric" maxlength="6" placeholder="6 位數"></div>
-        <div class="fld"><label for="pStore">店別</label><input id="pStore" type="text" list="storeList" placeholder="例如 台北信義店"></div>
         <div class="fld"><label for="pName">姓名</label><input id="pName" type="text" placeholder="姓名"></div>
-        <div class="fld"><label for="pRank">職級</label><select id="pRank"><option value="">未填</option><option>店經理</option><option>店副理</option><option>主任</option><option>中工</option><option>正職</option><option>兼職</option></select></div>
+        <div class="fld"><label for="pHire">到職日期</label><input id="pHire" type="date"></div>
+        <div class="fld"><label for="pRank">職稱</label><select id="pRank"><option value="">未填</option><option>店經理</option><option>店副理</option><option>主任</option><option>中工</option><option>正職</option><option>兼職</option></select></div>
       </div>
       <div class="row">
         <button class="btn primary" id="pSubmit" type="submit">新增</button>
         <button class="btn" id="pClear" type="button">清空</button>
       </div>
       <div class="addmsg" id="addMsg" role="status" aria-live="polite"></div>
-      <p class="note">可以連續新增，不會動到舊名單。店別會保留，同一家店只要輸入編號和姓名，按 Enter 送出。</p>
+      <p class="note">可以連續新增，不會動到舊名單。單位名稱會保留，同一家店只要輸入編號和姓名，按 Enter 送出。沒填到職日的人視為符合抽獎資格。</p>
     </form>
     <datalist id="storeList"></datalist>
     </div>
@@ -1419,31 +1528,32 @@ a.btn{text-decoration:none;display:inline-flex;align-items:center}
   <details class="grp" id="grpImport">
     <summary><h3>批次匯入</h3></summary>
     <div class="grp-b">
-    <p class="note">每列一人：員工編號（6 位數）、店別、姓名，最後可以再加一欄職級（店經理、店副理、主任、中工、正職、兼職，可不填）。從 Excel 選取欄位、複製後貼在下方即可。預設是加入現有名單，不會清掉舊的人。</p>
+    <p class="note">每列一人，<b>欄位順序固定是：單位名稱、員工編號（6 位數）、姓名、到職日期、職稱</b>。從 Excel 選取這五欄、複製後貼在下方即可（第一列是標題也沒關係）。到職日期可以寫 2026/10/1、2026-10-01、2026年10月1日，或民國 115/10/01。預設是加入現有名單，不會清掉舊的人。</p>
     <label class="lbl" for="rosterText">貼上名單</label>
-    <textarea id="rosterText" rows="6" spellcheck="false" placeholder="100237&#9;台北信義店&#9;陳怡君&#9;店經理&#10;100418&#9;台中西屯店&#9;林志豪&#9;中工"></textarea>
+    <textarea id="rosterText" rows="6" spellcheck="false" placeholder="台北信義店&#9;100237&#9;陳怡君&#9;2024/03/15&#9;店經理&#10;台中西屯店&#9;100418&#9;林志豪&#9;2026/11/03&#9;中工"></textarea>
     <div class="row">
       <button class="btn" id="pickFile" type="button">選擇 CSV／TXT 檔…</button>
       <input type="file" id="rosterFile" accept=".csv,.tsv,.txt,text/csv,text/plain" hidden>
-      <label class="chk" for="swapCols"><input type="checkbox" id="swapCols"> 第二欄是姓名、第三欄是店別</label>
+      <label class="chk" for="swapCols" hidden><input type="checkbox" id="swapCols"></label>
     </div>
     <div class="preview" id="rosterPreview" aria-live="polite"></div>
     <div class="row">
       <button class="btn primary" id="mergeRoster" type="button" disabled>加入現有名單</button>
       <button class="btn danger" id="replaceRoster" type="button" disabled>整份取代</button>
     </div>
-    <p class="note">編號已經在名單裡的人，會更新店別與姓名。中獎紀錄不受影響。</p>
+    <p class="note">編號已經在名單裡的人，會更新單位名稱、姓名、到職日期與職稱。中獎紀錄不受影響。</p>
     </div>
   </details>
   <details class="grp" open>
     <summary><h3>目前名單</h3></summary>
     <div class="grp-b">
     <label class="sr" for="rSearch">搜尋名單</label>
-    <input id="rSearch" type="search" placeholder="搜尋編號、店別或姓名">
+    <input id="rSearch" type="search" placeholder="搜尋編號、單位、姓名或到職日">
     <div class="filters" role="group" aria-label="篩選">
       <button class="fchip" type="button" data-f="all" aria-pressed="true">全部</button>
       <button class="fchip" type="button" data-f="todo" aria-pressed="false">未中獎</button>
       <button class="fchip" type="button" data-f="won" aria-pressed="false">已中獎</button>
+      <button class="fchip" type="button" data-f="inelig" aria-pressed="false">不符合資格</button>
     </div>
     <p class="note" id="rCount"></p>
     <ul class="rlist" id="rList"></ul>
@@ -1486,6 +1596,12 @@ a.btn{text-decoration:none;display:inline-flex;align-items:center}
       </select>
       <label class="chk" for="revCount"><input type="checkbox" id="revCount"> 揭曉前倒數 3、2、1</label>
       <label class="chk" for="revGrand"><input type="checkbox" id="revGrand"> 頭獎使用專屬動畫（金色布幕開啟、金幣與彩帶，最華麗）</label>
+      <p class="note" style="margin-top:6px">保持神秘感：三獎、二獎、頭獎輸入員編時，數字格子不顯示數字。</p>
+      <label class="chk" for="revMaskOn"><input type="checkbox" id="revMaskOn"> 三獎、二獎、頭獎輸入員編時遮住數字（其他獎項照常顯示）</label>
+      <div class="fld"><label for="revMaskTxt">遮罩文字（最多 6 個字，輸入第 1 碼顯示第 1 個字，以此類推；不足的用＊補）</label><input type="text" id="revMaskTxt" autocomplete="off" placeholder="＊＊＊＊＊＊"></div>
+      <div class="mask-pv" id="revMaskPv" aria-hidden="true"></div>
+      <div class="row"><button class="btn" id="revMaskStar" type="button">改回米字號　＊＊＊＊＊＊</button></div>
+      <label class="chk" for="revHide"><input type="checkbox" id="revHide"> 輸入完 6 碼後也先不顯示得主，按 Enter 才一次揭曉得主與獎品</label>
       <div class="row"><button class="btn" id="revPreview" type="button">預覽三獎／二獎揭曉</button><button class="btn primary" id="grandPreview" type="button">預覽頭獎動畫</button></div>
     </div>
     </div>
@@ -1826,6 +1942,26 @@ a.btn{text-decoration:none;display:inline-flex;align-items:center}
   </section>
 
   <section class="panel" data-panel="records" role="tabpanel" aria-labelledby="tab-records" hidden>
+  <details class="grp" open id="grpFinale">
+    <summary><h3>活動結束與片尾</h3></summary>
+    <div class="grp-b">
+    <p class="note">活動全部結束後，按右上角的「活動結束」（要確認兩次，避免誤按）。大螢幕會播放約 30 秒的煙火片尾動畫，並有音樂與音效；所有手機會顯示「活動圓滿結束」。</p>
+    <div class="pf-row">
+      <div class="fld"><label for="finTitle">主標題</label><input id="finTitle" type="text" maxlength="14"></div>
+      <div class="fld"><label for="finSub">副標題</label><input id="finSub" type="text" maxlength="24"></div>
+      <div class="fld"><label for="finWish">祝福語</label><input id="finWish" type="text" maxlength="30"></div>
+    </div>
+    <label class="lbl" for="finCredit">片尾文字（一行一段，會依序出現；中間的行會放大，可自行修改）</label>
+    <textarea id="finCredit" rows="4" maxlength="120" spellcheck="false"></textarea>
+    <label class="chk" for="finMusic"><input type="checkbox" id="finMusic"> 片尾播放音樂（煙火音效一律會有，音量在「動畫」分頁調整）</label>
+    <div class="row">
+      <button class="btn" id="finPrev" type="button">預覽片尾（不通知手機）</button>
+      <button class="btn" id="finDef" type="button">文字改回預設</button>
+      <button class="btn" id="finReset" type="button">取消「活動已結束」狀態</button>
+    </div>
+    <p class="note" id="finState" role="status"></p>
+    </div>
+  </details>
   <details class="grp" open>
     <summary><h3>中獎紀錄與下載</h3></summary>
     <div class="grp-b">
@@ -2258,31 +2394,94 @@ function lotParsePrizes(text,defStore){
 }
 var LOT_RANKS=['店經理','店副理','主任','中工','正職','兼職'];
 function lotRank(c){
-  var m={'店經理':'店經理','經理':'店經理','店副理':'店副理','副理':'店副理','主任':'主任','中工':'中工','正職':'正職','全職':'正職','兼職':'兼職','工讀':'兼職'};
+  var m={'店經理':'店經理','店長':'店經理','經理':'店經理','店副理':'店副理','副店長':'店副理','副理':'店副理','主任':'主任','中工':'中工','正職':'正職','全職':'正職','兼職':'兼職','工讀':'兼職','工讀生':'兼職'};
   return Object.prototype.hasOwnProperty.call(m,c)?m[c]:'';
 }
-function lotParse(text,swap){
+/* ---------- 到職日：什麼寫法都收（2026/10/1、2026-10-01、2026年10月1日、民國 115/10/01、20261001、Excel 日期序號） ---------- */
+function lotYmd(y,m,d){
+  y=+y;m=+m;d=+d;
+  if(!(y>=1900&&y<=2100&&m>=1&&m<=12&&d>=1&&d<=31)) return '';
+  var t=new Date(Date.UTC(y,m-1,d));
+  if(t.getUTCFullYear()!==y||t.getUTCMonth()!==m-1||t.getUTCDate()!==d) return '';
+  return y+'-'+(m<10?'0':'')+m+'-'+(d<10?'0':'')+d;
+}
+function lotDate(v){
+  var q=String(v==null?'':v).trim(),m;
+  if(!q) return '';
+  q=q.replace(/[０-９]/g,function(ch){return String.fromCharCode(ch.charCodeAt(0)-65248);});
+  var roc=/^民國/.test(q);q=q.replace(/^民國\s*/,'');
+  q=q.replace(/[T\s]+\d{1,2}:\d{2}(:\d{2})?(\.\d+)?\s*(Z|[AP]M)?$/i,'').trim();
+  q=q.replace(/[年月]/g,'/').replace(/[日號号]$/,'').trim();
+  if((m=/^(\d{2,4})[\/\-.](\d{1,2})[\/\-.](\d{1,2})$/.exec(q))){
+    if(m[1].length===4) return lotYmd(m[1],m[2],m[3]);
+    if(m[1].length===3||roc) return lotYmd(+m[1]+1911,m[2],m[3]);
+    return '';
+  }
+  if((m=/^(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{4})$/.exec(q))) return lotYmd(m[3],m[1],m[2]);
+  if((m=/^(\d{4})(\d{2})(\d{2})$/.exec(q))) return lotYmd(m[1],m[2],m[3]);
+  if((m=/^(\d{3})(\d{2})(\d{2})$/.exec(q))) return lotYmd(+m[1]+1911,m[2],m[3]);
+  if(/^\d{5}(\.\d+)?$/.test(q)){
+    var n=Math.floor(parseFloat(q));
+    if(n>=30000&&n<=70000){var t=new Date(Date.UTC(1899,11,30)+n*86400000);return lotYmd(t.getUTCFullYear(),t.getUTCMonth()+1,t.getUTCDate());}
+  }
+  return '';
+}
+function lotFmt(iso,pad){
+  var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(iso||'');if(!m) return '';
+  return m[1]+'/'+(pad?m[2]:+m[2])+'/'+(pad?m[3]:+m[3]);
+}
+/* ---------- 抽獎資格：以到職日判斷（沒填到職日的人視為符合） ---------- */
+function normElig(e){
+  e=(e&&typeof e==='object')?e:{};
+  return {cut:/^\d{4}-\d{2}-\d{2}$/.test(e.cut||'')?e.cut:'2026-10-01',dir:e.dir==='a'?'a':'b',enforce:e.enforce!==false};
+}
+function eligCfg(){var g=window.__lotElig;return (g&&g())||normElig();}   /* S 在主程式裡面，由主程式提供 */
+function eligOf(r){
+  if(!r||!r.hire) return -1;
+  var c=eligCfg();
+  return (c.dir==='a'?r.hire>=c.cut:r.hire<=c.cut)?1:0;
+}
+function eligRule(){var c=eligCfg();return lotFmt(c.cut)+'（含當天）'+(c.dir==='a'?'以後':'以前')+'到職者享有抽獎資格';}
+function lotParse(text){
   var lines=String(text).replace(/^\uFEFF/,'').split(/\r\n|\n|\r/);
-  var rows=[],seen={},dupes=0,skipped=0,first=true;
+  var rows=[],seen={},dupes=0,skipped=0,first=true,badDate=0,noDate=0;
   lines.forEach(function(line){
     if(!line.trim()) return;
-    var cells=lotSplit(line),idx=-1,i;
+    var cells=lotSplit(line).map(function(c){return String(c==null?'':c).trim();}),idx=-1,i;
     for(i=0;i<cells.length;i++){ if(/^\d{6}$/.test(cells[i])){idx=i;break;} }
     if(idx<0){ if(!first) skipped++; first=false; return; }
     first=false;
-    var rest=cells.filter(function(c,j){return j!==idx&&c!=='';});
-    var rank='',ri=-1;
-    rest.forEach(function(c,j){if(ri<0&&lotRank(c)){ri=j;}});
-    if(ri>=0){rank=lotRank(rest[ri]);rest.splice(ri,1);}
-    var store='',name='';
-    if(rest.length===1){ name=rest[0]; }
-    else if(rest.length>=2){ store=swap?rest[1]:rest[0]; name=swap?rest[0]:rest[1]; }
-    var id=cells[idx];
+    var id=cells[idx],store='',name='',hire='',title='';
+    if(idx===1){
+      /* 標準順序：單位名稱、員工編號、姓名、到職日期、職稱 */
+      store=cells[0]||'';name=cells[2]||'';
+      var c3=cells[3]||'',c4=cells[4]||'',d3=lotDate(c3);
+      if(d3){hire=d3;title=c4;}
+      else if(c3&&!c4&&lotRank(c3)){title=c3;noDate++;}      /* 舊格式：單位、編號、姓名、職級 */
+      else{
+        if(c3) badDate++; else noDate++;
+        title=c4;
+      }
+    }else{
+      /* 順序不同的舊資料：6 碼編號以外，找得到的日期、職稱先挑出來，剩下依序當單位、姓名 */
+      var rest=cells.filter(function(c,j){return j!==idx&&c!=='';}),di=-1,ti=-1;
+      rest.forEach(function(c,j){
+        if(di<0&&lotDate(c)){di=j;}
+        else if(ti<0&&lotRank(c)){ti=j;}
+      });
+      if(di>=0){hire=lotDate(rest[di]);}else noDate++;
+      var rm=[];if(di>=0)rm.push(di);if(ti>=0){title=rest[ti];rm.push(ti);}
+      rest=rest.filter(function(c,j){return rm.indexOf(j)<0;});
+      if(rest.length===1) name=rest[0];
+      else if(rest.length>=2){store=rest[0];name=rest[1];}
+    }
     if(Object.prototype.hasOwnProperty.call(seen,id)){ dupes++; return; }
     seen[id]=1;
-    rows.push({id:id,store:store,name:name,rank:rank});
+    var rk=lotRank(title),row={id:id,store:store,name:name,rank:rk,hire:hire};
+    if(!rk&&title) row.title=Array.from(title).slice(0,12).join('');
+    rows.push(row);
   });
-  return {rows:rows,dupes:dupes,skipped:skipped};
+  return {rows:rows,dupes:dupes,skipped:skipped,badDate:badDate,noDate:noDate};
 }
 </script>
 
@@ -2487,7 +2686,13 @@ function samplePrizes(){
   });
 }
 function defaultSecrets(){return [{id:uid(),code:'520520',label:'傑安經理加碼',level:2,quota:1,style:'fireworks'}];}
-function defaultReveal(){return {style:'fireworks',level:0,countdown:true,grand:true};}
+function defaultFinale(){return {title:'謝謝大家',sub:'尾牙之夜　圓滿落幕',wish:'新的一年　平安順心・生意興隆',credit:'此次網頁架設由\n迴轉新市店　店經理　蔡博亘\n製作',music:true};}
+function normFinale(f){
+  var d=defaultFinale();f=(f&&typeof f==='object')?f:{};
+  function tx(v,n,df){return typeof v==='string'?v.slice(0,n):df;}
+  return {title:tx(f.title,14,d.title),sub:tx(f.sub,24,d.sub),wish:tx(f.wish,30,d.wish),credit:tx(f.credit,120,d.credit),music:f.music!==false};
+}
+function defaultReveal(){return {style:'fireworks',level:0,countdown:true,grand:true,maskOn:true,maskTxt:'＊＊＊＊＊＊',hide:false};}
 function defaultMusic(){return {on:true,vol:45,show:true,cats:{night:true,event:true,game:true}};}
 var GAME_CHIPS=[['店經理',['店經理']],['店副理/主任',['店副理','主任']],['中工',['中工']],['正職',['正職']],['兼職',['兼職']],['未填職級',['']]];
 function defaultGame(){return {title:'遊戲時間',sub:'各店派代表上台',rules:'1. 每店派一位代表上台\n2. 聽到「開始」才能動作\n3. 時間到立刻停止，以現場裁判為準',sizes:{t:100,s:100,r:100},min:3,sec:0,enter:'arcade',levels:['店經理','店副理/主任','中工'],mode:'all',picked:[],focus:false};}
@@ -2496,11 +2701,16 @@ function bindGame(s){
   Object.defineProperty(s,'game',{get:function(){return s.games[s.gameCur];},enumerable:false,configurable:true});
   return s;
 }
+function sampleHire(i){
+  /* 範例名單：少數幾位是 10/1 之後才到職，方便試看「不符合資格」的畫面（不影響前面幾位常用的測試編號） */
+  if(i<12) return '2024-0'+(1+i%9)+'-1'+(i%9);
+  return (i%5===2)?'2026-11-0'+(1+i%8):'2025-0'+(1+i%9)+'-15';
+}
 function fresh(){
   var ps=samplePrizes();
   TIERS.forEach(function(t){ps.push(tierPrize(t));});
-  return {roster:SAMPLE.map(function(r){return {id:r[0],store:r[1],name:r[2],rank:r[3]||''};}),isSample:true,
-          prizes:ps,current:ps[0].id,winners:[],allowDup:false,calm:false,perf:'auto',reveal:defaultReveal(),mascot:defaultMascot(),enter:'train',intro:true,introTitle:'尾牙之夜',introSub:'爭鮮迴轉壽司',introTitleSize:100,introSubSize:100,introEn:'GOOD FOOD\nGOOD FRIENDS\nGREAT NIGHT!',introTag:'一起吃好料　迎接更棒的未來！',introLogo:'',introSeal:'鮮',introNeon:true,introLen:15,introMode:'once',walkers:12,xfDur:1.5,showClock:true,sfxVol:70,music:defaultMusic(),games:[defaultGame()],gameCur:0,secrets:defaultSecrets(),mq:normMq(),ui:normUi(),credit:{on:true,text:'instagram @tph12_ 製作(⁎⁍̴̛ᴗ⁍̴̛⁎)',size:100},belt:normBelt(),fw:normFw(),showcase:[]};
+  return {roster:SAMPLE.map(function(r,i){return {id:r[0],store:r[1],name:r[2],rank:r[3]||'',hire:sampleHire(i)};}),isSample:true,
+          prizes:ps,current:ps[0].id,winners:[],allowDup:false,calm:false,perf:'auto',reveal:defaultReveal(),mascot:defaultMascot(),enter:'train',intro:true,introTitle:'尾牙之夜',introSub:'爭鮮迴轉壽司',introTitleSize:100,introSubSize:100,introEn:'GOOD FOOD\nGOOD FRIENDS\nGREAT NIGHT!',introTag:'一起吃好料　迎接更棒的未來！',introLogo:'',introSeal:'鮮',introNeon:true,introLen:15,introMode:'once',walkers:12,xfDur:1.5,showClock:true,sfxVol:70,music:defaultMusic(),games:[defaultGame()],gameCur:0,secrets:defaultSecrets(),mq:normMq(),ui:normUi(),credit:{on:true,text:'instagram @tph12_ 製作(⁎⁍̴̛ᴗ⁍̴̛⁎)',size:100},belt:normBelt(),fw:normFw(),showcase:[],elig:normElig(),finale:normFinale(),ended:false};
 }
 function normGame(g){
   var df=defaultGame();g=g&&typeof g==='object'?g:{};
@@ -2545,7 +2755,8 @@ function normalize(s){
   s.secrets.forEach(function(x){if(!styleOk(x.style)) x.style='fireworks';});
   if(['auto','smooth','fancy'].indexOf(s.perf)<0) s.perf='auto';
   var rv=s.reveal&&typeof s.reveal==='object'?s.reveal:defaultReveal();
-  s.reveal={style:styleOk(rv.style)?rv.style:'fireworks',level:[0,1,2,3].indexOf(parseInt(rv.level,10))>=0?parseInt(rv.level,10):0,countdown:rv.countdown!==false,grand:rv.grand!==false};
+  s.reveal={style:styleOk(rv.style)?rv.style:'fireworks',level:[0,1,2,3].indexOf(parseInt(rv.level,10))>=0?parseInt(rv.level,10):0,countdown:rv.countdown!==false,grand:rv.grand!==false,
+    maskOn:rv.maskOn!==false,maskTxt:(typeof rv.maskTxt==='string')?Array.from(rv.maskTxt).slice(0,6).join(''):'＊＊＊＊＊＊',hide:!!rv.hide};
   var mc=s.mascot&&typeof s.mascot==='object'?s.mascot:{};
   s.mascot={freq:['rare','often','off'].indexOf(mc.freq)>=0?mc.freq:'rare',builtin:mc.builtin!==false,
     imgs:Array.isArray(mc.imgs)?mc.imgs.filter(function(u){return typeof u==='string'&&u.indexOf('data:image/')===0;}).slice(0,4):[]};
@@ -2554,6 +2765,11 @@ function normalize(s){
   s.introTitle=(typeof s.introTitle==='string'&&s.introTitle.trim())?s.introTitle.slice(0,16):'尾牙之夜';
   s.introSub=typeof s.introSub==='string'?s.introSub.slice(0,24):'爭鮮迴轉壽司';
   var wk=parseInt(s.walkers,10);s.walkers=(wk>=0&&wk<=30)?wk:12;
+  s.elig=normElig(s.elig);s.finale=normFinale(s.finale);s.ended=!!s.ended;
+  s.roster.forEach(function(r){
+    r.hire=(typeof r.hire==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(r.hire))?r.hire:'';
+    if(r.title&&typeof r.title!=='string') delete r.title;
+  });
   s.mq=normMq(s.mq);s.ui=normUi(s.ui);s.belt=normBelt(s.belt);s.fw=normFw(s.fw);s.showcase=normShowcase(s.showcase);
   var mu=s.music&&typeof s.music==='object'?s.music:{};var mv=parseInt(mu.vol,10);
   var mc=mu.cats&&typeof mu.cats==='object'?mu.cats:null,allOff=(mu.builtin===false);
@@ -2605,6 +2821,7 @@ function load(){
   return bindGame(fresh());
 }
 var S=load();
+window.__lotElig=function(){return S.elig;};
 var byId=new Map();
 function reindex(){byId=new Map();S.roster.forEach(function(r){byId.set(r.id,r);});}
 reindex();
@@ -2656,6 +2873,7 @@ function evaluate(){
   if(typed.length<6) return {kind:'typing'};
   var person=byId.get(typed);
   if(!person) return {kind:'miss'};
+  if(eligOf(person)===0&&eligCfg().enforce) return {kind:'inelig',person:person};
   var prior=S.winners.find(function(w){return w.id===typed;});
   if(prior&&!S.allowDup) return {kind:'dup',person:person,prior:prior};
   if(winnersOf(p.id).length>=p.quota) return {kind:'full',person:person};
@@ -2748,7 +2966,7 @@ function sizeBelt(){
 }
 var OV={on:false};
 (function(){
-  var els=['xfx','grand','bonus'].map(function(i){return $(i);});
+  var els=['xfx','grand','bonus','fin'].map(function(i){return $(i);});
   function upd(){var on=els.some(function(e){return e&&!e.hidden;});OV.on=on;document.documentElement.classList.toggle('ov-on',on);}
   if(window.MutationObserver){var mo=new MutationObserver(upd);els.forEach(function(e){if(e) mo.observe(e,{attributes:true,attributeFilter:['hidden']});});}
 })();
@@ -3083,6 +3301,19 @@ function scBump(id,delta){
   x.qty=Math.max(0,Math.min(9999,x.qty+delta));scChanged();
 }
 function scRemove(id){S.showcase=S.showcase.filter(function(x){return x.id!==id;});scChanged();}
+/* 獎品名稱和三獎／二獎／頭獎的獎品相同，而且還沒有人抽中 → 一覽表只顯示「神秘大獎」 */
+function scTierOf(x){
+  var nm=((x&&x.name)||'').trim();if(!nm) return '';
+  var ps=S.prizes.filter(function(p){return (p.name||'').trim()===nm;});
+  if(!ps.length||ps.some(function(p){return !p.tier;})) return '';
+  return ps[0].tier;
+}
+function scHidden(x){
+  var k=scTierOf(x);if(!k) return '';
+  var nm=x.name.trim();
+  var drawn=S.winners.some(function(w){var p=prizeById(w.pid);return p&&p.tier&&(p.name||'').trim()===nm;});
+  return drawn?'':k;
+}
 function renderShowcaseView(){
   var v=$('pzv');if(!v||v.hidden) return;
   var g=$('pzvGrid'),by=scDrawnMap(),t=scTotals();
@@ -3090,10 +3321,11 @@ function renderShowcaseView(){
   $('pzvSum').textContent=t.n?('共 '+t.n+' 種獎品，合計 '+t.q+' 份'):'';
   if(!t.n) g.append(el('p','pzv-empty','還沒有獎品。按右上角「調整」新增，或到「設定 › 獎項」一鍵帶入各店獎項。'));
   S.showcase.forEach(function(x,i){
-    var c=el('div','pz-c');
-    c.append(el('span','pz-no',String(i+1)),el('div','pz-nm',x.name));
+    var hk=scHidden(x),c=el('div','pz-c'+(hk?' mys':''));
+    c.append(el('span','pz-no',String(i+1)),el('div','pz-nm',hk?(tierLabel(hk)+'・神秘大獎'):x.name));
     var q=el('div','pz-q');q.append(el('b',null,'× '+x.qty),el('span',null,'份'));c.append(q);
-    if(x.note) c.append(el('div','pz-nt',x.note));
+    if(hk) c.append(el('div','pz-nt','抽出得主後才會揭曉獎品'));
+    else if(x.note) c.append(el('div','pz-nt',x.note));
     var dn=Math.min(by[x.name.trim()]||0,x.qty);
     if(dn>0&&x.qty>0){
       var pr=el('div','pz-pr'),b=document.createElement('i');b.style.setProperty('--p',(dn/x.qty).toFixed(3));pr.append(b);
@@ -3101,7 +3333,7 @@ function renderShowcaseView(){
     }
     if(pzEdit){
       var ctl=el('div','pz-ctl');
-      function mk(txt,label,fn,cls){var b=el('button','btn'+(cls?' '+cls:''),txt);b.type='button';b.setAttribute('aria-label',label+'：'+x.name);b.addEventListener('click',fn);ctl.append(b);}
+      function mk(txt,label,fn,cls){var b=el('button','btn'+(cls?' '+cls:''),txt);b.type='button';b.setAttribute('aria-label',label+'：'+(hk?tierLabel(hk)+'神秘大獎':x.name));b.addEventListener('click',fn);ctl.append(b);}
       mk('−','減少一份',function(){scBump(x.id,-1);});
       mk('+','增加一份',function(){scBump(x.id,1);});
       mk('刪除','刪除',function(){scRemove(x.id);},'danger');
@@ -3136,7 +3368,10 @@ function renderShowcaseRows(){
     mk('↑','上移',function(){scMove(x.id,-1);},'',i===0);
     mk('↓','下移',function(){scMove(x.id,1);},'',i===S.showcase.length-1);
     mk('刪除','刪除這一項',function(){scRemove(x.id);},'danger');
-    r.append(a,q,n,b);box.append(r);
+    r.append(a,q,n,b);
+    var hk2=scHidden(x);
+    if(hk2) r.append(el('span','sc-mys','大螢幕與手機只會顯示「'+tierLabel(hk2)+'・神秘大獎」，有人抽中後才公開獎品名'));
+    box.append(r);
   });
   var arm=(armedDel==='sc:clear');
   var cb=$('scClear');cb.textContent=arm?'再按一次，清空全部':'清空';cb.classList.toggle('armed',arm);cb.disabled=!S.showcase.length;
@@ -3182,7 +3417,8 @@ function render(){
   }
 
   Array.prototype.forEach.call($('slots').querySelectorAll('.slot'),function(s,i){
-    s.textContent=typed.charAt(i);
+    s.textContent=i<typed.length?(idMasked(p)?maskTxtArr()[i]:typed.charAt(i)):'';
+    s.classList.toggle('mk',i<typed.length&&idMasked(p));
     s.classList.toggle('filled',i<typed.length);
     s.classList.toggle('cur',i===typed.length&&typed.length<6);
   });
@@ -3191,12 +3427,43 @@ function render(){
   renderLedger(p);
 }
 
+/* ---------- 大獎神秘化：輸入員編時遮住數字、得主可選擇按 Enter 才揭曉 ---------- */
+function maskTxtArr(){
+  var a=Array.from((S.reveal&&S.reveal.maskTxt)||'').slice(0,6);
+  while(a.length<6) a.push('＊');
+  return a;
+}
+function idMasked(p){return !!(p&&p.tier&&S.reveal&&S.reveal.maskOn!==false);}
+function idHidden(p){return !!(p&&p.tier&&S.reveal&&S.reveal.hide);}
 function renderResult(ev,p){
   var r=$('result'),st=$('status');
   function say(txt,tone){st.textContent=txt;st.setAttribute('data-tone',tone||'');}
   var key=ev.kind+':'+(ev.person?ev.person.id:'')+(ev.kind==='won'?':'+lastWin.n:'');
   var changed=key!==lastKey;lastKey=key;
   r.textContent='';r.className='result';
+
+  if(ev.person&&ev.kind!=='won'&&idHidden(p)){      /* 大獎：輸入完 6 碼也先不顯示得主 */
+    r.classList.add('empty','mys');
+    var hd=el('div','dish-big');
+    hd.innerHTML='<svg viewBox="0 0 80 48" aria-hidden="true"><use href="#d'+idleDish+'"/></svg>';
+    if(ev.kind==='ok'){
+      r.append(hd,el('p','empty-t','神秘得主已就緒'),el('p','empty-s','按 Enter，一次揭曉得主與獎品'));
+      say('核對無誤後按 Enter，開獎揭曉','ok');
+    }else if(ev.kind==='inelig'){
+      r.classList.add('blocked');
+      r.append(hd,el('p','empty-t','無法記錄'),el('p','empty-s','這個員編不符合抽獎資格，請重新輸入'));
+      say('不符合抽獎資格（到職日 '+lotFmt(ev.person.hire,1)+'）。'+eligRule(),'warn');
+    }else if(ev.kind==='dup'){
+      r.classList.add('blocked');
+      r.append(hd,el('p','empty-t','無法記錄'),el('p','empty-s','這個員編已經中過獎，請重新輸入'));
+      say('已中過「'+plainById(ev.prior.pid)+'」，不能重複中獎','warn');
+    }else{
+      r.classList.add('blocked');
+      r.append(hd,el('p','empty-t','無法記錄'),el('p','empty-s','這個獎項的名額已滿'));
+      say('「'+shownName(p)+'」名額已滿（'+p.quota+'／'+p.quota+'），請切換獎品或調高數量','warn');
+    }
+    return;
+  }
 
   if(ev.person){
     var tag='';
@@ -3206,6 +3473,11 @@ function renderResult(ev,p){
     }else if(ev.kind==='ok'){
       tag=shownName(p)+'・待確認';
       say(p.tier?'核對無誤後按 Enter，開獎揭曉獎品':'核對無誤後按 Enter 記錄中獎','ok');
+      if(eligOf(ev.person)===0) say('注意：到職日 '+lotFmt(ev.person.hire,1)+'，不符合抽獎資格（已設定為仍可記錄）','warn');
+    }else if(ev.kind==='inelig'){
+      tag='不符合抽獎資格';
+      say('到職日 '+lotFmt(ev.person.hire,1)+'，不符合抽獎資格。'+eligRule(),'warn');
+      r.classList.add('blocked');
     }else if(ev.kind==='dup'){
       tag='無法記錄';
       say('已中過「'+plainById(ev.prior.pid)+'」，不能重複中獎','warn');
@@ -3228,7 +3500,7 @@ function renderResult(ev,p){
     dish.innerHTML='<svg viewBox="0 0 80 48" aria-hidden="true"><use href="#d'+idleDish+'"/></svg>';
     r.append(dish);
     if(ev.kind==='miss'){
-      r.append(el('p','empty-t','查無員工編號 '+typed),el('p','empty-s','名單裡沒有這個編號。如果是臨時加入的人，請到「名單」分頁新增。'));
+      r.append(el('p','empty-t','查無員工編號'+(idMasked(p)?'':' '+typed)),el('p','empty-s','名單裡沒有這個編號。如果是臨時加入的人，請到「名單」分頁新增。'));
       say('查無此員工編號','bad');
     }else{
       r.append(el('p','empty-t','到底是誰會得獎呢(⁎⁍̴̛ᴗ⁍̴̛⁎)'));
@@ -4881,6 +5153,7 @@ function fillAnim(){
   $('xfDur').value=S.xfDur;$('xfDurVal').textContent=S.xfDur.toFixed(1);
   $('beltSize').value=S.belt.size;$('beltSizeVal').textContent=S.belt.size;
   $('beltSpeed').value=S.belt.speed;$('beltSpeedVal').textContent=S.belt.speed;
+  if(typeof FIN!=='undefined'&&FIN&&FIN.fill) FIN.fill();
   $('fwOn').checked=S.fw.on;$('fwFreq').value=S.fw.freq;$('fwStyle').value=S.fw.style;
   var sel=$('enterStyle');
   if(!sel.options.length) ENTERS.forEach(function(o){var op=document.createElement('option');op.value=o[0];op.textContent=o[1];sel.append(op);});
@@ -5365,6 +5638,7 @@ function renderPrizes(){
   fillStyle($('revStyle'),S.reveal.style);
   $('revLevel').value=String(S.reveal.level);
   $('revCount').checked=!!S.reveal.countdown;$('revGrand').checked=S.reveal.grand!==false;
+  $('revMaskOn').checked=S.reveal.maskOn!==false;$('revHide').checked=!!S.reveal.hide;$('revMaskTxt').value=S.reveal.maskTxt;renderMaskPv();
   $('showClock').checked=S.showClock!==false;
   $('clockPos').value=S.ui.clockPos;$('uiWinners').checked=S.ui.showWinners;$('uiProgress').checked=S.ui.showProgress;$('uiRates').checked=S.ui.showRates;
   $('creditOn').checked=S.credit.on;$('creditText').value=S.credit.text;$('creditSize').value=S.credit.size;$('creditSizeVal').textContent=S.credit.size;
@@ -5426,7 +5700,7 @@ function parseBackup(txt){
   if(!o||!Array.isArray(o.roster)||!Array.isArray(o.prizes)) return null;
   var seen={},roster=[];
   o.roster.forEach(function(r){
-    if(r&&/^\d{6}$/.test(String(r.id))&&!seen[r.id]){seen[r.id]=1;roster.push({id:String(r.id),store:String(r.store||''),name:String(r.name||''),rank:(typeof r.rank==='string'&&LOT_RANKS.indexOf(r.rank)>=0)?r.rank:''});}
+    if(r&&/^\d{6}$/.test(String(r.id))&&!seen[r.id]){seen[r.id]=1;var nr={id:String(r.id),store:String(r.store||''),name:String(r.name||''),rank:(typeof r.rank==='string'&&LOT_RANKS.indexOf(r.rank)>=0)?r.rank:'',hire:(typeof r.hire==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(r.hire))?r.hire:''};if(typeof r.title==='string'&&r.title) nr.title=r.title.slice(0,12);roster.push(nr);}
   });
   var prizes=o.prizes.filter(function(p){return p&&p.id&&typeof p.name==='string';}).map(function(p){
     return {id:String(p.id),name:p.name,quota:parseInt(p.quota,10)||1,group:typeof p.group==='string'?p.group:undefined,tier:typeof p.tier==='string'?p.tier:undefined,sample:!!p.sample};
@@ -5440,7 +5714,7 @@ function parseBackup(txt){
     return {id:String(x.id||uid()),code:String(x.code),label:String(x.label||'加碼'),level:Math.max(1,Math.min(3,parseInt(x.level,10)||2)),quota:Math.max(0,parseInt(x.quota,10)||0)};
   }):undefined;
   var st={roster:roster,isSample:!!o.isSample,prizes:prizes,current:String(o.current||''),winners:winners,allowDup:!!o.allowDup,calm:!!o.calm,secrets:secrets};
-  ['perf','reveal','mascot','enter','intro','introTitle','introSub','introTitleSize','introSubSize','introEn','introTag','introLogo','introSeal','introNeon','introSnd','introCurtain','introVoice','introFont','introLen','introMode','walkers','xfDur','music','games','gameCur','game','credit','ui','showClock','sfxVol','mq','belt','fw','showcase'].forEach(function(k){if(o[k]!==undefined) st[k]=o[k];});
+  ['perf','reveal','mascot','enter','intro','introTitle','introSub','introTitleSize','introSubSize','introEn','introTag','introLogo','introSeal','introNeon','introSnd','introCurtain','introVoice','introFont','introLen','introMode','walkers','xfDur','music','games','gameCur','game','credit','ui','showClock','sfxVol','mq','belt','fw','showcase','elig','finale','ended'].forEach(function(k){if(o[k]!==undefined) st[k]=o[k];});
   return normalize(st);
 }
 var armedRestore=false;
@@ -5483,20 +5757,22 @@ function showAddMsg(text,tone,action){
     b.addEventListener('click',action.fn);box.append(b);
   }
 }
-function commitPerson(id,store,name,rank,isUpdate){
+function commitPerson(id,store,name,rank,isUpdate,hire){
   var cleared=dropSample();
   var old=byId.get(id);
-  if(old){old.store=store;old.name=name;old.rank=rank;}else S.roster.push({id:id,store:store,name:name,rank:rank});
+  hire=hire||'';
+  if(old){old.store=store;old.name=name;old.rank=rank;old.hire=hire;if(rank) delete old.title;}else S.roster.push({id:id,store:store,name:name,rank:rank,hire:hire});
   reindex();save();
+  if(typeof MOB!=='undefined'&&MOB&&MOB.profile) MOB.profile(id);
   editingId=null;$('pId').readOnly=false;$('pSubmit').textContent='新增';
-  $('pId').value='';$('pName').value='';$('pRank').value=rank;
-  showAddMsg((isUpdate?'已更新 ':'已新增 ')+id+'　'+(store||'未填店別')+'　'+name+(rank?'　'+rank:'')+'（名單共 '+S.roster.length+' 人）'+(cleared?'。範例名單已清除':''),'ok');
+  $('pId').value='';$('pName').value='';$('pHire').value='';$('pRank').value=rank;
+  showAddMsg((isUpdate?'已更新 ':'已新增 ')+id+'　'+(store||'未填單位')+'　'+name+(hire?'　到職 '+lotFmt(hire,1)+(eligOf({hire:hire})===0?'（不符合抽獎資格）':''):'')+(rank?'　'+rank:'')+'（名單共 '+S.roster.length+' 人）'+(cleared?'。範例名單已清除':''),'ok');
   renderRosterPanel();render();$('pId').focus();
 }
 function editPerson(r){
   editingId=r.id;
   $('pId').value=r.id;$('pId').readOnly=true;
-  $('pStore').value=r.store||'';$('pName').value=r.name||'';$('pRank').value=r.rank||'';
+  $('pStore').value=r.store||'';$('pName').value=r.name||'';$('pHire').value=r.hire||'';$('pRank').value=r.rank||'';
   $('pSubmit').textContent='更新';
   showAddMsg('正在修改 '+r.id+'，改好後按「更新」。按「清空」可取消。','warn');
   $('pName').focus();
@@ -5512,6 +5788,7 @@ function removePerson(id){
 function resetPersonForm(clearStore){
   editingId=null;$('pId').readOnly=false;$('pSubmit').textContent='新增';
   $('pId').value='';$('pName').value='';
+  $('pHire').value='';
   if(clearStore){$('pStore').value='';$('pRank').value='';}
   $('addMsg').textContent='';
 }
@@ -5522,7 +5799,33 @@ function renderRosterPanel(){
   var stores={},dl=$('storeList');dl.textContent='';
   S.roster.forEach(function(r){if(r.store)stores[r.store]=1;});
   Object.keys(stores).sort().forEach(function(s){var o=document.createElement('option');o.value=s;dl.append(o);});
+  renderEligPanel();
   renderRosterList();
+}
+function eligCounts(){
+  var ok=0,no=0,un=0;
+  S.roster.forEach(function(r){var e=eligOf(r);if(e===1)ok++;else if(e===0)no++;else un++;});
+  return {ok:ok,no:no,un:un};
+}
+function renderEligPanel(){
+  var c=eligCfg(),k=eligCounts();
+  if($('elCut')!==document.activeElement) $('elCut').value=c.cut;
+  $('elDir').value=c.dir;$('elEnf').checked=c.enforce!==false;
+  $('elSum').textContent='規則：'+eligRule()+'。名單 '+S.roster.length+' 人：符合 '+k.ok+' 人、不符合 '+k.no+' 人、未填到職日 '+k.un+' 人（視為符合）。';
+}
+function setHire(r,v){
+  var iso=(v&&/^\d{4}-\d{2}-\d{2}$/.test(v))?v:'';
+  if((r.hire||'')===iso) return;
+  r.hire=iso;save();
+  if(typeof MOB!=='undefined'&&MOB&&MOB.profile) MOB.profile(r.id);
+  var e=eligOf(r);
+  toast((r.name||r.id)+(iso?' 到職日改為 '+lotFmt(iso,1):' 的到職日已清除')+'，'+(e===0?'不符合抽獎資格':(e===1?'符合抽獎資格':'尚未登錄到職日')));
+  renderEligPanel();renderRosterList();render();
+}
+function eligChanged(){
+  save();
+  if(typeof MOB!=='undefined'&&MOB&&MOB.profile) MOB.profile('*');
+  renderEligPanel();renderRosterList();render();
 }
 function renderRosterList(){
   var list=$('rList'),scroll=list.scrollTop;
@@ -5536,10 +5839,11 @@ function renderRosterList(){
     var hit=!!won[r.id];
     if(rFilter==='won'&&!hit) return false;
     if(rFilter==='todo'&&hit) return false;
+    if(rFilter==='inelig'&&eligOf(r)!==0) return false;
     if(!q) return true;
-    return r.id.indexOf(q)>=0||(r.store||'').toLowerCase().indexOf(q)>=0||(r.name||'').toLowerCase().indexOf(q)>=0||(r.rank||'').indexOf(q)>=0;
+    return r.id.indexOf(q)>=0||(r.store||'').toLowerCase().indexOf(q)>=0||(r.name||'').toLowerCase().indexOf(q)>=0||(r.rank||'').indexOf(q)>=0||(r.title||'').toLowerCase().indexOf(q)>=0||(r.hire||'').indexOf(q)>=0||lotFmt(r.hire).indexOf(q)>=0||lotFmt(r.hire,1).indexOf(q)>=0;
   });
-  $('rCount').textContent='顯示 '+rows.length+' / '+S.roster.length+' 人，已中獎 '+wonCount+' 人';
+  $('rCount').textContent='顯示 '+rows.length+' / '+S.roster.length+' 人，已中獎 '+wonCount+' 人，不符合資格 '+eligCounts().no+' 人';
   list.textContent='';
   if(!rows.length) list.append(el('li','none',S.roster.length?'沒有符合的人':'名單是空的，先新增一位人員'));
   var frag=document.createDocumentFragment(),total=rows.length;
@@ -5547,9 +5851,14 @@ function renderRosterList(){
     var li=el('li','r');
     var who=el('div','r-who');
     var b=el('b',null,r.name||'未填姓名');
-    var sub=el('span',null,(r.store||'未填店別')+(r.rank?'・'+r.rank:''));
+    var sub=el('span',null,(r.store||'未填單位')+((r.rank||r.title)?'・'+(r.rank||r.title):''));
     if(won[r.id]) sub.append(el('span','badge','已中獎・'+won[r.id].join('、')));
-    who.append(b,sub);
+    var e_=eligOf(r),eln=el('div','r-el');
+    var hd=document.createElement('input');hd.type='date';hd.className='r-date';hd.value=r.hire||'';
+    hd.setAttribute('aria-label','到職日期　'+(r.name||r.id));hd.title='到職日期（直接修改後立即生效）';
+    hd.addEventListener('change',function(){setHire(r,hd.value);});
+    eln.append(el('span','pill '+(e_===0?'no':(e_===1?'ok':'un')),e_===0?'不符合資格':(e_===1?'符合資格':'未填到職日')),el('span','r-hl','到職日'),hd);
+    who.append(b,sub,eln);
     var act=el('div','r-act');
     var ed=el('button','rm','編輯');ed.type='button';ed.setAttribute('aria-label','編輯 '+(r.name||r.id));
     ed.addEventListener('click',function(){editPerson(r);});
@@ -5580,7 +5889,7 @@ function previewRoster(){
   box.textContent='';$('mergeRoster').disabled=true;$('replaceRoster').disabled=true;
   armedReplace=false;$('replaceRoster').textContent='整份取代';$('replaceRoster').classList.remove('armed');
   if(!txt.trim()) return;
-  var r=lotParse(txt,$('swapCols').checked);
+  var r=lotParse(txt);
   if(!r.rows.length){
     box.append(el('div','tone-bad','找不到 6 位數的員工編號，請確認每列都有編號。'));
     return;
@@ -5589,32 +5898,38 @@ function previewRoster(){
   r.rows.forEach(function(x){
     var o=byId.get(x.id);
     if(!o) add++;
-    else if((x.store&&o.store!==x.store)||(x.name&&o.name!==x.name)||(x.rank&&(o.rank||'')!==x.rank)) upd++;
+    else if((x.store&&o.store!==x.store)||(x.name&&o.name!==x.name)||(x.rank&&(o.rank||'')!==x.rank)||(x.hire&&(o.hire||'')!==x.hire)||(x.title&&(o.title||'')!==x.title)) upd++;
     else same++;
   });
   var sum='解析出 '+r.rows.length+' 人：新增 '+add+' 人、更新 '+upd+' 人、相同 '+same+' 人';
   if(r.dupes) sum+='；貼上的內容有 '+r.dupes+' 筆重複編號（以第一筆為準）';
   if(r.skipped) sum+='；略過 '+r.skipped+' 行（找不到 6 位數編號）';
-  box.append(el('div',r.dupes||r.skipped?'tone-warn':'tone-ok',sum));
+  var nIn=0;r.rows.forEach(function(x){if(eligOf(x)===0)nIn++;});
+  sum+='；其中 '+nIn+' 人不符合抽獎資格（'+eligRule()+'）';
+  if(r.noDate) sum+='；'+r.noDate+' 人沒有到職日（視為符合）';
+  if(r.badDate) sum+='；'+r.badDate+' 人的到職日看不懂（該欄已略過，可在名單裡補填）';
+  box.append(el('div',r.dupes||r.skipped||r.badDate?'tone-warn':'tone-ok',sum));
   var wrap=el('div','tbl'),t=el('table','pv'),hr=el('tr');
-  ['編號','店別','姓名','職級'].forEach(function(h){hr.append(el('th',null,h));});
+  ['單位名稱','員工編號','姓名','到職日期','職稱','資格'].forEach(function(h){hr.append(el('th',null,h));});
   t.append(hr);
   r.rows.slice(0,3).forEach(function(x){
     var tr=el('tr');
-    tr.append(el('td',null,x.id),el('td',null,x.store||'（空）'),el('td',null,x.name||'（空）'),el('td',null,x.rank||'—'));
+    var ee=eligOf(x);
+    tr.append(el('td',null,x.store||'（空）'),el('td',null,x.id),el('td',null,x.name||'（空）'),el('td',null,x.hire?lotFmt(x.hire,1):'—'),el('td',null,x.rank||x.title||'—'),el('td',null,ee===0?'不符合':(ee===1?'符合':'未填')));
     t.append(tr);
   });
   wrap.append(t);box.append(wrap);
-  box.append(el('div','note','請確認前三列的店別與姓名沒有放反。'));
+  box.append(el('div','note','請確認前三列的欄位沒有放錯：單位名稱、員工編號、姓名、到職日期、職稱。'));
   $('mergeRoster').disabled=false;$('replaceRoster').disabled=false;
 }
 function afterRosterChange(msg){
   reindex();save();
+  if(typeof MOB!=='undefined'&&MOB&&MOB.profile) MOB.profile('*');
   $('rosterText').value='';previewRoster();
   render();renderAdmin();toast(msg);
 }
 function mergeRoster(){
-  var r=lotParse($('rosterText').value,$('swapCols').checked);
+  var r=lotParse($('rosterText').value);
   if(!r.rows.length) return;
   var cleared=dropSample(),add=0,upd=0;
   r.rows.forEach(function(x){
@@ -5623,17 +5938,19 @@ function mergeRoster(){
       var ch=false;
       if(x.store&&o.store!==x.store){o.store=x.store;ch=true;}
       if(x.name&&o.name!==x.name){o.name=x.name;ch=true;}
-      if(x.rank&&(o.rank||'')!==x.rank){o.rank=x.rank;ch=true;}
+      if(x.rank&&(o.rank||'')!==x.rank){o.rank=x.rank;delete o.title;ch=true;}
+      if(x.title&&!x.rank&&(o.title||'')!==x.title){o.title=x.title;ch=true;}
+      if(x.hire&&(o.hire||'')!==x.hire){o.hire=x.hire;ch=true;}
       if(ch)upd++;
     }else{
-      S.roster.push({id:x.id,store:x.store,name:x.name,rank:x.rank||''});add++;
+      var nrw={id:x.id,store:x.store,name:x.name,rank:x.rank||'',hire:x.hire||''};if(x.title)nrw.title=x.title;S.roster.push(nrw);add++;
       byId.set(x.id,S.roster[S.roster.length-1]);
     }
   });
   afterRosterChange('已加入 '+add+' 人，更新 '+upd+' 人（名單共 '+S.roster.length+' 人）'+(cleared?'，範例名單已清除':''));
 }
 function replaceRoster(){
-  var r=lotParse($('rosterText').value,$('swapCols').checked);
+  var r=lotParse($('rosterText').value);
   if(!r.rows.length) return;
   if(!armedReplace){
     armedReplace=true;
@@ -5652,7 +5969,7 @@ function readFile(file){
     var buf=fr.result,u=new Uint8Array(buf),box=$('rosterPreview');
     if((u[0]===0x50&&u[1]===0x4B)||(u[0]===0xD0&&u[1]===0xCF)){
       box.textContent='';
-      box.append(el('div','tone-bad','這是 Excel 檔（.xlsx／.xls），無法直接讀取。請在 Excel 選取編號、店別、姓名三欄，複製後貼到上方文字框，或另存成 CSV。'));
+      box.append(el('div','tone-bad','這是 Excel 檔（.xlsx／.xls），無法直接讀取。請在 Excel 選取單位名稱、員工編號、姓名、到職日期、職稱五欄，複製後貼到上方文字框，或另存成 CSV。'));
       $('mergeRoster').disabled=true;$('replaceRoster').disabled=true;return;
     }
     var text;
@@ -5675,8 +5992,8 @@ function winnersTSV(){
   return lines.join('\n');
 }
 function rosterTSV(){
-  var lines=['員工編號\t店別\t姓名\t職級'];
-  S.roster.slice().sort(function(a,b){return a.id<b.id?-1:(a.id>b.id?1:0);}).forEach(function(r){lines.push([r.id,r.store,r.name,r.rank||''].join('\t'));});
+  var lines=['單位名稱\t員工編號\t姓名\t到職日期\t職稱'];
+  S.roster.slice().sort(function(a,b){return a.id<b.id?-1:(a.id>b.id?1:0);}).forEach(function(r){lines.push([r.store,r.id,r.name,lotFmt(r.hire,1),r.rank||r.title||''].join('\t'));});
   return lines.join('\n');
 }
 function copyText(text,boxId,okMsg){
@@ -5760,17 +6077,17 @@ Array.prototype.forEach.call(document.querySelectorAll('.tab'),function(t){
 
 $('addPerson').addEventListener('submit',function(e){
   e.preventDefault();
-  var id=$('pId').value.trim(),store=$('pStore').value.trim(),name=$('pName').value.trim(),rank=$('pRank').value;
+  var id=$('pId').value.trim(),store=$('pStore').value.trim(),name=$('pName').value.trim(),rank=$('pRank').value,hire=$('pHire').value||'';
   if(!/^\d{6}$/.test(id)){showAddMsg('員工編號要是 6 位數字','bad');$('pId').focus();return;}
   if(!name){showAddMsg('請輸入姓名','bad');$('pName').focus();return;}
   var old=byId.get(id);
   if(old&&editingId!==id){
-    if(old.store===store&&old.name===name&&(old.rank||'')===rank){showAddMsg('這個編號已經在名單裡，資料相同','warn');return;}
-    showAddMsg('編號 '+id+' 已在名單：'+(old.store||'未填店別')+' '+(old.name||'未填姓名'),'warn',
-      {label:'改用新資料更新',fn:function(){commitPerson(id,store,name,rank,true);}});
+    if(old.store===store&&old.name===name&&(old.rank||'')===rank&&(old.hire||'')===hire){showAddMsg('這個編號已經在名單裡，資料相同','warn');return;}
+    showAddMsg('編號 '+id+' 已在名單：'+(old.store||'未填單位')+' '+(old.name||'未填姓名'),'warn',
+      {label:'改用新資料更新',fn:function(){commitPerson(id,store,name,rank,true,hire);}});
     return;
   }
-  commitPerson(id,store,name,rank,!!old);
+  commitPerson(id,store,name,rank,!!old,hire);
 });
 $('pClear').addEventListener('click',function(){resetPersonForm(true);$('pId').focus();});
 var rSearchT=0;
@@ -5786,6 +6103,12 @@ $('copyRoster').addEventListener('click',function(){copyText(rosterTSV(),'copyBo
 
 $('rosterText').addEventListener('input',previewRoster);
 $('swapCols').addEventListener('change',previewRoster);
+$('elCut').addEventListener('change',function(e){
+  var v=e.target.value;
+  if(/^\d{4}-\d{2}-\d{2}$/.test(v)){S.elig.cut=v;eligChanged();}else{e.target.value=S.elig.cut;}
+});
+$('elDir').addEventListener('change',function(e){S.elig.dir=e.target.value==='a'?'a':'b';eligChanged();});
+$('elEnf').addEventListener('change',function(e){S.elig.enforce=!!e.target.checked;eligChanged();});
 $('pickFile').addEventListener('click',function(){$('rosterFile').click();});
 $('rosterFile').addEventListener('change',function(e){
   var f=e.target.files&&e.target.files[0];if(f)readFile(f);e.target.value='';
@@ -5963,6 +6286,20 @@ $('revStyle').addEventListener('change',function(e){S.reveal.style=e.target.valu
 $('revLevel').addEventListener('change',function(e){S.reveal.level=parseInt(e.target.value,10)||0;save();});
 $('revCount').addEventListener('change',function(e){S.reveal.countdown=e.target.checked;save();});
 $('revGrand').addEventListener('change',function(e){S.reveal.grand=e.target.checked;save();});
+function renderMaskPv(txt){
+  var a=Array.from(txt!=null?txt:S.reveal.maskTxt).slice(0,6),pv=$('revMaskPv');
+  while(a.length<6) a.push('＊');
+  pv.textContent='';a.forEach(function(ch){pv.append(el('i',null,ch));});
+}
+$('revMaskOn').addEventListener('change',function(e){S.reveal.maskOn=e.target.checked;save();render();});
+$('revHide').addEventListener('change',function(e){S.reveal.hide=e.target.checked;save();render();});
+$('revMaskTxt').addEventListener('input',function(e){renderMaskPv(e.target.value);});
+$('revMaskTxt').addEventListener('change',function(e){
+  S.reveal.maskTxt=Array.from(e.target.value).slice(0,6).join('');e.target.value=S.reveal.maskTxt;save();render();renderMaskPv();
+});
+$('revMaskStar').addEventListener('click',function(){
+  S.reveal.maskTxt='＊＊＊＊＊＊';$('revMaskTxt').value=S.reveal.maskTxt;save();render();renderMaskPv();toast('已改回米字號');
+});
 $('grandPreview').addEventListener('click',function(){
   closeSheet();setTimeout(function(){GRAND.open({prize:'日本雙人機票',store:'永康中華店',name:'王小明',id:'100237',countdown:S.reveal.countdown,hint:'按 Enter 或點一下繼續（預覽，不會記錄）'});},150);
 });
@@ -6041,6 +6378,7 @@ document.addEventListener('keydown',function(e){
   var t=e.target,tag=t&&t.tagName;
   if(e.ctrlKey||e.metaKey||e.altKey) return;
   if(introActive){introKey(e);e.preventDefault();return;}
+  if(FIN.isOpen()||FIN.dlgOpen()){ if(FIN.key(e)) e.preventDefault(); return; }
   if(GRAND.isOpen()){GRAND.dismiss();e.preventDefault();return;}
   if(BONUS.isOpen()){
     var busy=BONUS.dismiss();
@@ -6116,6 +6454,493 @@ function startBelt(){
 }
 window.addEventListener('resize',function(){sizeBelt();});
 window.addEventListener('error',function(){try{toast('畫面出了小狀況，資料已保留。若異常請重新整理');}catch(x){}});
+
+/* ---------- 活動結束：兩段確認＋約 30 秒煙火片尾（單一 canvas，音樂與音效全部用 WebAudio 合成） ---------- */
+var FIN=(function(){
+  var DUR=30,RK=.85;
+  var COL=[[255,61,139],[59,232,255],[255,225,77],[255,138,61],[255,255,255],[125,255,176]];
+  var cv=null,cx=null,W=0,H=0,dpr=1,K=1,bg=null,glow=null,raf=0,t0=0,last=0,openF=false,real=false,plan=[],pi=0,rk=[],sp=[],spr=[],conf=[],tl=[],ti=0,belt=0,ambT=0;
+  var ctx=null,mg=null,sg=null,noise=null,hadMusic=false,escAt=0,flash=0,dlg=0,holdOn=false,holdT0=0,holdRaf=0,lines=[],lightQ=false;
+  function rnd(a,b){return a+Math.random()*(b-a);}
+  function seeded(n){var x=n|0||1;return function(){x=(x*1664525+1013904223)>>>0;return x/4294967296;};}
+  function cfg(){return S.finale||normFinale();}
+
+  /* ===== 背景：夜空、星星、燈籠、天際線（只畫一次） ===== */
+  function buildBg(){
+    bg=document.createElement('canvas');bg.width=cv.width;bg.height=cv.height;
+    var c=bg.getContext('2d'),r=seeded(7),i,x,y;
+    c.scale(dpr,dpr);
+    var g=c.createLinearGradient(0,0,0,H);
+    g.addColorStop(0,'#03010b');g.addColorStop(.5,'#120833');g.addColorStop(.8,'#3a1050');g.addColorStop(1,'#14061f');
+    c.fillStyle=g;c.fillRect(0,0,W,H);
+    c.fillStyle='#fff';
+    for(i=0;i<Math.round(W*H/8500);i++){c.globalAlpha=.2+r()*.65;var z=r()<.1?2:1;c.fillRect(r()*W,r()*H*.66,z,z);}
+    c.globalAlpha=1;
+    function sky(base,maxh,col,win,seed){
+      var rr=seeded(seed),px=-20;
+      while(px<W){
+        var bw=(34+rr()*80)*K,bh=maxh*(.3+rr()*.7);
+        c.fillStyle=col;c.fillRect(px,base-bh,bw+1,bh+H);
+        if(win){
+          for(var wy=base-bh+10*K;wy<base-8*K;wy+=15*K) for(var wx=px+7*K;wx<px+bw-8*K;wx+=13*K){
+            var q=rr();if(q<.34){c.globalAlpha=.55+rr()*.4;c.fillStyle=q<.14?'#ffd27a':(q<.24?'#ff8fb8':'#8ff1ff');c.fillRect(wx,wy,5*K,7*K);}
+          }
+          c.globalAlpha=1;
+          if(rr()<.3){var nx=px+bw*.5,ny=base-bh+18*K,nc=['#ff3d8b','#3be8ff','#ffe14d'][Math.floor(rr()*3)];
+            c.fillStyle=nc;c.shadowColor=nc;c.shadowBlur=18*K;c.fillRect(nx-3*K,ny,6*K,Math.min(bh*.5,70*K));c.shadowBlur=0;}
+        }
+        px+=bw+(rr()<.3?10*K:0);
+      }
+    }
+    sky(H*.76,H*.2,'#0a0320',false,11);sky(H*.84,H*.22,'#06020f',true,23);
+    c.fillStyle='#0a0316';c.fillRect(0,H*.9,W,H);
+    /* 燈籠串 */
+    var n=Math.max(5,Math.round(W/190)),f='900 '+Math.round(20*K)+'px "Noto Sans TC",sans-serif';
+    c.strokeStyle='rgba(255,210,77,.55)';c.lineWidth=1.5;
+    c.beginPath();c.moveTo(0,10*K);c.quadraticCurveTo(W/2,34*K,W,10*K);c.stroke();
+    for(i=0;i<n;i++){
+      var u=(i+.5)/n,lx=W*u,ly=10*K+Math.sin(u*Math.PI)*17*K,len=(24+((i*37)%30))*K,rx=15*K,ry=19*K,cy=ly+len+ry;
+      c.strokeStyle='rgba(255,210,77,.7)';c.beginPath();c.moveTo(lx,ly);c.lineTo(lx,cy-ry);c.stroke();
+      var gl=c.createRadialGradient(lx,cy,2,lx,cy,ry*2.6);gl.addColorStop(0,'rgba(255,90,60,.45)');gl.addColorStop(1,'rgba(255,90,60,0)');
+      c.fillStyle=gl;c.fillRect(lx-ry*2.6,cy-ry*2.6,ry*5.2,ry*5.2);
+      var lg=c.createRadialGradient(lx-rx*.3,cy-ry*.3,2,lx,cy,ry);lg.addColorStop(0,'#ff8a5c');lg.addColorStop(1,'#c4161c');
+      c.fillStyle=lg;c.beginPath();c.ellipse(lx,cy,rx,ry,0,0,7);c.fill();
+      c.fillStyle='#ffd24d';c.fillRect(lx-rx*.55,cy-ry-3*K,rx*1.1,4*K);c.fillRect(lx-rx*.55,cy+ry-1*K,rx*1.1,4*K);
+      c.font=f;c.textAlign='center';c.textBaseline='middle';c.fillStyle='#ffe9a8';c.fillText('福',lx,cy+1);
+    }
+  }
+  function mkGlow(){
+    glow=COL.map(function(col){
+      var k=document.createElement('canvas');k.width=k.height=64;var x=k.getContext('2d'),g=x.createRadialGradient(32,32,0,32,32,32);
+      g.addColorStop(0,'rgba('+col+',1)');g.addColorStop(.35,'rgba('+col+',.45)');g.addColorStop(1,'rgba('+col+',0)');
+      x.fillStyle=g;x.fillRect(0,0,64,64);return k;
+    });
+  }
+  function size(){
+    W=window.innerWidth;H=window.innerHeight;lightQ=isLite();
+    dpr=lightQ?1:Math.min(window.devicePixelRatio||1,1.25);
+    cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);cx.setTransform(dpr,0,0,dpr,0,0);
+    K=Math.max(.7,Math.min(1.6,W/1400));buildBg();
+  }
+
+  /* ===== 粒子 ===== */
+  function cap(){return lightQ?520:900;}
+  function spark(x,y,vx,vy,life,ci,w,g,dr,tw){
+    if(sp.length>cap()) return;
+    sp.push({x:x,y:y,px:x,py:y,vx:vx,vy:vy,life:life,max:life,ci:ci,w:w,g:g,dr:dr,tw:!!tw});
+  }
+  function sprite(x,y,vx,vy,w,life){
+    var its=BELT.items.filter(function(o){return o.cv;});
+    if(!its.length||spr.length>40) return;
+    spr.push({x:x,y:y,vx:vx,vy:vy,w:w,life:life,max:life,rot:rnd(-.6,.6),vr:rnd(-4,4),o:its[Math.floor(Math.random()*its.length)]});
+  }
+  function glowAt(x,y,ci,size,a){
+    if(!glow) return;
+    spr.push({gl:1,x:x,y:y,ci:ci,w:size,life:a,max:a});
+  }
+  function explode(e){
+    var x=e.x*W,y=e.y*H,sz=e.sz*(lightQ?.75:1),ci=e.ci%5,c2=(ci+2)%5,n,i,a,v,tp=e.type;
+    glowAt(x,y,ci,260*K*sz,.5);
+    if(e.big) flash=.85;
+    if(tp==='peony'){
+      n=Math.round(58*sz);
+      for(i=0;i<n;i++){a=i/n*6.2832+rnd(0,.12);v=(130+rnd(0,220))*K*sz;spark(x,y,Math.cos(a)*v,Math.sin(a)*v,rnd(1.3,2.3),i%3?ci:c2,2.2*K,150*K,.965);}
+    }else if(tp==='ring'){
+      n=Math.round(46*sz);
+      for(i=0;i<n;i++){a=i/n*6.2832;v=300*K*sz;spark(x,y,Math.cos(a)*v,Math.sin(a)*v,2.1,ci,2.4*K,90*K,.955);}
+      n=Math.round(26*sz);
+      for(i=0;i<n;i++){a=i/n*6.2832+.1;v=170*K*sz;spark(x,y,Math.cos(a)*v,Math.sin(a)*v,1.8,c2,2*K,90*K,.955);}
+    }else if(tp==='heart'){
+      n=Math.round(60*sz);
+      for(i=0;i<n;i++){a=i/n*6.2832;var hx=16*Math.pow(Math.sin(a),3),hy=-(13*Math.cos(a)-5*Math.cos(2*a)-2*Math.cos(3*a)-Math.cos(4*a));
+        spark(x,y,hx*12.5*K*sz,hy*12.5*K*sz,2.3,0,2.6*K,70*K,.962);}
+      spark(x,y,0,0,.6,4,10*K,0,1);
+    }else if(tp==='star'){
+      n=Math.round(60*sz);
+      for(i=0;i<n;i++){
+        var seg=Math.floor(i/(n/10)),t_=(i%(n/10))/(n/10),R=(seg%2?.5:1),R2=((seg+1)%2?1:.5),ang1=seg*Math.PI/5-Math.PI/2,ang2=(seg+1)*Math.PI/5-Math.PI/2;
+        var px=Math.cos(ang1)*R*(1-t_)+Math.cos(ang2)*R2*t_,py=Math.sin(ang1)*R*(1-t_)+Math.sin(ang2)*R2*t_;
+        spark(x,y,px*300*K*sz,py*300*K*sz,2.1,2,2.6*K,70*K,.96);
+      }
+    }else if(tp==='sushi'){
+      n=lightQ?7:11;
+      for(i=0;i<n;i++){a=i/n*6.2832+rnd(0,.3);v=(170+rnd(0,150))*K*sz;sprite(x,y,Math.cos(a)*v,Math.sin(a)*v-40*K,(70+rnd(0,40))*K*sz,rnd(2.3,3));}
+      n=Math.round(36*sz);
+      for(i=0;i<n;i++){a=rnd(0,6.2832);v=(90+rnd(0,260))*K*sz;spark(x,y,Math.cos(a)*v,Math.sin(a)*v,rnd(1.2,2),i%2?2:0,2*K,170*K,.965);}
+    }else{ /* willow：金色長尾垂柳 */
+      n=Math.round(64*sz);
+      for(i=0;i<n;i++){a=i/n*6.2832+rnd(0,.1);v=(80+rnd(0,190))*K*sz;spark(x,y,Math.cos(a)*v,Math.sin(a)*v,rnd(2.6,3.8),2,1.9*K,38*K,.975,true);}
+    }
+  }
+  function launch(e,now){
+    rk.push({e:e,t0:now,x0:e.x*W+rnd(-40,40)*K,x1:e.x*W,y0:H+10,y1:e.y*H});
+  }
+
+  /* ===== 煙火時間表（視覺與音效共用） ===== */
+  function makePlan(){
+    var P=[],r=seeded(2027),T6=['peony','ring','sushi','star','heart','willow'],k,t;
+    function add(t,type,x,y,ci,sz,big){P.push({t:t,type:type,x:x,y:y,ci:ci,sz:sz||1,big:!!big});}
+    add(.9,'peony',.3,.34,0,.8);add(1.7,'ring',.7,.3,1,.85);add(2.5,'peony',.5,.26,2,1.1);add(3.4,'heart',.5,.38,0,1);add(3.95,'star',.22,.3,2,.9);add(3.95,'star',.78,.3,1,.9);
+    for(k=0,t=4.5;t<12;t+=.5,k++){
+      var x=.12+((k*.173+r()*.12)%.76);
+      add(t,['peony','ring','sushi','star','peony','heart'][k%6],x,.2+r()*.22,k%5,.9+r()*.3);
+      if(k%4===3) add(t+.25,'ring',1-x,.28+r()*.1,(k+2)%5,.85);
+    }
+    for(k=0,t=12;t<19;t+=.5,k++){
+      var x2=.1+((k*.211+r()*.1)%.8);
+      add(t,T6[k%6],x2,.2+r()*.24,(k+1)%5,1+r()*.3);
+      add(t+.25,T6[(k+3)%6],1-x2,.24+r()*.2,(k+3)%5,.9);
+    }
+    for(k=0,t=19;t<24;t+=.28,k++){
+      add(t,T6[k%6],.08+r()*.84,.16+r()*.28,k%5,1+r()*.35);
+    }
+    add(21,'sushi',.25,.3,0,1.35,true);add(21,'sushi',.75,.3,1,1.35);add(21.12,'peony',.5,.22,2,1.5);
+    for(k=0,t=24;t<27;t+=.9,k++){add(t,k%2?'willow':'peony',.2+r()*.6,.2+r()*.2,k%5,1);}
+    [['peony',.14,0],['ring',.3,1],['willow',.5,2],['ring',.7,1],['peony',.86,0],['heart',.5,0]].forEach(function(q,i){add(28-RK,q[0],q[1],i===5?.3:.26,q[2],1.3,i===2);});
+    P.sort(function(a,b){return a.t-b.t;});
+    return P;
+  }
+
+  /* ===== 文字時間軸 ===== */
+  function creditLines(){
+    var a=String(cfg().credit||'').split(/\r?\n/).map(function(x){return x.trim();}).filter(Boolean).slice(0,6);
+    return a.length?a:['迴轉新市店　店經理　蔡博亘'];
+  }
+  function buildTl(){
+    var F=cfg(),$$=function(id){return document.getElementById(id);},root=$$('fin');
+    $$('finEye').textContent=(S.introTitle||'尾牙之夜');
+    $$('finT').textContent=F.title||'謝謝大家';$$('finS').textContent=F.sub||'';$$('finW').textContent=F.wish||'';
+    $$('finS').hidden=!F.sub;$$('finW').hidden=!F.wish;
+    lines=creditLines();
+    var box=$$('finC');box.textContent='';
+    lines.forEach(function(l,i){
+      var n=lines.length,big=(n===1)||(i>0&&(i<n-1||n===2)),p=el('p','cl '+(big?'b':'s'),l);box.append(p);
+    });
+    var cls=function(c){return function(){root.classList.add(c);};};
+    tl=[[.4,function(){$$('finBlack').classList.add('off');}],[1.2,cls('s-eye')],[1.8,cls('s-title')],[4.9,cls('s-sub')],[12.4,cls('s-wish')],
+        [23.2,function(){$$('finMain').classList.add('gone');}],[24.1,cls('s-credit')]];
+    var step=Math.min(1.5,4.6/Math.max(1,lines.length));
+    lines.forEach(function(l,i){tl.push([24.5+i*step,function(){var c=$$('finC').children[i];if(c)c.classList.add('on');}]);});
+    tl.push([DUR,function(){var b=$$('finBar');b.hidden=false;void b.offsetWidth;b.classList.add('on');}]);
+    tl.sort(function(a,b){return a[0]-b[0];});
+  }
+  function resetText(){
+    var root=document.getElementById('fin');
+    root.className='fin';
+    ['finMain'].forEach(function(i){document.getElementById(i).classList.remove('gone');});
+    var b=document.getElementById('finBar');b.classList.remove('on');b.hidden=true;
+    document.getElementById('finBlack').classList.remove('off');
+    document.getElementById('finFlash').style.opacity=0;
+    document.getElementById('finC').textContent='';
+  }
+
+  /* ===== 音樂與音效 ===== */
+  function N(m){return 440*Math.pow(2,(m-69)/12);}
+  function tn(d,type,f,t,dur,v,lp,f2,atk){
+    var o=ctx.createOscillator(),g=ctx.createGain(),a=atk||.008,out=g;
+    o.type=type;o.frequency.setValueAtTime(f,t);if(f2) o.frequency.exponentialRampToValueAtTime(f2,t+dur);
+    g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+a);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+    if(lp){var fl=ctx.createBiquadFilter();fl.type='lowpass';fl.frequency.value=lp;o.connect(fl);fl.connect(g);}else o.connect(g);
+    g.connect(d);o.start(t);o.stop(t+dur+.05);
+  }
+  function nb(d,t,dur,type,f,v,f2,q,atk){
+    var s=ctx.createBufferSource(),fl=ctx.createBiquadFilter(),g=ctx.createGain(),a=atk||.004;
+    s.buffer=noise;fl.type=type;fl.frequency.setValueAtTime(f,t);if(f2) fl.frequency.exponentialRampToValueAtTime(f2,t+dur);if(q) fl.Q.value=q;
+    g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+a);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+    s.connect(fl);fl.connect(g);g.connect(d);s.start(t,Math.random()*.4);s.stop(t+dur+.05);
+  }
+  function pad(d,notes,t,dur,v){
+    notes.forEach(function(m){
+      [-6,6].forEach(function(c){
+        var o=ctx.createOscillator(),g=ctx.createGain(),fl=ctx.createBiquadFilter();
+        o.type='sawtooth';o.frequency.value=N(m);o.detune.value=c;fl.type='lowpass';fl.frequency.value=1100;
+        g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+Math.min(.6,dur*.4));g.gain.setValueAtTime(v,t+dur-.5);g.gain.linearRampToValueAtTime(.0001,t+dur);
+        o.connect(fl);fl.connect(g);g.connect(d);o.start(t);o.stop(t+dur+.05);
+      });
+    });
+  }
+  function brass(d,notes,t,dur,v){
+    notes.forEach(function(m){
+      [-8,8].forEach(function(c){
+        var o=ctx.createOscillator(),g=ctx.createGain(),fl=ctx.createBiquadFilter();
+        o.type='sawtooth';o.frequency.value=N(m);o.detune.value=c;fl.type='lowpass';fl.Q.value=1;
+        fl.frequency.setValueAtTime(600,t);fl.frequency.linearRampToValueAtTime(3400,t+.12);fl.frequency.linearRampToValueAtTime(1800,t+dur);
+        g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+.05);g.gain.setValueAtTime(v,t+Math.max(.06,dur-.15));g.gain.linearRampToValueAtTime(.0001,t+dur+.1);
+        o.connect(fl);fl.connect(g);g.connect(d);o.start(t);o.stop(t+dur+.2);
+      });
+    });
+  }
+  function kick(d,t,v){tn(d,'sine',150,t,.28,v,0,42);nb(d,t,.03,'lowpass',2500,v*.35);}
+  function snare(d,t,v){nb(d,t,.2,'bandpass',1900,v,0,.7);tn(d,'triangle',210,t,.1,v*.45,0,140);}
+  function hat(d,t,v){nb(d,t,.045,'highpass',7000,v);}
+  function bell(d,m,t,v){tn(d,'sine',N(m),t,1.1,v);tn(d,'sine',N(m+12),t,.5,v*.3);tn(d,'triangle',N(m+19),t,.25,v*.12);}
+  function pluck(d,m,t,dur,v){tn(d,'triangle',N(m),t,dur,v,3200);tn(d,'sine',N(m+12),t,dur*.6,v*.25);}
+  function boom(d,t,sz,v){tn(d,'sine',110,t,.5+sz*.5,v,0,32);nb(d,t,.4+sz*.6,'lowpass',1400,v*.9,160);for(var i=0;i<6+Math.round(sz*8);i++) nb(d,t+.08+Math.random()*.9,.04,'highpass',4500+Math.random()*3000,v*.16);}
+  function whistle(d,t,v){tn(d,'sine',820,t,RK-.05,v,0,2300,.1);}
+  var CHORD={D:[62,66,69],A:[57,61,64],Bm:[59,62,66],G:[55,59,62]},ROOT={D:38,A:45,Bm:47,G:43};
+  var MEL={D:[[0,81,.5],[.5,86,.5],[1,90,1],[2,88,.5],[2.5,86,.5],[3,81,1]],A:[[0,81,.5],[.5,85,.5],[1,88,1],[2,85,.5],[2.5,81,.5],[3,76,1]],
+           Bm:[[0,83,.5],[.5,86,.5],[1,90,1],[2,86,.5],[2.5,83,.5],[3,78,1]],G:[[0,79,.5],[.5,83,.5],[1,86,1],[2,83,.5],[2.5,79,.5],[3,74,1]]};
+  var BARS=['D','A','Bm','G','D','A','G','A','Bm','G','D','A','G','A','D'];
+  function schedule(base,withMusic){
+    var m=mg,sx=sg,b,i,B=.5,P=Math.random;
+    if(withMusic){
+      for(b=0;b<15;b++){
+        var T=base+b*2,ch=BARS[b],last=(b===14);
+        if(last){
+          pad(m,CHORD.D.concat([74]),T,5.2,.05);brass(m,[62,66,69,74],T,1.4,.1);brass(m,[78,81,86],T,1.4,.06);
+          tn(m,'sine',N(38),T,3,.5,300);tn(m,'sine',N(26),T,3.6,.45);boom(m,T,1,.6);nb(m,T,1.6,'highpass',5500,.18);
+          for(i=0;i<4;i++) bell(m,[86,90,93,98][i],T+.08+i*.09,.12);
+          continue;
+        }
+        pad(m,CHORD[ch],T,2.02,b<4?.03:.045);
+        if(b<4){
+          for(i=0;i<8;i++) bell(m,CHORD[ch][i%3]+(i%3===0?24:12)+(i>3?0:0),T+i*B/2,.07);
+          if(b>=2) kick(m,T,.28);
+        }else{
+          for(i=0;i<4;i++){kick(m,T+i*B,.55);if(i%2) snare(m,T+i*B,.22);}
+          for(i=0;i<8;i++) if(b>=6||i%2) hat(m,T+i*B/2,.05);
+          tn(m,'sawtooth',N(ROOT[ch]),T,.45,.2,520);tn(m,'sawtooth',N(ROOT[ch]),T+B*1.5,.4,.16,520);tn(m,'sawtooth',N(ROOT[ch]+(b%2?7:12)),T+B*2,.45,.18,520);tn(m,'sawtooth',N(ROOT[ch]),T+B*3,.4,.16,520);
+          MEL[ch].forEach(function(n){pluck(m,n[1]+(b>=12?12:0),T+n[0]*B,n[2]*B*1.6,.11);if(b>=8) pluck(m,n[1]-12,T+n[0]*B,n[2]*B*1.2,.05);});
+          if(b>=12){brass(m,CHORD[ch],T,.35,.07);brass(m,CHORD[ch],T+B*3,.3,.06);}
+        }
+        if(b===10){nb(m,T,4,'bandpass',300,.12,5400,2.5,3.7);tn(m,'sawtooth',180,T,4,.05,2400,1400,3.7);}
+        if(b===11){for(i=0;i<16;i++) snare(m,T+i*B/4,.08+i*.014);}
+        if(b===5||b===9){nb(m,T+1.2,.8,'highpass',3500,.12);}
+      }
+      /* 掌聲與歡呼 */
+      for(i=0;i<70;i++){var tt=base+28.35+i*.055+P()*.05;nb(m,tt,.05,'bandpass',1800+P()*3200,.05+P()*.05,0,1);}
+      for(i=0;i<50;i++){var t2=base+29.8+P()*3;nb(m,t2,.05,'bandpass',1800+P()*3200,.03+P()*.03,0,1);}
+    }
+    /* 煙火音效：升空哨音＋爆炸 */
+    plan.forEach(function(e){
+      var tt=base+e.t;
+      whistle(sx,tt,.04);
+      boom(sx,tt+RK,e.sz>1.2?1:.55,.22+Math.min(.18,e.sz*.1));
+      if(e.type==='willow') for(i=0;i<8;i++) nb(sx,tt+RK+.3+P()*1.4,.03,'highpass',5500+P()*2500,.05);
+    });
+    for(i=0;i<8;i++){var ta=base+DUR+1+i*1.8;boom(sx,ta,.4,.12);}
+  }
+  function audioStart(withMusic){
+    var AC=window.AudioContext||window.webkitAudioContext;if(!AC) return 0;
+    try{ctx=new AC();}catch(e){ctx=null;return 0;}
+    mg=ctx.createGain();sg=ctx.createGain();
+    var comp=ctx.createDynamicsCompressor();mg.connect(comp);sg.connect(comp);comp.connect(ctx.destination);
+    var ml=Math.pow((S.music&&S.music.vol!=null?S.music.vol:45)/100,2)*1.35,sl=Math.pow((S.sfxVol==null?70:S.sfxVol)/100,1.4);
+    mg.gain.value=Math.min(1.1,ml*.9+.04)*(withMusic?1:0);sg.gain.value=Math.min(1.2,sl*1.3);
+    noise=ctx.createBuffer(1,ctx.sampleRate,ctx.sampleRate);var d=noise.getChannelData(0),i;for(i=0;i<d.length;i++) d[i]=Math.random()*2-1;
+    try{if(ctx.state==='suspended') ctx.resume();}catch(e){}
+    var base=ctx.currentTime+.2;
+    try{schedule(base,withMusic);}catch(e){}
+    return .2;
+  }
+  function audioStop(){
+    if(!ctx) return;
+    var c=ctx;ctx=null;
+    try{var t=c.currentTime;mg.gain.cancelScheduledValues(t);mg.gain.setValueAtTime(mg.gain.value,t);mg.gain.linearRampToValueAtTime(0,t+.6);sg.gain.cancelScheduledValues(t);sg.gain.setValueAtTime(sg.gain.value,t);sg.gain.linearRampToValueAtTime(0,t+.6);}catch(e){}
+    setTimeout(function(){try{c.close();}catch(e){}},900);
+  }
+
+  /* ===== 主迴圈 ===== */
+  function frame(now){
+    if(!openF) return;
+    raf=requestAnimationFrame(frame);
+    var dt=Math.min(.05,(now-last)/1000);last=now;
+    var el_=(now-t0)/1000,i,p,c=cx;
+    if(el_<0) el_=0;
+    while(ti<tl.length&&tl[ti][0]<=el_){try{tl[ti][1]();}catch(e){}ti++;}
+    while(pi<plan.length&&plan[pi].t<=el_){launch(plan[pi],el_);pi++;}
+    if(el_>DUR+1&&pi>=plan.length&&el_>ambT){ambT=el_+rnd(.9,1.7);var e={type:['peony','willow','ring','heart'][Math.floor(Math.random()*4)],x:rnd(.15,.85),y:rnd(.2,.4),ci:Math.floor(Math.random()*5),sz:1};launch(e,el_);}
+    c.globalCompositeOperation='source-over';c.globalAlpha=1;
+    c.drawImage(bg,0,0,W,H);
+    /* 迴轉壽司輸送帶 */
+    if(el_>4.4){
+      var ba=Math.min(1,(el_-4.4)/1.2),bh=62*K,by=H-bh;
+      c.globalAlpha=ba;c.fillStyle='#0b0620';c.fillRect(0,by,W,bh);
+      c.fillStyle='#ff3d8b';c.fillRect(0,by,W,2);c.fillStyle='#3be8ff';c.fillRect(0,by+bh-3,W,2);
+      belt+=dt*110*K;var its=BELT.items,pitch=150*K,sc=bh/110,n=its.length;
+      if(n){var k0=Math.floor(belt/pitch);for(var x=-(belt%pitch)-pitch,j=k0-1;x<W+pitch;x+=pitch,j++){var o=its[((j*7%n)+n)%n];if(o&&o.cv) c.drawImage(o.cv,x,by-6*K,168*sc*1.05,100*sc*1.05);}}
+      c.globalAlpha=1;
+    }
+    /* 火箭 */
+    for(i=rk.length-1;i>=0;i--){
+      p=rk[i];var u=(el_-p.t0)/RK;
+      if(u>=1){explode(p.e);rk.splice(i,1);continue;}
+      var eu=1-(1-u)*(1-u),rx=p.x0+(p.x1-p.x0)*eu,ry=p.y0+(p.y1-p.y0)*eu;
+      spark(rx,ry,rnd(-14,14),rnd(30,70),.38,2,1.8*K,0,.9);
+      c.globalCompositeOperation='lighter';c.globalAlpha=1;
+      c.drawImage(glow[4],rx-9*K,ry-9*K,18*K,18*K);
+    }
+    /* 彩帶與金雨 */
+    if(el_>13&&el_<29.5&&conf.length<(lightQ?60:130)&&Math.random()<dt*60*.7){
+      conf.push({x:rnd(0,W),y:-12,vy:rnd(70,150)*K,sw:rnd(0,6.28),sv:rnd(1.5,3.5),w:rnd(6,11)*K,h:rnd(3,6)*K,r:rnd(0,6.28),vr:rnd(-5,5),ci:Math.floor(rnd(0,6))});
+    }
+    c.globalCompositeOperation='source-over';
+    for(i=conf.length-1;i>=0;i--){
+      p=conf[i];p.y+=p.vy*dt;p.sw+=p.sv*dt;p.x+=Math.sin(p.sw)*38*dt*K;p.r+=p.vr*dt;
+      if(p.y>H+20){conf.splice(i,1);continue;}
+      var co=COL[p.ci];c.save();c.translate(p.x,p.y);c.rotate(p.r);c.globalAlpha=.9*Math.abs(Math.cos(p.sw*1.3))+.1;c.fillStyle='rgb('+co[0]+','+co[1]+','+co[2]+')';c.fillRect(-p.w/2,-p.h/2,p.w,p.h);c.restore();
+    }
+    c.globalAlpha=1;
+    /* 壽司與光暈 */
+    for(i=spr.length-1;i>=0;i--){
+      p=spr[i];p.life-=dt;
+      if(p.life<=0){spr.splice(i,1);continue;}
+      if(p.gl){
+        c.globalCompositeOperation='lighter';c.globalAlpha=Math.max(0,p.life/p.max)*.9;
+        var gs=p.w*(1.2-p.life/p.max*.4);c.drawImage(glow[p.ci],p.x-gs/2,p.y-gs/2,gs,gs);c.globalAlpha=1;c.globalCompositeOperation='source-over';
+        continue;
+      }
+      p.vy+=260*K*dt;p.vx*=Math.pow(.985,dt*60);p.x+=p.vx*dt;p.y+=p.vy*dt;p.rot+=p.vr*dt;
+      var a=Math.min(1,p.life/(p.max*.35));
+      c.globalCompositeOperation='source-over';c.save();c.translate(p.x,p.y);c.rotate(p.rot);c.globalAlpha=a;c.drawImage(p.o.cv,-p.w/2,-p.w*.3,p.w,p.w*.6);c.restore();c.globalAlpha=1;
+    }
+    /* 火花 */
+    c.globalCompositeOperation='lighter';c.lineCap='round';
+    for(i=sp.length-1;i>=0;i--){
+      p=sp[i];p.life-=dt;
+      if(p.life<=0){sp.splice(i,1);continue;}
+      var f=Math.pow(p.dr,dt*60);p.px=p.x;p.py=p.y;p.vx*=f;p.vy=p.vy*f+p.g*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;
+      var al=p.life/p.max;al=al<.4?al/.4:1;if(p.tw) al*=.55+.45*Math.random();
+      var co2=COL[p.ci];
+      c.globalAlpha=al;c.strokeStyle='rgb('+co2[0]+','+co2[1]+','+co2[2]+')';c.lineWidth=p.w*1.2;
+      c.beginPath();c.moveTo(p.x-p.vx*.075,p.y-p.vy*.075);c.lineTo(p.x,p.y);c.stroke();   /* 依速度拉出一小段尾巴，快的火花尾巴長 */
+      if(al>.35&&!lightQ) c.drawImage(glow[p.ci],p.x-p.w*3.4,p.y-p.w*3.4,p.w*6.8,p.w*6.8);
+    }
+    c.globalAlpha=1;c.globalCompositeOperation='source-over';
+    /* 白閃 */
+    if(flash>0){flash=Math.max(0,flash-dt*1.8);document.getElementById('finFlash').style.opacity=Math.min(.7,flash);}
+    else if(document.getElementById('finFlash').style.opacity!=='0') document.getElementById('finFlash').style.opacity=0;
+  }
+
+  /* ===== 開始／結束 ===== */
+  function begin(isReal){
+    var root=document.getElementById('fin');
+    real=!!isReal;
+    try{closeSheet();}catch(e){}
+    try{if(typeof MUSIC!=='undefined'&&MUSIC.state().playing){hadMusic=true;MUSIC.toggle();}else hadMusic=false;}catch(e){hadMusic=false;}
+    try{applyIntroFont();loadIntroFont(null,(cfg().title||'')+(cfg().sub||'')+(cfg().wish||'')+(cfg().credit||'')+(S.introTitle||''));}catch(e){}
+    cv=document.getElementById('finCv');cx=cv.getContext('2d');
+    root.hidden=false;root.setAttribute('aria-hidden','false');openF=true;
+    resetText();
+    if(!glow) mkGlow();
+    size();buildTl();plan=makePlan();pi=0;ti=0;rk=[];sp=[];spr=[];conf=[];belt=0;ambT=0;flash=0;escAt=0;
+    var lead=audioStart(cfg().music!==false);
+    last=performance.now();t0=last+(lead?lead*1000:0);
+    cancelAnimationFrame(raf);raf=requestAnimationFrame(frame);
+    if(real){
+      S.ended=true;save();
+      try{if(typeof MOB!=='undefined'&&MOB.snapNow) MOB.snapNow();}catch(e){}
+    }
+    renderState();
+  }
+  function close(){
+    if(!openF) return;
+    openF=false;cancelAnimationFrame(raf);audioStop();
+    var root=document.getElementById('fin');root.hidden=true;root.setAttribute('aria-hidden','true');
+    try{if(hadMusic&&typeof MUSIC!=='undefined'&&!MUSIC.state().playing) MUSIC.toggle();}catch(e){}
+    hadMusic=false;sp=[];spr=[];conf=[];rk=[];
+    try{render();}catch(e){}
+  }
+  window.addEventListener('resize',function(){if(openF&&cv){size();}});
+
+  /* ===== 兩段確認 ===== */
+  var stage=0;
+  function $$(i){return document.getElementById(i);}
+  function showDlg(st){
+    stage=st;var d=$$('finDlg');d.hidden=false;
+    var noB=$$('finNo'),yesB=$$('finYes'),hw=$$('finHoldW');
+    if(st===1){
+      $$('finStep').textContent='第 1 步，共 2 步';$$('finDlgT').textContent='要結束活動嗎？';
+      $$('finDlgP').textContent='按下後會進入「活動結束」畫面，播放約 30 秒的煙火片尾，所有手機也會顯示活動已結束。\n建議先到「設定 → 紀錄下載」備份中獎名單。';
+      hw.hidden=true;yesB.hidden=false;yesB.textContent='繼續';noB.textContent='先不要';
+    }else{
+      $$('finStep').textContent='第 2 步，共 2 步';$$('finDlgT').textContent='再確認一次';
+      $$('finDlgP').textContent='這是最後一步。請「按住」下方按鈕 2 秒，才會真的開始結束動畫；中途放開就會取消。';
+      hw.hidden=false;yesB.hidden=true;noB.textContent='取消，回到抽獎';
+    }
+    setTimeout(function(){try{noB.focus();}catch(e){}},30);
+  }
+  function hideDlg(){
+    holdStop();$$('finDlg').hidden=true;stage=0;
+    try{document.activeElement&&document.activeElement.blur&&document.activeElement.blur();}catch(e){}
+  }
+  var HOLD=2000;
+  function holdStart(){
+    if(holdOn||stage!==2) return;
+    holdOn=true;holdT0=performance.now();$$('finHold').classList.add('on');
+    (function tick(){
+      if(!holdOn) return;
+      var u=Math.min(1,(performance.now()-holdT0)/HOLD);
+      $$('finHoldFill').style.width=(u*100)+'%';
+      $$('finHoldTxt').textContent=u<1?'繼續按住…':'開始！';
+      if(u>=1){holdOn=false;hideDlg();begin(true);return;}
+      holdRaf=requestAnimationFrame(tick);
+    })();
+  }
+  function holdStop(){
+    holdOn=false;cancelAnimationFrame(holdRaf);
+    var f=$$('finHoldFill');if(f) f.style.width='0';
+    var t=$$('finHoldTxt');if(t) t.textContent='按住 2 秒，確認結束活動';
+    var h=$$('finHold');if(h) h.classList.remove('on');
+  }
+  function key(e){
+    if(openF){
+      if(e.key==='Escape'){
+        var now=performance.now(),el_=(now-t0)/1000;
+        if(el_>=DUR||!real){close();return true;}
+        if(now-escAt<1500){close();return true;}
+        escAt=now;toast('片尾播放中。要提早離開，請在 1.5 秒內再按一次 Esc');return true;
+      }
+      return e.key!=='Tab';
+    }
+    if(stage){
+      if(e.key==='Escape'){hideDlg();return true;}
+      if(stage===2&&(e.key===' '||e.key==='Enter')&&e.target&&e.target.id==='finHold'){if(!e.repeat) holdStart();return true;}
+      return false;
+    }
+    return false;
+  }
+  document.addEventListener('keyup',function(e){if(stage===2&&(e.key===' '||e.key==='Enter')) holdStop();});
+
+  function renderState(){
+    var n=$$('finState');if(!n) return;
+    n.textContent=S.ended?'目前狀態：活動已結束（手機顯示「活動圓滿結束」）。':'目前狀態：活動進行中。';
+  }
+  function fill(){
+    var F=cfg();
+    $$('finTitle').value=F.title;$$('finSub').value=F.sub;$$('finWish').value=F.wish;$$('finCredit').value=F.credit;$$('finMusic').checked=F.music!==false;
+    renderState();
+  }
+  function bind(){
+    $$('btnEnd').addEventListener('click',function(){$$('btnEnd').blur();showDlg(1);});
+    $$('finNo').addEventListener('click',hideDlg);
+    $$('finYes').addEventListener('click',function(){showDlg(2);});
+    $$('finDlg').addEventListener('pointerdown',function(e){if(e.target===$$('finDlg')) hideDlg();});
+    var h=$$('finHold');
+    h.addEventListener('pointerdown',function(e){e.preventDefault();try{h.setPointerCapture(e.pointerId);}catch(x){}holdStart();});
+    ['pointerup','pointercancel','lostpointercapture'].forEach(function(ev){h.addEventListener(ev,holdStop);});
+    h.addEventListener('contextmenu',function(e){e.preventDefault();});
+    h.addEventListener('keyup',function(e){if(e.key===' '||e.key==='Enter') holdStop();});
+    h.addEventListener('blur',holdStop);
+    $$('finBack').addEventListener('click',close);
+    $$('finAgain').addEventListener('click',function(){var r=real;close();setTimeout(function(){begin(r);},120);});
+    function setF(k,v,n){S.finale[k]=n?String(v).slice(0,n):v;save();}
+    $$('finTitle').addEventListener('input',function(e){setF('title',e.target.value,14);});
+    $$('finSub').addEventListener('input',function(e){setF('sub',e.target.value,24);});
+    $$('finWish').addEventListener('input',function(e){setF('wish',e.target.value,30);});
+    $$('finCredit').addEventListener('input',function(e){setF('credit',e.target.value,120);});
+    $$('finMusic').addEventListener('change',function(e){S.finale.music=!!e.target.checked;save();});
+    $$('finPrev').addEventListener('click',function(){begin(false);});
+    $$('finDef').addEventListener('click',function(){S.finale=normFinale();save();fill();toast('片尾文字已改回預設');});
+    $$('finReset').addEventListener('click',function(){
+      S.ended=false;save();try{if(typeof MOB!=='undefined'&&MOB.snapNow) MOB.snapNow();}catch(e){}
+      renderState();toast('已取消「活動已結束」狀態，手機恢復一般畫面');
+    });
+  }
+  bind();
+  return {isOpen:function(){return openF;},dlgOpen:function(){return !!stage;},key:key,fill:fill,start:begin,open:function(){showDlg(1);}};
+})();
+
 /* ---------- 手機掃碼查詢與中獎推播（MQTT 公共 broker，兩邊都由瀏覽器連出去，不需要自己架伺服器） ---------- */
 var MOB=(function(){
   var CK='weiya-lottery-mob';
@@ -6135,7 +6960,7 @@ var MOB=(function(){
   if(!cfg.desk) cfg.desk='領獎處';
 
   var SNAP_MS=6000;
-  var net=null,netState='off',nOn=0,logins={},nLogin=0,lastSig='',ver=0,known={},hbN=0,reqN=0,reqAt=0,dupReq={},dupN=0;
+  var net=null,netState='off',nOn=0,logins={},nLogin=0,lastSig='',ver=0,known={},hbN=0,reqN=0,reqAt=0,dupReq={},dupN=0,quickSnap=false;
   var tFlush=0,tSnap=0,snapDue=false,tHb=0,tDiff=0,armedRoom=false,armedAll=false,snapBytes=0;
 
   function T(s){return 'wy-lot/'+cfg.room+'/'+s;}
@@ -6200,7 +7025,26 @@ var MOB=(function(){
       if(!(pk in pi)){pi[pk]=pz.length;pz.push([e[4],e[5]]);}
       return [e[0],e[1],e[2],si[e[3]],pi[pk]];
     });
-    return {v:1,desk:cfg.desk,Q:Q,st:st,pz:pz,w:w};
+    return {v:1,desk:cfg.desk,Q:Q,st:st,pz:pz,w:w,pl:buildPl(vis),en:S.ended?1:0};
+  }
+  /* 手機的「獎品清單」：大獎（頭獎／二獎／三獎）在有人抽中、揭曉動畫結束前不公開獎品名；
+     獎品名和大獎相同的一覽表項目，交給上面的大獎卡片顯示，不會重複也不會提早洩漏 */
+  function buildPl(vis){
+    var by={},byName={},out=[];
+    vis.forEach(function(w){
+      by[w.pid]=(by[w.pid]||0)+1;
+      var p=prizeById(w.pid);if(p&&p.name){var k=p.name.trim();byName[k]=(byName[k]||0)+1;}
+    });
+    [['first','f'],['second','s'],['third','t']].forEach(function(t){
+      var p=S.prizes.find(function(x){return x.tier===t[0];});if(!p) return;
+      var d=by[p.id]||0;
+      out.push([t[1],d>0?String(p.name||''):'',p.quota,d,'']);
+    });
+    (S.showcase||[]).forEach(function(x){
+      if(scTierOf(x)) return;
+      out.push(['x',x.name,x.qty,Math.min(byName[x.name.trim()]||0,x.qty),x.note||'']);
+    });
+    return out;
   }
   function publishSnap(force){
     if(!net||!cfg.on) return;
@@ -6225,11 +7069,12 @@ var MOB=(function(){
     if(cfg.on){
       S.winners.forEach(function(w){
         var kn=known[keyOf(w)];if(!kn) return;
-        if(kn.at<=now){if(!kn.sent){kn.sent=true;sendEv({k:'w',e:entry(w),d:cfg.desk});}}
+        if(kn.at<=now){if(!kn.sent){kn.sent=true;sendEv({k:'w',e:entry(w),d:cfg.desk});var tp=prizeById(w.pid);if(tp&&tp.tier) quickSnap=true;}}
         else next=next?Math.min(next,kn.at):kn.at;
       });
     }
     if(next) tFlush=setTimeout(flush,Math.max(40,next-now+30));
+    if(quickSnap){quickSnap=false;setTimeout(function(){publishSnap(false);ui();},700);}   /* 大獎揭曉後，手機的獎品清單很快就更新 */
     if(!snapDue){snapDue=true;tSnap=setTimeout(function(){snapDue=false;publishSnap(false);ui();},SNAP_MS);}
   }
   function onChange(){
@@ -6256,12 +7101,19 @@ var MOB=(function(){
     reqN++;reqAt=now0;
     var id=String(m.id==null?'':m.id).replace(/\D/g,''),per=/^\d{6}$/.test(id)?byId.get(id):null;
     var q=(typeof m.q==='string'&&/^\w{1,16}$/.test(m.q))?m.q:undefined;
-    var ans=per?{ok:1,n:per.name||'',s:per.store||'',r:per.rank||''}:{ok:0};
+    var ec=eligCfg();
+    var ans=per?{ok:1,n:per.name||'',s:per.store||'',r:per.rank||'',h:per.hire||'',e:eligOf(per),c:ec.cut,d:ec.dir}:{ok:0};   /* e：1 符合、0 不符合、-1 沒填到職日 */
     if(q) ans.q=q;
     net&&net.pub(T('a/'+m.s),JSON.stringify(ans),false);
     if(per&&!logins[id]){logins[id]=1;nLogin++;}
     ui();
   }
+  /* 名單裡某人的到職日／資格改了（id 為 '*' 代表全體，例如資格日期改了）：叫手機重新跟主機要一次自己的資料 */
+  function profile(id){
+    if(!net||!cfg.on) return;
+    sendEv({k:'pf',h:(id&&id!=='*')?hashOf(id):'*',n:Date.now()+':'+Math.floor(Math.random()*1e6)});   /* n：同一則通知會送兩次，手機靠它只處理一次 */
+  }
+  function snapNow(){publishSnap(true);ui();}
   function clearRemote(){
     if(!net) return;
     try{net.pub(T('snap'),'',true);net.pub(T('st'),'',true);}catch(e){}
@@ -6414,7 +7266,7 @@ var MOB=(function(){
     diff();bind();drawStrip();connect();ui();
     window.addEventListener('pagehide',disconnect);
   }
-  return {init:init,changed:changed,panel:panel,qr:qr,qrOpen:qrOpen,cfg:cfg,state:function(){return {net:netState,logins:nLogin,known:Object.keys(known).length,room:cfg.room,url:phoneUrl(),snapBytes:snapBytes,vis:visible().length};}};
+  return {init:init,changed:changed,profile:profile,snapNow:snapNow,panel:panel,qr:qr,qrOpen:qrOpen,cfg:cfg,state:function(){return {net:netState,logins:nLogin,known:Object.keys(known).length,room:cfg.room,url:phoneUrl(),snapBytes:snapBytes,vis:visible().length};}};
 })();
 
 document.documentElement.classList.toggle('calm',!!S.calm);

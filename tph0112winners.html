@@ -173,6 +173,93 @@ html.still .belt-track,html.still .lantern,html.still .sp{animation-play-state:p
 @media (prefers-reduced-motion:reduce){.lantern,.sp,.win-bg,.sign-main{animation:none}.belt-track{animation-duration:200s}}
 
 #lgMsg{white-space:pre-line}
+
+/* ---- v22: 你好放大、登入頁小吉祥物、獎品清單 ---- */
+.hello .tag{font-size:1.2rem;font-weight:700;letter-spacing:.32em;margin-bottom:2px;text-shadow:0 0 7px rgba(255,225,77,.5)}
+
+#paneW,#paneP{display:flex;flex-direction:column;gap:12px}
+#paneW[hidden],#paneP[hidden]{display:none}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border:1px solid var(--line);border-radius:999px;background:rgba(8,6,20,.7)}
+.seg button{min-height:40px;border:0;border-radius:999px;background:transparent;color:var(--ink-dim);font-weight:700;font-size:1rem;letter-spacing:.12em;cursor:pointer}
+.seg button.on{background:var(--yellow);color:#2a1a00;box-shadow:0 0 14px rgba(255,225,77,.45)}
+
+.pzl{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.pzc{position:relative;display:flex;gap:12px;align-items:flex-start;padding:11px 12px;border:1.5px solid var(--line);border-radius:14px;background:rgba(255,255,255,.05)}
+.pzc .pno{flex:none;min-width:32px;height:32px;padding:0 .2em;border-radius:999px;display:grid;place-items:center;font:800 .95rem var(--font-mono);color:#1a1332;background:linear-gradient(135deg,var(--yellow),var(--orange))}
+.pzc .pno.tier{padding:0 .75em;font-family:var(--font-body);letter-spacing:.08em;color:#fff;background:linear-gradient(135deg,var(--pink),var(--orange))}
+.pzc .pb{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.pzc .pnm{font-weight:800;font-size:1.1rem;line-height:1.3;color:#fff;overflow-wrap:anywhere}
+.pzc .pq{display:flex;align-items:baseline;gap:6px}
+.pzc .pq b{font:800 1.5rem var(--font-mono);color:#fff;-webkit-text-stroke:.04em var(--pink);paint-order:stroke fill;text-shadow:0 0 2px var(--pink)}
+.pzc .pq span{color:var(--ink-dim);font-size:.85rem}
+.pzc .pnt{color:var(--ink-dim);font-size:.85rem;overflow-wrap:anywhere}
+.pzc .ppr{height:7px;border-radius:999px;overflow:hidden;background:rgba(255,255,255,.12)}
+.pzc .ppr i{display:block;height:100%;transform-origin:0 50%;transform:scaleX(var(--p,0));background:linear-gradient(90deg,var(--pink),var(--yellow))}
+.pzc .pdn{color:var(--ok);font-size:.82rem}
+.pzc.mys{border-style:dashed;border-color:var(--yellow);background:rgba(255,225,77,.07)}
+.pzc.mys .pnm{color:var(--yellow);text-shadow:0 0 8px rgba(255,225,77,.55);animation:mysGlow 2.2s ease-in-out infinite}
+.pzc.mys .pnt,.pzc.mys .pdn{color:var(--yellow)}
+.pzc .rv{display:inline-block;margin-left:.5em;padding:.05em .55em;border-radius:999px;font-size:.72rem;font-weight:700;letter-spacing:.1em;color:#2a1a00;background:var(--ok);vertical-align:.12em}
+@keyframes mysGlow{50%{text-shadow:0 0 14px rgba(255,225,77,.9),0 0 2px #fff}}
+
+/* 登入頁小吉祥物（壽司小幫手）：待機會晃動眨眼，按數字會跳一下，登入成功會開心跳 */
+.lg-head{display:flex;align-items:center;gap:6px}
+.lg-t{flex:1;min-width:0}
+.lg-m{flex:none;width:clamp(78px,26vw,108px);margin:-8px -4px -6px 0;pointer-events:none}
+.lg-m svg{display:block;width:100%;height:auto;overflow:visible}
+.lg-m .m-all,.lg-m .m-eyes,.lg-m .m-arm,.lg-m .sp,.lg-m .ht,.lg-m .sw,.lg-m .qm,.lg-m .dots circle{transform-box:fill-box}
+.lg-m .m-all{transform-origin:50% 100%;animation:mBob 2.8s ease-in-out infinite}
+.lg-m .m-eyes{transform-origin:50% 50%;animation:mBlink 4.6s infinite}
+.lg-m .m-arm.l{transform-origin:100% 100%;animation:mWaveL 2.8s ease-in-out infinite}
+.lg-m .m-arm.r{transform-origin:0% 100%;animation:mWaveR 2.8s ease-in-out infinite .45s}
+.lg-m .sp{transform-origin:50% 50%;animation:mTwinkle 2.4s ease-in-out infinite}
+.lg-m .sp.s2{animation-delay:.8s}.lg-m .sp.s3{animation-delay:1.6s}
+.lg-m .m-eyes-h,.lg-m .m-mo,.lg-m .m-ml,.lg-m .m-mf,.lg-m .ht,.lg-m .sw,.lg-m .qm,.lg-m .dots{display:none}
+.lg-m.tap .m-ms,.lg-m.full .m-ms{display:none}
+.lg-m.tap .m-mo{display:block}
+.lg-m.tap .m-all{animation:mHop .34s ease-out}
+.lg-m.full .m-ml{display:block}
+.lg-m.full .m-all{animation:mWiggle .55s ease-in-out infinite}
+.lg-m.think .m-ms{display:none}
+.lg-m.think .m-mo{display:block}
+.lg-m.think .m-eyes{transform:translateY(-2px);animation:none}
+.lg-m.think .dots{display:block}
+.lg-m.think .dots circle{transform-origin:50% 50%;animation:mDot 1s ease-in-out infinite}
+.lg-m.think .dots .d2{animation-delay:.15s}.lg-m.think .dots .d3{animation-delay:.3s}
+.lg-m.bad .m-ms{display:none}
+.lg-m.bad .m-mf,.lg-m.bad .sw,.lg-m.bad .qm{display:block}
+.lg-m.bad .m-all{animation:mShake .6s ease-in-out}
+.lg-m.ok .m-eyes,.lg-m.ok .m-ms{display:none}
+.lg-m.ok .m-eyes-h,.lg-m.ok .m-ml,.lg-m.ok .ht{display:block}
+.lg-m.ok .m-all{animation:mJump .62s cubic-bezier(.3,.7,.4,1) 2}
+.lg-m.ok .ht{transform-origin:50% 50%;animation:mHeart 1.2s ease-out infinite}
+.lg-m.ok .ht.h2{animation-delay:.25s}.lg-m.ok .ht.h3{animation-delay:.5s}
+@keyframes mBob{0%,100%{transform:translateY(0) scale(1,1)}50%{transform:translateY(-3px) scale(1.02,.98)}}
+@keyframes mBlink{0%,90%,100%{transform:scaleY(1)}94%{transform:scaleY(.1)}}
+@keyframes mWaveL{0%,100%{transform:rotate(0)}50%{transform:rotate(-16deg)}}
+@keyframes mWaveR{0%,100%{transform:rotate(0)}50%{transform:rotate(16deg)}}
+@keyframes mTwinkle{0%,100%{transform:scale(.4);opacity:.25}50%{transform:scale(1);opacity:1}}
+@keyframes mHop{0%{transform:translateY(0) scale(1.08,.9)}45%{transform:translateY(-11px) scale(.95,1.07)}100%{transform:translateY(0) scale(1,1)}}
+@keyframes mWiggle{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+@keyframes mDot{0%,100%{transform:translateY(0);opacity:.5}50%{transform:translateY(-4px);opacity:1}}
+@keyframes mShake{0%,100%{transform:rotate(0)}15%{transform:rotate(-9deg)}35%{transform:rotate(8deg)}55%{transform:rotate(-6deg)}75%{transform:rotate(4deg)}}
+@keyframes mJump{0%{transform:translateY(0) scale(1.1,.88)}50%{transform:translateY(-16px) scale(.94,1.1)}100%{transform:translateY(0) scale(1,1)}}
+@keyframes mHeart{0%{transform:translateY(6px) scale(.3);opacity:0}25%{opacity:1}100%{transform:translateY(-22px) scale(1.15);opacity:0}}
+@media (prefers-reduced-motion:reduce){.lg-m *{animation:none!important}.pzc.mys .pnm{animation:none}}
+/* v22b: 登入標題在窄螢幕不換行（避免「號」孤字），小壽司同寬度縮放 */
+.lg-t .h1{font-size:clamp(1.25rem,6.2vw,1.9rem);letter-spacing:.04em;white-space:nowrap}
+#lgMsg{font-size:clamp(.8rem,4.2vw,.95rem)}
+
+/* v23: 到職日、抽獎資格、不符合資格／活動結束的提示 */
+.h-el{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 14px;margin-top:12px}
+.h-hd{font-size:.98rem;color:var(--ink-dim);letter-spacing:.04em}
+.h-pill{display:inline-block;padding:.2rem .95rem;border-radius:999px;font-weight:700;font-size:.98rem;border:1.5px solid var(--ok);color:var(--ok);background:rgba(125,255,176,.1)}
+.h-pill.no{border-color:var(--bad);color:#ffd9e3;background:rgba(255,122,156,.2);box-shadow:0 0 10px rgba(255,122,156,.35)}
+.banner.no{border-style:solid;border-color:rgba(255,122,156,.75);background:linear-gradient(180deg,rgba(255,122,156,.14),rgba(8,6,20,.6))}
+.banner.no .b-t{color:#ffe3ea;--nc:var(--bad);text-shadow:0 0 8px var(--bad)}
+.banner.no .b-r{margin:2px 0 0;color:var(--yellow);font-weight:700;font-size:.95rem;line-height:1.55;text-wrap:balance}
+.banner.end{border-style:solid;border-color:var(--yellow);background:linear-gradient(180deg,rgba(255,225,77,.14),rgba(255,61,139,.1));box-shadow:0 0 14px rgba(255,225,77,.4)}
+.banner.end .b-t{font-size:1.5rem;color:#fff;text-shadow:0 0 2px var(--yellow),0 0 10px rgba(255,225,77,.6)}
 </style>
 </head>
 <body>
@@ -202,8 +289,42 @@ html.still .belt-track,html.still .lantern,html.still .sp{animation-play-state:p
 
     <section class="view" id="vLogin" hidden>
       <div class="card">
-        <p class="eyebrow">員工登入</p>
-        <h1 class="h1 neon">輸入員工編號</h1>
+        <div class="lg-head">
+          <div class="lg-t">
+            <p class="eyebrow">員工登入</p>
+            <h1 class="h1 neon">輸入員工編號</h1>
+          </div>
+          <div class="lg-m" id="lgM" aria-hidden="true">
+          <svg viewBox="0 0 100 80" focusable="false">
+            <ellipse class="m-sh" cx="50" cy="74" rx="30" ry="4.5" fill="#000" opacity=".4"/>
+            <g class="m-fx">
+              <g transform="translate(14 20)"><path class="sp s1" d="M0-6L1.6-1.6 6 0 1.6 1.6 0 6-1.6 1.6-6 0-1.6-1.6Z" fill="#ffe14d"/></g>
+              <g transform="translate(86 16)"><path class="sp s2" d="M0-5L1.4-1.4 5 0 1.4 1.4 0 5-1.4 1.4-5 0-1.4-1.4Z" fill="#3be8ff"/></g>
+              <g transform="translate(92 44)"><path class="sp s3" d="M0-4L1.1-1.1 4 0 1.1 1.1 0 4-1.1 1.1-4 0-1.1-1.1Z" fill="#ff3d8b"/></g>
+              <g transform="translate(34 24)"><path class="ht h1" d="M0 3C-6-2-3-7 0-3C3-7 6-2 0 3Z" fill="#ff3d8b"/></g>
+              <g transform="translate(66 20)"><path class="ht h2" d="M0 3C-6-2-3-7 0-3C3-7 6-2 0 3Z" fill="#ff8ab8"/></g>
+              <g transform="translate(50 14)"><path class="ht h3" d="M0 3C-6-2-3-7 0-3C3-7 6-2 0 3Z" fill="#ffe14d"/></g>
+              <g transform="translate(77 28)"><path class="sw" d="M0-5C3 0 3 3 0 4C-3 3-3 0 0-5Z" fill="#3be8ff" stroke="#e8fdff" stroke-width=".8"/></g>
+              <g class="dots"><circle class="d1" cx="38" cy="10" r="2.4" fill="#ffe14d"/><circle class="d2" cx="50" cy="10" r="2.4" fill="#ffe14d"/><circle class="d3" cx="62" cy="10" r="2.4" fill="#ffe14d"/></g>
+              <g class="qm"><path d="M44 6Q44 0 50 0Q57 0 57 6Q57 9 52 11Q50 12 50 15" stroke="#ffe14d" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="50" cy="20" r="1.8" fill="#ffe14d"/></g>
+            </g>
+            <g class="m-all">
+              <g class="m-arm l"><path d="M24 55Q11 54 8 42" stroke="#f7f2ff" stroke-width="5.5" fill="none" stroke-linecap="round"/></g>
+              <g class="m-arm r"><path d="M76 55Q89 54 92 42" stroke="#f7f2ff" stroke-width="5.5" fill="none" stroke-linecap="round"/></g>
+              <rect x="22" y="49" width="56" height="22" rx="11" fill="#f7f2ff"/>
+              <path d="M16 55C16 27 36 17 50 18C64 17 84 27 84 55C84 63 68 59 50 59C32 59 16 63 16 55Z" fill="#ff8a5c"/>
+              <path d="M29 22C33 31 35 43 35 53M71 22C67 31 65 43 65 53" stroke="#ffc7a8" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+              <g class="m-eyes"><ellipse cx="38" cy="42" rx="3.6" ry="4.3" fill="#2a1a3a"/><ellipse cx="62" cy="42" rx="3.6" ry="4.3" fill="#2a1a3a"/><circle cx="36.8" cy="40.4" r="1.3" fill="#fff"/><circle cx="60.8" cy="40.4" r="1.3" fill="#fff"/></g>
+              <g class="m-eyes-h"><path d="M32 44Q38 36 44 44" stroke="#2a1a3a" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M56 44Q62 36 68 44" stroke="#2a1a3a" stroke-width="2.6" fill="none" stroke-linecap="round"/></g>
+              <ellipse cx="29" cy="51" rx="4.8" ry="2.8" fill="#ff5c93" opacity=".8"/><ellipse cx="71" cy="51" rx="4.8" ry="2.8" fill="#ff5c93" opacity=".8"/>
+              <path class="m-ms" d="M44 49Q50 56 56 49" stroke="#2a1a3a" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+              <ellipse class="m-mo" cx="50" cy="52" rx="3.8" ry="4.4" fill="#2a1a3a"/>
+              <path class="m-ml" d="M43 49Q50 49 57 49Q55 58 50 58Q45 58 43 49Z" fill="#2a1a3a"/>
+              <path class="m-mf" d="M44 55Q50 49 56 55" stroke="#2a1a3a" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+            </g>
+          </svg>
+        </div>
+        </div>
         <div class="slots" id="slots" role="group" aria-label="員工編號"><span class="slot"></span><span class="slot"></span><span class="slot"></span><span class="slot"></span><span class="slot"></span><span class="slot"></span></div>
         <p class="status" id="lgMsg" role="status" aria-live="polite">登入後可即時查詢中獎名單</p>
         <div class="pad" id="pad" aria-label="數字鍵盤">
@@ -222,6 +343,10 @@ html.still .belt-track,html.still .lantern,html.still .sp{animation-play-state:p
         <p class="tag">你好</p>
         <h1 class="h-name neon" id="meName"></h1>
         <p class="h-id" id="meId"></p>
+        <div class="h-el" id="meEl" hidden>
+          <span class="h-hd" id="meHd"></span>
+          <span class="h-pill" id="mePill"></span>
+        </div>
       </div>
       <div class="banner" id="banner"></div>
       <div class="stats" id="stats">
@@ -234,14 +359,25 @@ html.still .belt-track,html.still .lantern,html.still .sp{animation-play-state:p
         <button class="btn" id="btnNotif" type="button" hidden>開啟系統通知</button>
         <button class="btn ghost" id="btnOut" type="button">換人登入</button>
       </div>
-      <section class="ledger" aria-label="中獎名單">
-        <h2>中獎名單</h2>
-        <div class="chips" id="chips" role="group" aria-label="篩選"></div>
-        <label class="sr" for="q" style="position:absolute;left:-9999px">搜尋</label>
-        <input class="search" id="q" type="search" placeholder="搜尋姓名、店別或獎品" autocomplete="off" enterkeyhint="search">
-        <ol class="wlist" id="wlist"></ol>
-        <button class="btn" id="more" type="button" hidden>顯示更多</button>
-        <p class="meta" id="foot"></p>
+      <section class="ledger" aria-label="中獎名單與獎品清單">
+        <div class="seg" role="tablist" aria-label="切換內容">
+          <button class="on" id="tabW" role="tab" aria-selected="true" aria-controls="paneW" type="button">中獎名單</button>
+          <button id="tabP" role="tab" aria-selected="false" aria-controls="paneP" type="button">獎品清單</button>
+        </div>
+        <div id="paneW" role="tabpanel" aria-labelledby="tabW">
+          <div class="chips" id="chips" role="group" aria-label="篩選"></div>
+          <label class="sr" for="q" style="position:absolute;left:-9999px">搜尋</label>
+          <input class="search" id="q" type="search" placeholder="搜尋姓名、店別或獎品" autocomplete="off" enterkeyhint="search">
+          <ol class="wlist" id="wlist"></ol>
+          <button class="btn" id="more" type="button" hidden>顯示更多</button>
+          <p class="meta" id="foot"></p>
+        </div>
+        <div id="paneP" role="tabpanel" aria-labelledby="tabP" hidden>
+          <label class="sr" for="qp" style="position:absolute;left:-9999px">搜尋獎品</label>
+          <input class="search" id="qp" type="search" placeholder="搜尋獎品" autocomplete="off" enterkeyhint="search">
+          <ul class="pzl" id="pzl"></ul>
+          <p class="meta" id="pzSum"></p>
+        </div>
       </section>
     </section>
   </main>
@@ -653,7 +789,7 @@ var LSK='weiya-lot-me',ACK='weiya-lot-ack:'+ROOM;
 function T(s){return 'wy-lot/'+ROOM+'/'+s;}
 
 var me=null,myH='',list=[],keys={},addedAt={},newKeys={};
-var meta={desk:'領獎處',Q:0,ver:0,t:0};
+var meta={desk:'領獎處',Q:0,ver:0,t:0,en:0},pl=[],tab='w';
 var hostOn=null,netState='connecting',lastRx=0,lastResync=0,net=null;
 var hostSig={t:-1},connAt=0;   /* 主機是否在線：取「最新」的訊號（hb／st），不同 broker 的舊保留訊息不會蓋過新的 */
 var acked=jget(ACK)||{};
@@ -808,6 +944,7 @@ function applySnap(o){
   var lost=Object.keys(acked).filter(function(k){return keys[k]&&!ks[k]&&k.split(':')[1]===myH;});
   list=ents;keys=ks;
   meta.desk=o.desk||meta.desk;meta.Q=o.Q|0;meta.ver=o.ver|0;meta.t=+o.t||0;
+  pl=Array.isArray(o.pl)?o.pl:[];meta.en=o.en?1:0;
   if(lost.length){lost.forEach(function(k){delete acked[k];});jset(ACK,acked);toast('主辦方更正了中獎名單，請以大螢幕為準');}
   renderAll();checkMine();
 }
@@ -823,6 +960,8 @@ function applyEv(o){
       if(e[1]===myH) queueWin(e,false);
       else if(me) toast('新中獎　'+e[2]+'・'+(e[3]||'')+(e[4]?'・'+e[4]:''));
     }else if(e[1]===myH) queueWin(e,false);
+  }else if(o.k==='pf'){
+    if(me&&(o.h==='*'||o.h===myH)&&o.n!==lastPfN){lastPfN=o.n;refreshMe(o.h==='*'?Math.random()*6000:150);}
   }else if(o.k==='rm'&&typeof o.key==='string'){
     if(keys[o.key]){
       var wasMine=o.key.split(':')[1]===myH;
@@ -886,6 +1025,12 @@ function renderMain(){
   $('meStore').hidden=!me.store;
   $('meName').textContent=me.name||'同仁';
   $('meId').textContent=me.id;
+  var hasEl=(me.e===0||me.e===1||!!me.h);
+  $('meEl').hidden=!hasEl;
+  if(hasEl){
+    $('meHd').textContent=me.h?('到職日　'+fmtD(me.h,1)):'到職日　尚未登錄';
+    var pl_=$('mePill');pl_.textContent='抽獎資格：'+(me.e===0?'不符合':'符合');pl_.className='h-pill'+(me.e===0?' no':'');
+  }
   var mine=list.filter(function(e){return e[1]===myH;}),bn=$('banner');
   bn.textContent='';
   if(mine.length){
@@ -893,6 +1038,12 @@ function renderMain(){
     bn.append(el('p','b-t neon y','你中獎了！'));
     mine.forEach(function(e){if(e[4]) bn.append(el('p','b-z',e[4]));});
     bn.append(el('p','b-go','請到「'+(meta.desk||'領獎處')+'」領獎'));
+  }else if(meta.en){
+    bn.className='banner end';
+    bn.append(el('p','b-t','活動圓滿結束'),el('p','b-s','謝謝你的參與，今晚辛苦了！'));
+  }else if(me.e===0){
+    bn.className='banner no';
+    bn.append(el('p','b-t','您不符合抽獎資格'),el('p','b-r',ruleText()),el('p','b-s','仍可在這裡查看中獎名單與獎品清單'));
   }else{
     bn.className='banner';
     bn.append(el('p','b-t','到底是誰會得獎呢(⁎⁍̴̛ᴗ⁍̴̛⁎)'),el('p','b-s','保持這個頁面開著，中獎時手機會響鈴通知你'));
@@ -903,9 +1054,44 @@ function renderMain(){
   $('stats').hidden=false;
 }
 function audioHint(){var h=$('audioHint');if(h) h.hidden=!me||AU.running();}
-function renderAll(){renderChips();renderList();renderMain();audioHint();}
+/* ---------- 獎品清單：大獎在抽中前只顯示「神秘大獎」，獎品名由主機決定何時公布 ---------- */
+var TIER_L={f:'頭獎',s:'二獎',t:'三獎'};
+function renderPrizes(){
+  var ul=$('pzl');if(!ul) return;
+  ul.textContent='';
+  var q=(($('qp')&&$('qp').value)||'').trim().toLowerCase(),n=0,tot=0,shown=0,xi=0;
+  pl.forEach(function(r){n++;tot+=(+r[2]||0);});
+  pl.forEach(function(r){
+    var kind=String(r[0]),tier=kind!=='x',name=String(r[1]||''),qty=Math.max(0,+r[2]||0),dn=Math.min(+r[3]||0,qty),note=String(r[4]||''),mys=tier&&!name;
+    if(!tier) xi++;
+    var text=(tier?(TIER_L[kind]||'')+' ':'')+(mys?'神秘大獎':name)+' '+note;
+    if(q&&text.toLowerCase().indexOf(q)<0) return;
+    shown++;
+    var li=el('li','pzc'+(mys?' mys':'')),b=el('div','pb'),nm=el('div','pnm');
+    nm.append(mys?'？？？　神秘大獎':name);
+    if(tier&&!mys) nm.append(el('span','rv','已揭曉'));
+    b.append(nm);
+    var pq=el('div','pq');pq.append(el('b',null,'× '+qty),el('span',null,'份'));b.append(pq);
+    if(note&&!mys) b.append(el('div','pnt',note));
+    if(dn>0&&qty>0){var pr=el('div','ppr'),bar=document.createElement('i');bar.style.setProperty('--p',(dn/qty).toFixed(3));pr.append(bar);b.append(pr);}
+    if(mys) b.append(el('div','pdn','抽出得主後才會揭曉獎品'));
+    else if(dn>0) b.append(el('div','pdn','已抽出 '+dn+' 份，剩 '+(qty-dn)+' 份'));
+    li.append(el('span','pno'+(tier?' tier':''),tier?(TIER_L[kind]||''):String(xi)),b);
+    ul.append(li);
+  });
+  if(!shown) ul.append(el('li','none',pl.length?'沒有符合的獎品':'主辦方還沒有公布獎品清單，之後會顯示在這裡'));
+  $('pzSum').textContent=n?('共 '+n+' 種獎品，合計 '+tot+' 份。大獎的獎品名會在抽出得主後才揭曉。'):'';
+}
+function setTab(t){
+  tab=t;
+  $('tabW').classList.toggle('on',t==='w');$('tabP').classList.toggle('on',t==='p');
+  $('tabW').setAttribute('aria-selected',t==='w'?'true':'false');$('tabP').setAttribute('aria-selected',t==='p'?'true':'false');
+  $('paneW').hidden=t!=='w';$('paneP').hidden=t!=='p';
+  if(t==='p') renderPrizes();
+}
+function renderAll(){renderChips();renderList();renderMain();renderPrizes();audioHint();}
 function hostSignal(on,t){
-  if(t>=hostSig.t){hostSig.t=t;hostOn=on;renderConn();}
+  if(t>=hostSig.t){hostSig.t=t;hostOn=on;renderConn();if(on&&me&&!profOnce){profOnce=true;refreshMe(400);}}
 }
 function renderConn(){
   var c=$('conn'),t=$('connT'),cls='wait',txt='連線中';
@@ -926,6 +1112,15 @@ function diag(){
 }
 
 /* ---------- login ---------- */
+var lgM=$('lgM'),moodTm=0;
+function moodRest(){return pending?'think':(digits.length===6?'full':'');}
+function mood(name,ms){
+  if(!lgM) return;
+  clearTimeout(moodTm);
+  lgM.className='lg-m';void lgM.offsetWidth;
+  if(name) lgM.classList.add(name);
+  if(ms) moodTm=setTimeout(function(){mood(moodRest());},ms);
+}
 function show(v){['vBad','vLogin','vMain'].forEach(function(id){$(id).hidden=(id!==v);});}
 function renderSlots(){
   var s=$('slots').children,i;
@@ -936,9 +1131,9 @@ function say(txt,tone){var m=$('lgMsg');m.textContent=txt;m.setAttribute('data-t
 function pressKey(k){
   AU.unlock();
   if(pending) return;
-  if(k==='bs'){digits=digits.slice(0,-1);}
+  if(k==='bs'){digits=digits.slice(0,-1);mood(moodRest());}
   else if(k==='ok'){if(digits.length===6) submit();return;}
-  else if(/^\d$/.test(k)&&digits.length<6){digits+=k;}
+  else if(/^\d$/.test(k)&&digits.length<6){digits+=k;mood('tap',340);}
   renderSlots();
   if(digits.length===6) setTimeout(function(){if(digits.length===6&&!pending) submit();},220);
   else say('登入後可即時查詢中獎名單');
@@ -949,12 +1144,12 @@ function sendLogin(){
 }
 function submit(){
   if(digits.length!==6||pending) return;
-  pending={id:digits,tries:0,q:rnd(8)};
+  pending={id:digits,tries:0,q:rnd(8)};mood('think');
   say('確認員工編號中…','');renderSlots();
   var tick=function(){
     if(!pending) return;
     pending.tries++;
-    if(pending.tries>6){pending=null;say('主機沒有回應。請確認大螢幕的抽獎頁開著，且「設定 → 手機查詢」顯示已連線，再按一次登入。\n'+diag(),'bad');renderSlots();return;}
+    if(pending.tries>6){pending=null;mood('bad',1100);say('主機沒有回應。請確認大螢幕的抽獎頁開著，且「設定 → 手機查詢」顯示已連線，再按一次登入。\n'+diag(),'bad');renderSlots();return;}
     if(pending.tries===4&&net&&net.resync) net.resync(true);   /* 還是沒回應：把連線全部重連一次 */
     if(netState!=='connected') say('還沒連上網路，連上後會自動登入…','warn');
     else if(!sendLogin()) say('傳送失敗，重試中…','warn');
@@ -963,19 +1158,43 @@ function submit(){
   };
   tick();
 }
+/* ---------- 到職日與抽獎資格（由主機判斷；名單改了會自動更新） ---------- */
+function fmtD(iso,pad){var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(iso||'');return m?m[1]+'/'+(pad?m[2]:+m[2])+'/'+(pad?m[3]:+m[3]):'';}
+function profFrom(o){
+  if(!me||!o) return;
+  profOnce=true;
+  me.h=(typeof o.h==='string')?o.h:'';
+  me.e=(o.e===0||o.e===1)?o.e:-1;
+  me.c=(typeof o.c==='string')?o.c:'';
+  me.d=o.d==='a'?'a':'b';
+}
+function ruleText(){return (me&&me.c)?fmtD(me.c)+'（含當天）'+(me.d==='a'?'以後':'以前')+'到職者享有抽獎資格':'';}
+var refQ='',refTm=0,lastRef=0,profOnce=false,lastPfN='';
+function refreshMe(delay){
+  if(!me||refTm) return;
+  refTm=setTimeout(function(){
+    refTm=0;
+    if(!me||pending||!net) return;
+    refQ=rnd(8);lastRef=Date.now();
+    net.pub(T('up'),JSON.stringify({k:'lg',s:SID,id:me.id,q:refQ}),false);
+    setTimeout(function(){refQ='';},12000);
+  },delay==null?300:delay);
+}
 function onAnswer(o){
+  if(refQ&&o&&o.q===refQ){refQ='';if(o.ok&&me){profFrom(o);if(!TESTID) jset(LSK,me);renderMain();}return;}
   if(!pending) return;
   if(o&&o.q&&pending.q&&o.q!==pending.q) return;   /* 別次登入請求的回覆（多個 broker 可能重複送達） */
   var id=pending.id;clearTimeout(pending.tm);pending=null;
   if(!o||!o.ok){
-    digits='';renderSlots();say('找不到這個員工編號，請確認後重新輸入','bad');
+    digits='';renderSlots();say('找不到員工編號，請洽服務處更新名單','bad');mood('bad',1100);
     var sl=$('slots');sl.classList.remove('shake');void sl.offsetWidth;sl.classList.add('shake');
     return;
   }
-  me={id:id,name:o.n||'',store:o.s||'',room:ROOM};
+  me={id:id,name:o.n||'',store:o.s||'',room:ROOM};profFrom(o);
   myH=lotHash(ROOM+':'+id);
   if(!TESTID) jset(LSK,me);
-  enterMain();
+  say('歡迎光臨！','ok');mood('ok');
+  setTimeout(function(){if(me&&me.id===id){enterMain();mood('');}},650);   /* 讓小吉祥物開心跳一下再進主畫面 */
 }
 function enterMain(){
   show('vMain');digits='';renderSlots();
@@ -984,7 +1203,7 @@ function enterMain(){
 }
 function logout(){
   me=null;myH='';jdel(LSK);AU.stopSil();alarm.stop();winQ=[];winCur=null;$('win').hidden=true;CF.stop();flashTitle(false);
-  digits='';say('登入後可即時查詢中獎名單');renderSlots();show('vLogin');
+  digits='';say('登入後可即時查詢中獎名單');renderSlots();show('vLogin');setTab('w');mood('');
 }
 
 /* ---------- misc ---------- */
@@ -1003,6 +1222,9 @@ $('btnNotif').addEventListener('click',function(){
 });
 $('btnBell').addEventListener('click',function(){AU.unlock();ring();setTimeout(audioHint,400);toast(AU.running()?'有聽到鈴聲嗎？沒有的話請調大音量、關掉靜音':'請再點一次，瀏覽器需要你點過才能出聲');});
 $('btnOut').addEventListener('click',logout);
+$('tabW').addEventListener('click',function(){setTab('w');});
+$('tabP').addEventListener('click',function(){setTab('p');});
+$('qp').addEventListener('input',renderPrizes);
 $('conn').addEventListener('click',function(){toast(diag(),5000);});
 $('more').addEventListener('click',function(){limit+=100;renderList();});
 $('q').addEventListener('input',function(){query=$('q').value;limit=60;renderList();});

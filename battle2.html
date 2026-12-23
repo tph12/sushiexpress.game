@@ -2979,7 +2979,7 @@ function sendSnap(force){
     for(i=0;i<game.TR.length;i++){var tt=game.TR[i];tp.push([tt.id,Math.round(tt.x),tt.w,Math.max(0,Math.round((tt.ton-game.t)*1000)),Math.max(0,Math.round((tt.toff-Math.max(game.t,tt.ton))*1000))]);}
     o.bs=bs;o.tl=tl;o.ms=ms;o.co=co;o.tp=tp;o.bt=game.bCnt;o.bl=game.bLeft;
     var pl=[],PP=game.P,stp=Math.max(1,Math.floor(PP.length/44)),CI={war:0,sup:1,mage:2,ass:3,arc:4};
-    for(i=0;i<PP.length&&pl.length<44;i+=stp){var q0=PP[i];pl.push([i,Math.round(q0.x),CI[q0.c],q0.alive?1:0,q0.lane,q0.dir]);}
+    for(i=0;i<PP.length&&pl.length<44;i+=stp){var q0=PP[i];pl.push([i,Math.round(q0.x),CI[q0.c],q0.alive?1:0,q0.lane,q0.dir,q0.id]);}
     o.pl=pl;o.tw=[Math.round(Math.min(1,game.twN/game.need)*100),Math.max(0,Math.round(game.twReady-game.t)),game.twShots];
     if(st.q%6===0)o.ml=V.mlooks;
     if(st.ph==='end')o.win=game.state==='win'?1:0;}
@@ -4774,7 +4774,7 @@ function onSnap(m){
     if(m.bs)me.bs=mergeEnt(me.bs,m.bs,function(a,o){return {id:a[0],tx:a[1],x:o?o.x:a[1],hp:a[2],fc:a[3],mvd:a[4],look:a[5]||(o&&o.look),hurtAt:(o&&a[2]<o.hp)?nw:(o?o.hurtAt:0)};});
     if(m.ms){var nid={};m.ms.forEach(function(a){nid[a[0]]=1;});me.ms.forEach(function(o){if(!nid[o.id]&&SG.cw)popAt(o.x,o.id);});
       me.ms=mergeEnt(me.ms,m.ms,function(a,o){return {id:a[0],tx:a[1],x:o?o.x:a[1],v:a[2],mvd:a[3],fc:a[4],seed:a[0]*37};});}
-    if(m.pl)me.pl=mergeEnt(me.pl,m.pl,function(a,o){return {id:a[0],tx:a[1],x:o?o.x:a[1],c:CL[a[2]]||'war',alive:a[3],lane:a[4],dir:a[5]};});
+    if(m.pl)me.pl=mergeEnt(me.pl,m.pl,function(a,o){return {id:a[0],pid:a[6],self:a[6]!=null&&String(a[6])===String(me.id),tx:a[1],x:o?o.x:a[1],c:CL[a[2]]||'war',alive:a[3],lane:a[4],dir:a[5]};}).filter(function(a){return !a.self;});
     if(m.tw)me.tw=m.tw;
     if(m.co)me.co=m.co.map(function(a){return {id:a[0],x:a[1]};});
     if(m.bt!=null)me.bt=m.bt;if(m.bl!=null)me.bl=m.bl;
@@ -5314,7 +5314,7 @@ function drawStage(now){
   /* 依深度排序：小怪、隊友、自己 */
   var L=[],a;
   for(i=0;i<me.ms.length;i++){var m=me.ms[i];L.push({y:SG.gy+SG.gb*(.16+.66*(((m.id*0.6180339)%1))),t:0,o:m});}
-  for(i=0;i<me.pl.length;i++){a=me.pl[i];if(a.c===me.c&&Math.abs(a.x-me.x)<26&&a.lane===me.ln)continue;var ax=(a.x-cam)*U;if(ax<-60||ax>cw+60)continue;L.push({y:ground(a.lane),t:1,o:a,x:ax});}
+  for(i=0;i<me.pl.length;i++){a=me.pl[i];if(a.pid==null&&a.c===me.c&&Math.abs(a.x-me.x)<26&&a.lane===me.ln)continue;var ax=(a.x-cam)*U;if(ax<-60||ax>cw+60)continue;L.push({y:ground(a.lane),t:1,o:a,x:ax});}
   L.push({y:ground(me.ln)+.1,t:2});
   L.sort(function(p,q){return p.y-q.y;});
   for(i=0;i<L.length;i++){var e=L[i];

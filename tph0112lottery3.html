@@ -2093,7 +2093,8 @@ body{font-weight:var(--w4,400);font-variant-numeric:tabular-nums}
       <label class="chk" for="revMaskOn"><input type="checkbox" id="revMaskOn"> 三獎、二獎、頭獎輸入員編時遮住數字（其他獎項照常顯示）</label>
       <div class="fld"><label for="revMaskTxt">遮罩文字（最多 6 個字，輸入第 1 碼顯示第 1 個字，以此類推；不足的用＊補）</label><input type="text" id="revMaskTxt" autocomplete="off" placeholder="＊＊＊＊＊＊"></div>
       <div class="mask-pv" id="revMaskPv" aria-hidden="true"></div>
-      <div class="row"><button class="btn" id="revMaskStar" type="button">改回米字號　＊＊＊＊＊＊</button></div>
+      <div class="row"><button class="btn" id="revMaskStar" type="button">改回米字號　＊＊＊＊＊＊</button> <button class="btn" id="revMaskPre" type="button">改成預設文字</button></div>
+      <p class="note">遮罩開著時，從主控台輸入的大獎員編只有主控台看得到，大螢幕到揭曉才顯示得主。</p>
       <label class="chk" for="revHide"><input type="checkbox" id="revHide"> 輸入完 6 碼後也先不顯示得主，按 Enter 才一次揭曉得主與獎品</label>
       <div class="row"><button class="btn" id="revPreview" type="button">預覽三獎／二獎揭曉</button><button class="btn primary" id="grandPreview" type="button">預覽頭獎動畫</button></div>
     </div>
@@ -3895,7 +3896,9 @@ function normFinale(f){
   o.music=f.music!==false;o.tsize=nn(f.tsize,60,160,100);o.csize=nn(f.csize,60,160,100);o.glow=nn(f.glow,0,200,100);o.credSec=nn(f.credSec,2,30,6);o.rich=nn(f.rich,1,3,2);
   return o;
 }
-function defaultReveal(){return {style:'fireworks',level:0,countdown:true,grand:true,maskOn:true,maskTxt:'＊＊＊＊＊＊',hide:false};}
+function isStar(t){return !String(t||'').replace(/[＊*\s]/g,'');}
+function defaultReveal(){return {style:'fireworks',level:0,countdown:true,grand:true,maskOn:true,maskTxt:'＊＊＊＊＊＊',maskPre:MASKPRE,hide:false};}
+var MASKPRE='神秘大獎得主';
 function defaultMusic(){return {on:true,vol:45,show:true,shuf:true,cats:{night:true,event:true,game:true,gala:true}};}
 var GAME_CHIPS=[['店經理',['店經理']],['店副理/主任',['店副理','主任']],['中工',['中工']],['正職',['正職']],['兼職',['兼職']],['未填職級',['']]];
 function defaultGame(){return {title:'遊戲時間',sub:'各店派代表上台',rules:'1. 每店派一位代表上台\n2. 聽到「開始」才能動作\n3. 時間到立刻停止，以現場裁判為準',sizes:{t:100,s:100,r:100},min:3,sec:0,enter:'arcade',levels:['店經理','店副理/主任','中工'],mode:'all',picked:[],focus:false};}
@@ -3970,6 +3973,7 @@ function normalize(s){
   var rv=s.reveal&&typeof s.reveal==='object'?s.reveal:defaultReveal();
   s.reveal={style:styleOk(rv.style)?rv.style:'fireworks',level:[0,1,2,3].indexOf(parseInt(rv.level,10))>=0?parseInt(rv.level,10):0,countdown:rv.countdown!==false,grand:rv.grand!==false,
     maskOn:rv.maskOn!==false,maskTxt:(typeof rv.maskTxt==='string')?Array.from(rv.maskTxt).slice(0,6).join(''):'＊＊＊＊＊＊',hide:!!rv.hide};
+  s.reveal.maskPre=isStar(s.reveal.maskTxt)?(typeof rv.maskPre==='string'&&!isStar(rv.maskPre)?Array.from(rv.maskPre).slice(0,6).join(''):'神秘大獎得主'):s.reveal.maskTxt;
   var mc=s.mascot&&typeof s.mascot==='object'?s.mascot:{};
   s.mascot={freq:['rare','often','off'].indexOf(mc.freq)>=0?mc.freq:'rare',builtin:mc.builtin!==false,
     imgs:Array.isArray(mc.imgs)?mc.imgs.filter(function(u){return typeof u==='string'&&u.indexOf('data:image/')===0;}).slice(0,4):[]};
@@ -4702,13 +4706,20 @@ function maskTxtArr(){
   return a;
 }
 function idMasked(p){return !!(p&&p.tier&&S.reveal&&S.reveal.maskOn!==false);}
-function idHidden(p){return !!(p&&p.tier&&S.reveal&&S.reveal.hide);}
+function idHidden(p){return !!(p&&p.tier&&S.reveal&&(S.reveal.hide||(typedCtl&&idMasked(p))));}
 function renderResult(ev,p){
   var r=$('result'),st=$('status');
   function say(txt,tone){st.textContent=txt;st.setAttribute('data-tone',tone||'');}
   var key=ev.kind+':'+(ev.person?ev.person.id:'')+(ev.kind==='won'?':'+lastWin.n:'');
   var changed=key!==lastKey;lastKey=key;
   r.textContent='';r.className='result';
+
+  if(typedCtl&&idMasked(p)&&typed.length===6&&ev.kind!=='won'){   /* 有問題只在主控台提醒，不讓全場看到 */
+    r.classList.add('empty','mys');var hd0=el('div','dish-big');hd0.innerHTML='<svg viewBox="0 0 80 48" aria-hidden="true"><use href="#d'+idleDish+'"/></svg>';
+    if(ev.kind==='ok'){r.append(hd0,el('p','empty-t','神秘得主已就緒'),el('p','empty-s','得主與獎品即將揭曉'));say('即將揭曉','ok');}
+    else{r.append(hd0,el('p','empty-t','神秘得主確認中'),el('p','empty-s','請稍候'));say('確認中','');}
+    return;
+  }
 
   if(ev.person&&ev.kind!=='won'&&idHidden(p)){      /* 大獎：輸入完 6 碼也先不顯示得主 */
     r.classList.add('empty','mys');
@@ -4759,7 +4770,7 @@ function renderResult(ev,p){
       el('div','store',ev.person.store||'未填店別'),
       el('p','tag',tag),
       el('p','name '+nameSize(ev.person.name),ev.person.name||'未填姓名'),
-      el('p','pid',ev.person.id)
+      el('p','pid',ev.kind!=='won'&&idMasked(p)?maskTxtArr().join(''):ev.person.id)
     );
     if(changed) r.classList.add('reveal');
   }else{
@@ -4849,8 +4860,9 @@ function fireSecret(sc,preview){
   }else if(preview){sub='預覽，不會新增獎項';}
   try{BONUS.open(sc.label,sc.level,sub,{style:sc.style||'fireworks'});}catch(err){toast('加碼：'+sc.label);}
 }
-function setTyped(v){
-  typed=v;
+var typedCtl=false;   /* 這組號碼是不是從主控台輸入的 */
+function setTyped(v,c){
+  typed=v;typedCtl=!!c;
   if(typed.length===6){
     var sc=secretFor(typed);
     if(sc){typed='';idInput.value='';lastWin=null;lastRec=null;render();fireSecret(sc,false);return;}
@@ -7762,7 +7774,10 @@ $('revMaskOn').addEventListener('change',function(e){S.reveal.maskOn=e.target.ch
 $('revHide').addEventListener('change',function(e){S.reveal.hide=e.target.checked;save();render();});
 $('revMaskTxt').addEventListener('input',function(e){renderMaskPv(e.target.value);});
 $('revMaskTxt').addEventListener('change',function(e){
-  S.reveal.maskTxt=Array.from(e.target.value).slice(0,6).join('');e.target.value=S.reveal.maskTxt;save();render();renderMaskPv();
+  S.reveal.maskTxt=Array.from(e.target.value).slice(0,6).join('');e.target.value=S.reveal.maskTxt;if(!isStar(S.reveal.maskTxt)) S.reveal.maskPre=S.reveal.maskTxt;save();render();renderMaskPv();
+});
+$('revMaskPre').addEventListener('click',function(){
+  S.reveal.maskTxt=S.reveal.maskPre;$('revMaskTxt').value=S.reveal.maskTxt;save();render();renderMaskPv();toast('大螢幕改顯示「'+S.reveal.maskTxt+'」');
 });
 $('revMaskStar').addEventListener('click',function(){
   S.reveal.maskTxt='＊＊＊＊＊＊';$('revMaskTxt').value=S.reveal.maskTxt;save();render();renderMaskPv();toast('已改回米字號');
@@ -8648,7 +8663,7 @@ var CTL=(function(){
   var SEC={
     live:[null,function(){
       var p=curPrize(),ws=winnersOf(p.id),ev=evaluate(),st=statsCalc(),mu=MUSIC.state(),g=S.game,gs=GAME.snap();
-      return {mode:mode(),ty:typed,ev:ev.kind,p:per(ev.person),pr:ev.prior?plainById(ev.prior.pid):'',cur:{id:p.id,n:shownName(p),g:groupLabel(p),tier:p.tier||'',q:p.quota,w:ws.length},
+      return {mk:{v:S.reveal.maskOn===false?'off':isStar(S.reveal.maskTxt)?'star':'text',t:S.reveal.maskPre,s:maskTxtArr().join('')},mode:mode(),ty:typed,ev:ev.kind,p:per(ev.person),pr:ev.prior?plainById(ev.prior.pid):'',cur:{id:p.id,n:shownName(p),g:groupLabel(p),tier:p.tier||'',q:p.quota,w:ws.length},
         st:{tot:st.tot,d:st.drawn,pct:st.pct,per:st.persons,ros:S.roster.length},w:S.winners.slice(-8).reverse().map(function(w){var q=prizeById(w.pid);return [w.t+':'+w.id,w.id,w.name,w.store,q?shownName(q):'',w.c?1:0];}),
         end:S.ended?1:0,on:MOB.state().online,lg:MOB.state().logins,fb:Math.max(0,S.feedback.length-(+S.fbSeen||0)),smp:S.isSample?1:0,
         mu:{on:S.music.on?1:0,pl:mu.playing?1:0,nm:mu.name,id:mu.id,v:S.music.vol,fx:S.sfxVol==null?70:S.sfxVol,ctx:MUSIC.ctxState()},
@@ -8816,11 +8831,15 @@ var CTL=(function(){
   function num(v,a,b,d){v=Math.round(+v);return isFinite(v)?Math.max(a,Math.min(b,v)):d;}
   function P(id){var p=prizeById(id);if(!p) E('找不到這個獎項，請重新整理');return p;}
   var OP={
-    type:['live',function(a){if(introActive) return;setTyped(String(a.v||'').replace(/\D/g,'').slice(0,6));}],
+    type:['live',function(a){if(introActive) return;setTyped(String(a.v||'').replace(/\D/g,'').slice(0,6),true);}],
+    mask:['live',function(a){
+      var R=S.reveal;if(a.t!=null){var t=Array.from(str(a.t,12)).slice(0,6).join('');if(isStar(t)) E('請輸入 1 到 6 個字');R.maskPre=t;}
+      if(a.v==='off') R.maskOn=false;else{R.maskOn=true;R.maskTxt=a.v==='text'?R.maskPre:'＊＊＊＊＊＊';}
+      save();$('revMaskOn').checked=R.maskOn;$('revMaskTxt').value=R.maskTxt;render();var n=a.v==='off'?'員編號碼':'「'+maskTxtArr().join('')+'」';return {m:'大獎輸入時，大螢幕顯示'+n,x:'大獎輸入遮罩：'+n};}],
     win:['live',function(a,u){
       leave();if(GRAND.isOpen()) GRAND.close();if(BONUS.isOpen()) BONUS.close();
       if(a.pid&&S.current!==a.pid) E('大螢幕已經換到別的獎項，請再確認一次');if(!/^\d{6}$/.test(a.id||'')) E('請輸入 6 位數員編');
-      if(typed!==a.id) setTyped(a.id);var ev=evaluate(),M={miss:'名單裡沒有這個員編',inelig:'到職日不符合抽獎資格',dup:'這個人已經中過獎',full:'這個獎項名額已滿'};if(ev.kind!=='ok') E(M[ev.kind]||'現在不能記錄');
+      if(typed!==a.id) setTyped(a.id,true);var ev=evaluate(),M={miss:'名單裡沒有這個員編',inelig:'到職日不符合抽獎資格',dup:'這個人已經中過獎',full:'這個獎項名額已滿'};if(ev.kind!=='ok') E(M[ev.kind]||'現在不能記錄');
       var p=curPrize();confirmWin();return {m:'已記錄 '+(ev.person.name||a.id),x:'記錄中獎：'+(ev.person.store||'')+' '+(ev.person.name||'')+'（'+a.id+'）→ '+shownName(p)};}],
     next:['live',function(){if(GRAND.isOpen()) GRAND.dismiss();else if(BONUS.isOpen()) BONUS.dismiss();else setTyped('');}],
     pick:['live',function(a){leave();if(GAME.isOpen()) GAME.close();setPrize(P(a.id).id);}],
@@ -8832,7 +8851,7 @@ var CTL=(function(){
     rand:['live',function(a){
       leave();var p=curPrize(),won={};S.winners.forEach(function(w){won[w.id]=1;});
       var c=S.roster.filter(function(r){return (!won[r.id]||S.allowDup)&&!(eligCfg().enforce&&eligOf(r)===0)&&(eligCfg().hq||[]).indexOf(String(r.rank||r.title||'').replace(/\s+/g,''))<0&&(!a.st||p.tier||(r.store||'未分店')===p.group);});
-      if(!c.length) E('沒有符合資格又還沒中獎的人');var b=new Uint32Array(1);crypto.getRandomValues(b);var r=c[b[0]%c.length];setTyped(r.id);return {m:'抽到 '+(r.store||'')+' '+r.name+'，確認後按「記錄中獎」',x:'電腦隨機抽出：'+r.name+'（'+r.id+'），從 '+c.length+' 人中',d:{id:r.id}};}],
+      if(!c.length) E('沒有符合資格又還沒中獎的人');var b=new Uint32Array(1);crypto.getRandomValues(b);var r=c[b[0]%c.length];setTyped(r.id,true);return {m:'抽到 '+(r.store||'')+' '+r.name+'，確認後按「記錄中獎」',x:'電腦隨機抽出：'+r.name+'（'+r.id+'），從 '+c.length+' 人中',d:{id:r.id}};}],
     intro:['show',function(a){if(a.v==='enter'){if(!introActive) E('現在不是進場動畫');enterIntro();return {x:'進入抽獎頁'};}closeAll();setTimeout(function(){playIntro(true);},120);return {m:'大螢幕開始播進場動畫',x:'播放進場動畫'};}],
     curtain:['show',function(){leave();try{INTROSND.prime();VOICE.unlock();}catch(e){}playCurtain({});return {x:'播放布簾'};}],
     xf:['show',function(a){leave();playXfx(a.s||null,str(a.t,24)||groupLabel(curPrize()),str(a.u,30)||'準備抽獎');return {x:'播放轉場'};}],

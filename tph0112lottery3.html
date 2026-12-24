@@ -1454,7 +1454,7 @@ html[data-tier="plain"] .bigbtn[aria-pressed="true"]{background:var(--yellow);bo
 .sheet-tools .btn{min-height:42px;border-radius:21px;font-size:15px;background:rgba(255,255,255,.14);border-color:rgba(255,226,170,.55);color:#fff;padding:0 16px}
 .sheet-tools .btn:hover{background:rgba(255,255,255,.26)}
 .sheet .set-hits{color:#ffe9c8}
-.tabs{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px;border:0;overflow:visible}
+.tabs{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:4px;border:0;overflow:visible}
 .tab{min-height:46px;padding:0;font-size:17px;font-weight:var(--w7,700);border:0;border-radius:12px 12px 0 0;background:rgba(255,255,255,.12);color:#ffe9d6}
 .tab:hover{background:rgba(255,255,255,.24);color:#fff}
 .tab[aria-selected="true"]{background:#fbf4ea;color:#a3204e;box-shadow:0 -3px 0 #ffcf6a}
@@ -1525,7 +1525,7 @@ html[data-tier="plain"] .bigbtn[aria-pressed="true"]{background:var(--yellow);bo
 .f60 .fld label{display:block;margin-bottom:4px}
 .f60 .fld.w2{grid-column:1/-1}
 .sheet.searching .grp>summary h3::before{color:#a3204e}
-@media (max-width:700px){.tabs{grid-template-columns:repeat(4,1fr)}.sheet .pf>.fld{grid-template-columns:1fr}.f60{grid-template-columns:1fr}.grp>summary small{display:none}}
+@media (max-width:700px){.tabs{grid-template-columns:repeat(5,1fr)}.sheet .pf>.fld{grid-template-columns:1fr}.f60{grid-template-columns:1fr}.grp>summary small{display:none}}
 
 /* 其他畫面：對話框、覆蓋 */
 .fin-box,.rates-card,.pzv-card{border-radius:1.6rem}
@@ -1645,6 +1645,23 @@ html.game-on .game{font-size:16px}
 .intro.nt .in-bar{background:#2c0f18!important}
 .fin .fin-bar,.fin-bar{left:auto!important;right:1.4vw!important;bottom:1.6vh!important;transform:none!important;translate:none!important;justify-content:flex-end}
 .sheet .fchip .fc-s{color:#5a1428}.sheet .fchip.on .fc-s{color:#fff}
+/* ==================== 主控台：設定分頁與畫面覆蓋 ==================== */
+.cq{display:grid;grid-template-columns:220px 1fr;gap:18px;align-items:start}.cq canvas{width:220px;height:220px;border-radius:10px;border:1px solid #ecd9bd}#ctlCopy{margin-top:9px}.cq-c{display:block;font-size:19px;letter-spacing:.06em;color:#a3204e;margin:2px 0 12px;word-break:break-all}
+.cu{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid #f0e0c6;flex-wrap:wrap}.cu b{font-size:16px}.cu span{color:#a3204e;font-weight:var(--w7,700)}.cu em{font-style:normal;color:#6d4a50;font-size:13px;margin-right:auto}
+#ctlAdd{align-items:end}@media(max-width:700px){.cq{grid-template-columns:1fr}}
+#cov{position:fixed;inset:0;z-index:400;display:grid;place-items:center;overflow:hidden;background:linear-gradient(rgba(20,5,10,.6),rgba(20,5,10,.86)),var(--im-street,none) center/cover,#16080c;cursor:pointer}#cov[hidden],.cbar[hidden],.cdim[hidden],.clock[hidden]{display:none}
+#cov.in{animation:covIn .4s ease-out}@keyframes covIn{from{opacity:0}}
+#cov.k-black{background:#000;cursor:none}.cv-logo{font-family:var(--inF);font-weight:var(--inW,900);font-size:5vw;letter-spacing:.2em;color:#3a2a22}
+.cv-in{width:min(88vw,1700px);max-height:86vh;padding:4.4vh 4vw;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.4vh;border-radius:1.6rem;border:.22rem solid #ff3d8b;background:rgba(26,8,15,.9);box-shadow:0 0 0 .55rem rgba(26,8,15,.9),0 0 0 .7rem #18b8d8,0 0 3.2rem rgba(255,61,139,.45);overflow:hidden}
+.cv-sub{font-weight:var(--w9,900);font-size:clamp(1.3rem,3vw,3.4rem);letter-spacing:.16em;color:#ffd96a}
+.cv-t{width:100%;font-family:var(--inF);font-weight:var(--inW,900);line-height:1.22;letter-spacing:.04em;color:#fff;text-shadow:0 0 .06em #ff3d8b,0 0 .28em rgba(255,61,139,.8);overflow-wrap:anywhere}
+.cv-n{font-family:var(--font-body);font-weight:var(--w9,900);font-size:min(24vw,46vh);line-height:1;color:#fff;font-variant-numeric:tabular-nums;letter-spacing:.02em;text-shadow:0 0 .04em #ff3d8b,0 0 .2em rgba(255,61,139,.75)}.cv-n.done{font-size:min(13vw,28vh);color:#ffe9a8;text-shadow:0 0 .2em rgba(255,190,70,.9)}
+.cv-x{font-weight:var(--w7,700);font-size:clamp(1.2rem,2.8vw,3rem);color:#ffe9c4}
+.cv-in.vt{align-items:stretch}.cv-in.vt .cv-t{text-align:center}.cv-vl{display:grid;gap:1.5vh}.cv-v{position:relative;display:flex;align-items:center;justify-content:space-between;gap:2vw;padding:1.5vh 2vw;border-radius:1rem;border:.12rem solid rgba(255,217,106,.45);overflow:hidden;font-weight:var(--w9,900);font-size:clamp(1.2rem,2.7vw,3rem);color:#fff}.cv-v i{position:absolute;inset:0;background:linear-gradient(90deg,#a81f4e,#ff3d8b);transform:scaleX(var(--p,0));transform-origin:0 50%;transition:transform .5s ease-out;opacity:.85}.cv-v span,.cv-v b{position:relative}.cv-v.top{border-color:#ffe14d}.cv-v.top i{background:linear-gradient(90deg,#b9781c,#ffcf55)}
+.cbar{position:fixed;left:0;right:0;top:0;z-index:401;padding:1.5vh 3vw;text-align:center;font-weight:var(--w9,900);font-size:clamp(1.3rem,2.7vw,3rem);line-height:1.3;color:#3a1408;background:linear-gradient(180deg,#fff0b8,#eab54c);box-shadow:0 .4rem 1.6rem rgba(0,0,0,.5);animation:cbIn .4s cubic-bezier(.2,1.2,.4,1)}@keyframes cbIn{from{transform:translateY(-100%)}}
+.cdim{position:fixed;inset:0;z-index:410;background:#000;pointer-events:none}.clock{position:fixed;right:.8rem;bottom:.5rem;z-index:411;padding:.15rem .7rem;border-radius:1rem;font-size:.8rem;font-weight:var(--w7,700);color:#ffe9c4;background:rgba(20,5,10,.75);pointer-events:none}
+
+.gm-bg{background:linear-gradient(rgba(24,7,12,.72),rgba(24,7,12,.9)),radial-gradient(ellipse at 50% 0,rgba(255,150,70,.35),transparent 60%),var(--im-street,none) center/cover,#16080c!important}.gm-bg::after{background:repeating-linear-gradient(90deg,rgba(255,190,90,.22) 0 2px,transparent 2px 7vw),repeating-linear-gradient(0deg,rgba(255,110,90,.2) 0 2px,transparent 2px 7vh)!important;height:30%}
 
 b,strong,h1,h2,h3,h4,th{font-weight:var(--w7,700)}
 body{font-weight:var(--w4,400);font-variant-numeric:tabular-nums}
@@ -1960,7 +1977,7 @@ body{font-weight:var(--w4,400);font-variant-numeric:tabular-nums}
     <button class="tab" id="tab-marquee" role="tab" type="button" data-tab="marquee" aria-selected="false">畫面</button>
     <button class="tab" id="tab-mobile" role="tab" type="button" data-tab="mobile" aria-selected="false">手機</button>
     <button class="tab" id="tab-game" role="tab" type="button" data-tab="game" aria-selected="false">遊戲</button>
-    <button class="tab" id="tab-records" role="tab" type="button" data-tab="records" aria-selected="false">紀錄</button>
+    <button class="tab" id="tab-records" role="tab" type="button" data-tab="records" aria-selected="false">紀錄</button><button class="tab" id="tab-ctl" data-tab="ctl" role="tab" aria-selected="false" type="button">主控台</button>
   </div>
   </div>
 
@@ -2383,6 +2400,7 @@ body{font-weight:var(--w4,400);font-variant-numeric:tabular-nums}
       <button type="button" role="radio" data-v="max"><img alt="" data-p="ph_s2"><b>極致</b><span>霓虹燈框、天燈、會動的燈泡</span></button>
     </div>
     <p class="note">點選後，所有開著的手機會在幾秒內一起換，不用重新整理。</p>
+    <div class="fld"><label for="mbFs">手機文字大小：<b id="mbFsVal">100</b>%</label><input type="range" id="mbFs" min="80" max="150" step="5"></div>
     <label class="chk" for="mbMask"><input type="checkbox" id="mbMask"> 手機名單隱藏姓名中間字（王〇明），店別完整顯示</label>
     <label class="chk" for="mbBadge"><input type="checkbox" id="mbBadge"> 抽獎畫面右側顯示小 QR</label>
     <div class="pf-row">
@@ -2546,6 +2564,33 @@ body{font-weight:var(--w4,400);font-variant-numeric:tabular-nums}
     <textarea id="restoreText" rows="4" spellcheck="false"></textarea>
     <p class="note" id="restoreMsg" aria-live="polite"></p>
     <div class="row"><button class="btn danger" id="restoreBtn" type="button" disabled>還原備份</button></div>
+    </div>
+  </details>
+  </section>
+  <section class="panel" data-panel="ctl" role="tabpanel" aria-labelledby="tab-ctl" hidden>
+  <details class="grp" open>
+    <summary><h3>主控台配對</h3><small>iPad、MacBook 都可以</small></summary>
+    <div class="grp-b">
+    <p class="note">第一次用某台裝置時，掃這個 QR 打開主控台，再用員編和密碼登入。配對一次就會記住。QR 等於鑰匙，投影中請不要打開。</p>
+    <p class="mb-warn" id="ctlWarn" hidden></p>
+    <label class="chk" for="ctlOn"><input type="checkbox" id="ctlOn"> 允許主控台連線</label>
+    <div class="fld" id="ctlSrcW"><label for="ctlSrc">主控台要走哪一邊</label><select id="ctlSrc"><option value="mac">電腦終端機的網址</option><option value="git">GitHub 網頁的網址</option></select></div>
+    <div class="row"><button class="btn primary" id="ctlShow" type="button">顯示配對 QR</button><button class="btn danger" id="ctlNew" type="button">重新產生配對碼</button></div>
+    <div id="ctlQrBox" class="cq" hidden><canvas id="ctlQr" width="220" height="220" aria-label="主控台配對 QR"></canvas><div><span class="lbl">也可以手動輸入配對碼</span><b class="cq-c" id="ctlCode"></b><label class="lbl" for="ctlUrl">主控台網址（含配對碼，請不要外傳）</label><input id="ctlUrl" type="text" readonly><div class="row"><button class="btn" id="ctlCopy" type="button">複製網址</button></div></div></div>
+    <p class="note" id="ctlOnl"></p>
+    </div>
+  </details>
+  <details class="grp" open>
+    <summary><h3>主控台帳號</h3><small>預設密碼是員編末三碼</small></summary>
+    <div class="grp-b">
+    <div id="ctlUsers"></div>
+    <form id="ctlAdd" class="pf-row" autocomplete="off">
+      <div class="fld"><label for="ctlId">員編（6 位數）</label><input id="ctlId" type="text" inputmode="numeric" maxlength="6"></div>
+      <div class="fld"><label for="ctlName">名字（可留空，會從名單帶入）</label><input id="ctlName" type="text" maxlength="12"></div>
+      <div class="fld"><label for="ctlRole">身分</label><select id="ctlRole"><option value="admin">最高管理員</option><option value="host">主持人</option><option value="sound">音控</option><option value="desk">服務台</option><option value="view">只能看</option></select></div>
+      <button class="btn primary" type="submit">新增帳號</button>
+    </form>
+    <p class="note">每個人的細部權限、停用帳號、強制登出，在主控台的「帳號權限」頁調整。</p>
     </div>
   </details>
   </section>
@@ -2889,15 +2934,15 @@ var LotNet=(function(){
   }
   /* b = 'm'：電腦終端機模式。手機和大螢幕都只跟這台 Mac 上的主機程式（host.pl）說話，不經過任何外部訊息服務 */
   function openMac(o){
-    var H=window.WY_HOST,host=o.role==='host';if(!H||(host&&!H.key)) return null;
+    var H=window.WY_HOST,host=o.role==='host',lp=host||!!o.ctl;if(!H||(host&&!H.key)) return null;
     var T={kind:'mac',state:'connecting',pubN:0,rxN:0},pre='',n=0,boot='',dead=false,tm=0,fastTo=0,q=[],qT=0,last={},fails=0,busy=false,again=false;
     function st(s){if(s!==T.state){T.state=s;o.onstatus&&o.onstatus(s,s==='connected'?1:0);o.onlist&&o.onlist();}}
-    function hd(){return host?{'X-Key':H.key}:{};}
+    function hd(){return host?{'X-Key':H.key}:o.ctl?{'X-Ctl':o.ctl}:{};}
     function later(ms){clearTimeout(tm);if(!dead) tm=setTimeout(poll,ms);}
     function poll(){
       if(dead) return;if(busy){again=true;return;}busy=true;
-      var ab=typeof AbortController!=='undefined'?new AbortController():null,to=setTimeout(function(){ab&&ab.abort();},host?32000:12000);
-      fetch('/api/poll?n='+n+'&b='+boot+(host?'&w=20&r='+encodeURIComponent(pre.split('/')[1]||''):'&s='+encodeURIComponent(o.sid||'')),{headers:hd(),cache:'no-store',signal:ab?ab.signal:undefined}).then(function(r){
+      var ab=typeof AbortController!=='undefined'?new AbortController():null,to=setTimeout(function(){ab&&ab.abort();},lp?32000:12000);
+      fetch('/api/poll?n='+n+'&b='+boot+(host?'&w=20&r='+encodeURIComponent(pre.split('/')[1]||''):'&s='+encodeURIComponent(o.sid||'')+(o.ctl?'&w=20':'')),{headers:hd(),cache:'no-store',signal:ab?ab.signal:undefined}).then(function(r){
         if(!r.ok) throw new Error('http '+r.status);return r.text();
       }).then(function(x){
         clearTimeout(to);busy=false;fails=0;
@@ -2907,7 +2952,7 @@ var LotNet=(function(){
         if(first){last={};st('connected');o.onopen&&o.onopen(0);}else st('connected');
         for(var i=1;i<L.length;i++){var a=L[i].indexOf('\t'),b=L[i].indexOf('\t',a+1);if(a<1||b<0) continue;T.rxN++;try{o.onmsg(pre+L[i].slice(0,a),L[i].slice(b+1),L[i].slice(a+1,b)==='R',0);}catch(e){}}
         if(again){again=false;later(30);return;}
-        later(host?0:(Date.now()<fastTo?550:(document.hidden?Math.max(5000,w):w*(.9+Math.random()*.2))));
+        later(lp?0:(Date.now()<fastTo?550:(document.hidden?Math.max(5000,w):w*(.9+Math.random()*.2))));
       }).catch(function(){clearTimeout(to);busy=false;fails++;if(fails>1) st('connecting');later(Math.min(6000,800*fails)+Math.random()*600);});
     }
     function flush(){
@@ -2918,8 +2963,8 @@ var LotNet=(function(){
       if(T.state!=='connected'||typeof p!=='string') return false;
       var s=t.slice(pre.length);
       if(ret){var k=p.replace(/"(ver|t)":\d+,?/g,'');if(last[s]===k) return true;last[s]=k;}   /* 內容沒變就不用重送 */
-      T.pubN++;q.push((ret?'R':'E')+'\t'+s+'\t'+p);if(!qT) qT=setTimeout(flush,host?50:0);
-      if(!host&&!/"k":"pr"/.test(p)){fastTo=Date.now()+12000;later(420);}
+      T.pubN++;q.push((ret?'R':'E')+'\t'+s+'\t'+p);if(!qT) qT=setTimeout(flush,host?(pre&&/^c\//.test(s)?8:50):0);
+      if(!lp&&!/"k":"pr"/.test(p)){fastTo=Date.now()+12000;later(420);}
       return true;
     };
     T.sub=function(t){if(!pre) pre=t.split('/').slice(0,2).join('/')+'/';};
@@ -3413,6 +3458,79 @@ function frame(c,cv,fn,t){const W=cv.width,H=cv.height,s=W/FW,sh=H/FH;c.setTrans
 return{act2,end,SFX,setText,fit,frame,reset,board,ticketS,goldTxt,goldIn,neon,beams,fount,cupH,conf,DUR:60,NC};
 })(G2);
 
+</script>
+<script>
+/* ---------- 主控台加密通道（大螢幕與主控台共用）：ChaCha20 加密＋HMAC-SHA256 驗證。純 JS，http 區網也能用 ---------- */
+var CX=(function(){
+  var K=[],i,j,n=2,isP;for(;K.length<64;n++){isP=true;for(j=2;j*j<=n;j++) if(n%j===0){isP=false;break;}if(isP) K.push((Math.pow(n,1/3)%1*4294967296)|0);}
+  var H0=[2,3,5,7,11,13,17,19].map(function(p){return (Math.pow(p,.5)%1*4294967296)|0;});
+  var TE=new TextEncoder(),TD=new TextDecoder();
+  function u8(x){return typeof x==='string'?TE.encode(x):x;}
+  function sha(m){
+    m=u8(m);var L=m.length,N=((L+9+63)>>6)<<6,b=new Uint8Array(N),dv=new DataView(b.buffer),h=H0.slice(),w=new Int32Array(64),o,t;
+    b.set(m);b[L]=128;dv.setUint32(N-8,Math.floor(L/536870912));dv.setUint32(N-4,(L<<3)>>>0);
+    for(o=0;o<N;o+=64){
+      for(t=0;t<16;t++) w[t]=dv.getInt32(o+t*4);
+      for(;t<64;t++){var x=w[t-15],y=w[t-2];w[t]=(w[t-16]+w[t-7]+((x>>>7|x<<25)^(x>>>18|x<<14)^(x>>>3))+((y>>>17|y<<15)^(y>>>19|y<<13)^(y>>>10)))|0;}
+      var a=h[0],bb=h[1],c=h[2],d=h[3],e=h[4],f=h[5],g=h[6],hh=h[7];
+      for(t=0;t<64;t++){
+        var t1=(hh+((e>>>6|e<<26)^(e>>>11|e<<21)^(e>>>25|e<<7))+((e&f)^(~e&g))+K[t]+w[t])|0,t2=(((a>>>2|a<<30)^(a>>>13|a<<19)^(a>>>22|a<<10))+((a&bb)^(a&c)^(bb&c)))|0;
+        hh=g;g=f;f=e;e=(d+t1)|0;d=c;c=bb;bb=a;a=(t1+t2)|0;
+      }
+      h[0]=(h[0]+a)|0;h[1]=(h[1]+bb)|0;h[2]=(h[2]+c)|0;h[3]=(h[3]+d)|0;h[4]=(h[4]+e)|0;h[5]=(h[5]+f)|0;h[6]=(h[6]+g)|0;h[7]=(h[7]+hh)|0;
+    }
+    var r=new Uint8Array(32),rv=new DataView(r.buffer);h.forEach(function(v,k){rv.setInt32(k*4,v);});return r;
+  }
+  function cat(a,b){var r=new Uint8Array(a.length+b.length);r.set(a);r.set(b,a.length);return r;}
+  function hmac(k,m){var p=new Uint8Array(64),q=new Uint8Array(64),z;for(z=0;z<64;z++){p[z]=(k[z]||0)^54;q[z]=(k[z]||0)^92;}return sha(cat(q,sha(cat(p,u8(m)))));}
+  function chacha(key,nonce,data){
+    var kv=new DataView(key.buffer,key.byteOffset),nv=new DataView(nonce.buffer,nonce.byteOffset),s=new Int32Array(16),x=new Int32Array(16),out=new Uint8Array(data.length),kb=new Uint8Array(x.buffer),o,z,r;
+    s[0]=0x61707865;s[1]=0x3320646e;s[2]=0x79622d32;s[3]=0x6b206574;for(z=0;z<8;z++) s[4+z]=kv.getInt32(z*4,true);s[12]=1;for(z=0;z<3;z++) s[13+z]=nv.getInt32(z*4,true);
+    function qr(a,b,c,d){x[a]=x[a]+x[b]|0;x[d]^=x[a];x[d]=x[d]<<16|x[d]>>>16;x[c]=x[c]+x[d]|0;x[b]^=x[c];x[b]=x[b]<<12|x[b]>>>20;x[a]=x[a]+x[b]|0;x[d]^=x[a];x[d]=x[d]<<8|x[d]>>>24;x[c]=x[c]+x[d]|0;x[b]^=x[c];x[b]=x[b]<<7|x[b]>>>25;}
+    for(o=0;o<data.length;o+=64){
+      x.set(s);for(r=0;r<10;r++){qr(0,4,8,12);qr(1,5,9,13);qr(2,6,10,14);qr(3,7,11,15);qr(0,5,10,15);qr(1,6,11,12);qr(2,7,8,13);qr(3,4,9,14);}
+      for(z=0;z<16;z++) x[z]=x[z]+s[z]|0;
+      for(z=0;z<64&&o+z<data.length;z++) out[o+z]=data[o+z]^kb[z];
+      s[12]=s[12]+1|0;
+    }
+    return out;
+  }
+  function b64(u){var s='',z;for(z=0;z<u.length;z+=8192) s+=String.fromCharCode.apply(null,u.subarray(z,z+8192));return btoa(s);}
+  function un64(t){var s=atob(t),r=new Uint8Array(s.length),z;for(z=0;z<s.length;z++) r[z]=s.charCodeAt(z);return r;}
+  function hex(u){return Array.prototype.map.call(u,function(v){return (v<16?'0':'')+v.toString(16);}).join('');}
+  function rnd(n){var c='abcdefghjkmnpqrstuvwxyz23456789',a=new Uint8Array(n*2),s='',z=0;crypto.getRandomValues(a);while(s.length<n){if(z>=a.length){crypto.getRandomValues(a);z=0;}if(a[z]<248) s+=c.charAt(a[z]%31);z++;}return s;}
+  /* 通道：把一段文字切塊、加密、簽章；收到後驗證、解密、組回來。dir 用來區分方向，錄下來倒著送也沒用 */
+  function chan(secret){
+    var ek=sha('wy-ctl|e|'+secret),mk=sha('wy-ctl|m|'+secret),box={},done={},dn=0;
+    function seal(txt,dir){var n=new Uint8Array(12);crypto.getRandomValues(n);var ct=cat(n,chacha(ek,n,TE.encode(txt)));return b64(cat(ct,hmac(mk,cat(TE.encode(dir+'|'),ct)).subarray(0,16)));}
+    function open(t,dir){
+      try{
+        var b=un64(t);if(b.length<29) return null;var ct=b.subarray(0,b.length-16),tg=b.subarray(b.length-16),m=hmac(mk,cat(TE.encode(dir+'|'),ct)),d=0,z;
+        for(z=0;z<16;z++) d|=m[z]^tg[z];if(d) return null;
+        return TD.decode(chacha(ek,ct.slice(0,12),ct.subarray(12)));
+      }catch(e){return null;}
+    }
+    return {
+      pack:function(txt,dir,max){
+        var out=[],id=rnd(8),p=0,parts=[];max=max||15000;
+        while(p<txt.length||!parts.length){var e=Math.min(txt.length,p+max),cc=txt.charCodeAt(e-1);if(e<txt.length&&cc>=55296&&cc<56320) e--;parts.push(txt.slice(p,e));p=e;}
+        parts.forEach(function(x,k){out.push(seal(id+'|'+k+'|'+parts.length+'|'+x,dir));});return out;
+      },
+      unpack:function(t,dir){
+        var s=open(t,dir);if(s===null) return null;
+        var a=s.indexOf('|'),b=s.indexOf('|',a+1),c=s.indexOf('|',b+1),id=s.slice(0,a),k=+s.slice(a+1,b),n=+s.slice(b+1,c),x=s.slice(c+1);
+        if(done[id]) return null;
+        if(n===1){done[id]=1;if(++dn>800){done={};dn=0;}return x;}
+        var q=box[id]||(box[id]={p:[],c:0,t:Date.now()});if(q.p[k]===undefined){q.p[k]=x;q.c++;}
+        if(q.c===n){delete box[id];done[id]=1;dn++;return q.p.join('');}
+        Object.keys(box).forEach(function(z){if(Date.now()-box[z].t>30000) delete box[z];});
+        return null;
+      }
+    };
+  }
+  function pw(p,salt){var h=sha(salt+'|'+p),z;for(z=0;z<1500;z++) h=sha(cat(h,u8(salt)));return hex(h);}
+  return {sha:function(x){return hex(sha(x));},hmac:hmac,chacha:chacha,chan:chan,rnd:rnd,pw:pw,relay:function(s){return hex(sha('wy-ctl|relay|'+s)).slice(0,32);},hex:hex};
+})();
 </script>
 <script>
 /* Roster parsing: plain functions, no DOM. */
@@ -3936,7 +4054,7 @@ reindex();
 var autoLite=false,introActive=false,introSkip=false,lastGK=null;
 function isLite(){return S.perf==='smooth'||(S.perf==='auto'&&autoLite);}
 var PERF_LABEL={auto:'華麗程度：自動',smooth:'華麗程度：流暢',fancy:'華麗程度：最華麗'};
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}if(typeof MOB!=='undefined'&&MOB&&MOB.changed)MOB.changed();}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}if(typeof MOB!=='undefined'&&MOB&&MOB.changed)MOB.changed();if(typeof CTL!=='undefined'&&CTL) CTL.changed();}
 
 var typed='',lastWin=null,lastRec=null,lastKey='',armedW=null,armedDel=null,armedClear=false,armedReplace=false,armedPerson=null,editingId=null,toastTimer=0;
 var rFilter='all',rQuery='',rLimit=150;
@@ -5552,7 +5670,7 @@ var GAME=(function(){
     if(T.left<=0){toast('請先設定倒數時間');return;}
     try{SFX.ensure();SFX.start();}catch(e){}
     T.run=true;T.end=performance.now()+T.left;T.lastSec=Math.ceil(T.left/1000);
-    clearInterval(T.timer);T.timer=setInterval(tick,100);renderTimer();
+    T.endAt=Date.now()+Math.round(T.left);clearInterval(T.timer);T.timer=setInterval(tick,100);renderTimer();
   }
   function pause(){
     if(T.run){T.left=Math.max(0,T.end-performance.now());}
@@ -5648,7 +5766,13 @@ var GAME=(function(){
   $('gmRand').addEventListener('click',randomPer);
   $('gmMore').addEventListener('click',function(){showAll=true;renderRoster();});
   $('gmUp').addEventListener('click',dismissUp);
-  return {switchTo:switchTo,addGame:addGame,delGame:delGame,open:openIt,close:closeIt,isOpen:function(){return isOpen;},key:key,render:function(){if(isOpen&&!root.hidden) render();},
+  function add(ms){
+    if(T.run){T.end=Math.max(performance.now()+500,T.end+ms);T.left=T.end-performance.now();T.endAt=Date.now()+Math.round(T.left);}
+    else T.left=Math.max(0,Math.min(5999000,T.left+ms));
+    renderTimer();
+  }
+  return {snap:function(){return {run:T.run,left:T.run?0:Math.round(T.left>0||isOpen?T.left:(S.game.min*60+S.game.sec)*1000),endAt:T.run?T.endAt:0};},toggle:start,reset:reset,add:add,closeUp:function(){upAt=0;dismissUp();},list:function(){var pl=pool();if(S.game.mode==='random'){var ok={};pl.forEach(function(r){ok[r.id]=r;});return sortP(S.game.picked.map(function(i){return ok[i];}).filter(Boolean));}return sortP(pl);},randomPer:randomPer,
+    switchTo:switchTo,addGame:addGame,delGame:delGame,open:openIt,close:closeIt,isOpen:function(){return isOpen;},key:key,render:function(){if(isOpen&&!root.hidden) render();},
     previewUp:function(){upOpen=false;timeUp();},timeLeft:function(){return T.left;},isRunning:function(){return T.run;},upShown:function(){return upOpen;}};
 })();
 
@@ -6485,6 +6609,7 @@ function showTab(name){
   Array.prototype.forEach.call(document.querySelectorAll('[data-panel]'),function(p){
     p.hidden=p.getAttribute('data-panel')!==name;
   });
+  if(name==='ctl') setTimeout(function(){CTL.tab();},0);
   if(name==='anim') buildFontChips();
   if(name==='mobile'&&typeof MOB!=='undefined'&&MOB) MOB.panel();
 }
@@ -6985,13 +7110,14 @@ function parseBackup(txt){
   if(!roster.length||!prizes.length) return null;
   var pid={};prizes.forEach(function(p){pid[p.id]=1;});
   var winners=(Array.isArray(o.winners)?o.winners:[]).filter(function(w){return w&&w.id&&pid[w.pid];}).map(function(w){
-    return {id:String(w.id),store:String(w.store||''),name:String(w.name||''),pid:String(w.pid),t:Number(w.t)||Date.now()};
+    return {id:String(w.id),store:String(w.store||''),name:String(w.name||''),pid:String(w.pid),t:Number(w.t)||Date.now(),c:+w.c||undefined,cb:w.cb?String(w.cb).slice(0,20):undefined};
   });
   var secrets=Array.isArray(o.secrets)?o.secrets.filter(function(x){return x&&/^\d{6}$/.test(String(x.code));}).map(function(x){
     return {id:String(x.id||uid()),code:String(x.code),label:String(x.label||'加碼'),level:Math.max(1,Math.min(3,parseInt(x.level,10)||2)),quota:Math.max(0,parseInt(x.quota,10)||0)};
   }):undefined;
   var st={roster:roster,isSample:!!o.isSample,prizes:prizes,current:String(o.current||''),winners:winners,allowDup:!!o.allowDup,calm:!!o.calm,secrets:secrets};
   ['perf','reveal','mascot','enter','xfPool','beltArt','skin','tierLook','intro','introTitle','introSub','introTitleSize','introSubSize','introEn','introTag','introLogo','introSeal','introNeon','introSnd','introCurtain','introVoice','introFont','ticket','wt','introLen','introMode','walkers','xfDur','music','games','gameCur','game','credit','ui','showClock','sfxVol','mq','belt','fw','showcase','elig','finale','ended','logo','feedback','fbSeen'].forEach(function(k){if(o[k]!==undefined) st[k]=o[k];});
+  if(Array.isArray(o.flow)) st.flow=o.flow.slice(0,40);
   return normalize(st);
 }
 var armedRestore=false;
@@ -7903,18 +8029,18 @@ var FIN=(function(){
     $$('finDef').addEventListener('click',function(){S.finale=normFinale();save();fill();toast('片尾文字已改回預設');});
     $$('finReset').addEventListener('click',function(){S.ended=false;save();try{if(MOB.snapNow) MOB.snapNow();}catch(e){}renderState();toast('已取消「活動已結束」狀態，手機恢復一般畫面');});
   })();
-  return {isOpen:function(){return openF;},dlgOpen:function(){return !!stage;},key:key,fill:fill,start:begin,open:showDlg,text:text,seek:function(t){useAC=false;t0=performance.now()/1000-t;si=0;while(si<FILMS.SFX.length&&FILMS.SFX[si][0]<t) si++;},time:function(){return now()-t0;}};
+  return {close:close,isOpen:function(){return openF;},dlgOpen:function(){return !!stage;},key:key,fill:fill,start:begin,open:showDlg,text:text,seek:function(t){useAC=false;t0=performance.now()/1000-t;si=0;while(si<FILMS.SFX.length&&FILMS.SFX[si][0]<t) si++;},time:function(){return now()-t0;}};
 })();
 
 /* ---------- 手機掃碼查詢與中獎推播（MQTT 公共 broker，兩邊都由瀏覽器連出去，不需要自己架伺服器） ---------- */
 var MOB=(function(){
   var CK='weiya-lottery-mob';
-  var cfg={on:true,room:'',url:'',b:'a',mask:true,delay:1.5,desk:'領獎處',badge:true,ig:'tph12_',via:'',qrv:'mac',nv:0,ph:'calm',wt:'n'};
+  var cfg={on:true,room:'',url:'',b:'a',mask:true,delay:1.5,desk:'領獎處',badge:true,ig:'tph12_',via:'',qrv:'mac',nv:0,ph:'calm',wt:'n',fs:100};
   try{
     var o0=JSON.parse(localStorage.getItem(CK)||'null');
     if(o0&&typeof o0==='object') Object.keys(cfg).forEach(function(k){if(k in o0&&typeof o0[k]===typeof cfg[k]) cfg[k]=o0[k];});
   }catch(e){}
-  function persist(){try{localStorage.setItem(CK,JSON.stringify(cfg));}catch(e){}}
+  function persist(){try{localStorage.setItem(CK,JSON.stringify(cfg));}catch(e){}if(typeof CTL!=='undefined'&&CTL) CTL.changed();}
   function rnd(n){
     var c='abcdefghjkmnpqrstuvwxyz23456789',s='',i,a=null;
     try{a=new Uint32Array(n);crypto.getRandomValues(a);}catch(e){a=null;}
@@ -8062,7 +8188,7 @@ var MOB=(function(){
   function publishCfg(){
     if(!net||!cfg.on) return;
     var lg=(typeof S!=='undefined'&&S&&typeof S.logo==='string')?S.logo:'';
-    net.pub(T('cf'),JSON.stringify({v:1,t:Date.now(),ig:cfg.ig||'',lg:lg,ui:cfg.ph,wt:cfg.wt,fn:S.introFont||''}),true);
+    net.pub(T('cf'),JSON.stringify({v:1,t:Date.now(),ig:cfg.ig||'',lg:lg,ui:cfg.ph,wt:cfg.wt,fn:S.introFont||'',fs:cfg.fs}),true);
   }
   /* 跑馬燈：文字、顏色、速度、跑法都跟大螢幕一樣（獨立一則保留訊息，改字時不用重送 LOGO） */
   var mqPub='';
@@ -8112,8 +8238,10 @@ var MOB=(function(){
 
   /* ----- phone login: the roster itself is never published ----- */
   function onMsg(t,p){
+    if(t===T('cu')){if(typeof CTL!=='undefined') CTL.onMsg(p);return;}
     if(t!==T('up')) return;
     var m;try{m=JSON.parse(p);}catch(e){return;}
+    if(m&&m.k==='vt'){if(/^\w{4,24}$/.test(m.s||'')&&CTL.onVote(m,byId.get(String(m.id)))) net&&net.pub(T('a/'+m.s),JSON.stringify({k:'vt',v:m.v,o:m.o}),false);return;}
     if(m&&m.k==='fb'){onFeedback(m);return;}
     if(m&&m.k==='pr'){onPresence(m);return;}
     if(!m||m.k!=='lg'||typeof m.s!=='string'||!/^\w{4,24}$/.test(m.s)) return;
@@ -8282,11 +8410,11 @@ var MOB=(function(){
       net=openNets({role:'host',will:will,onmsg:onMsg,
         onstatus:function(s,n){netState=s;nOn=n||0;ui();},
         onlist:ui,
-        onopen:function(){mqPub='';publishStatus();publishSnap(true);publishCfg();publishMq(true);setTimeout(function(){sendEv({k:'ps'});},2500);}});   /* 'ps'：請已登入的手機重新報到，名單才不會在重開頁面後是空的 */
+        onopen:function(){mqPub='';publishStatus();publishSnap(true);publishCfg();publishMq(true);relay();try{if(typeof CTL!=='undefined') CTL.votePub();}catch(e){}setTimeout(function(){sendEv({k:'ps'});},2500);}});   /* 'ps'：請已登入的手機重新報到，名單才不會在重開頁面後是空的 */
     }catch(e){net=null;}
     if(!net){netState='error';ui();return;}
     netState='connecting';
-    net.sub(T('up'));
+    net.sub(T('up'));net.sub(T('cu'));
     net.connect();
     tHb=setInterval(heartbeat,15000);
     ui();
@@ -8360,6 +8488,7 @@ var MOB=(function(){
     $('mbOn').checked=!!cfg.on;
     $('mbUrl').value=cfg.url;
     Array.prototype.forEach.call($('mbVia').children,function(b){var on=b.getAttribute('data-v')===via();b.classList.toggle('on',on);b.setAttribute('aria-checked',on?'true':'false');});
+    $('mbFs').value=cfg.fs;$('mbFsVal').textContent=cfg.fs;
     Array.prototype.forEach.call($('mbPh').children,function(b){var on=b.getAttribute('data-v')===cfg.ph,im=b.firstChild;b.classList.toggle('on',on);b.setAttribute('aria-checked',on?'true':'false');if(!im.getAttribute('src')&&G2.IMG[im.getAttribute('data-p')]) im.src='data:image/webp;base64,'+G2.IMG[im.getAttribute('data-p')];});
     $('mbQrv').value=cfg.qrv==='git'?'git':'mac';$('mbQrvW').hidden=via()!=='both';
     $('mbViaNote').textContent=via()==='git'?(hasMac()?'':'目前是直接開網頁。想改用電腦終端機，請從資料夾裡的「啟動主機.command」開啟。'):hasMac()?'主機程式已連上。活動期間請不要關掉終端機視窗，也不要闔上 Mac。':'這個頁面不是從主機程式開啟的，終端機連線不會動作。請連按兩下「啟動主機.command」。';
@@ -8388,6 +8517,7 @@ var MOB=(function(){
   function bind(){
     $('mbOn').addEventListener('change',function(){cfg.on=$('mbOn').checked;persist();if(!cfg.on) clearRemote();connect();refreshAll();});
     $('mbVia').addEventListener('click',function(e){var b=e.target.closest('button');if(!b) return;cfg.via=b.getAttribute('data-v');persist();connect();refreshAll();macPoll();toast('手機連線方式：'+b.querySelector('b').textContent);});
+    var fsT=0;$('mbFs').addEventListener('input',function(){cfg.fs=Math.max(80,Math.min(150,parseInt($('mbFs').value,10)||100));$('mbFsVal').textContent=cfg.fs;persist();clearTimeout(fsT);fsT=setTimeout(publishCfg,250);if(typeof CTL!=='undefined') CTL.changed();});
     $('mbPh').addEventListener('click',function(e){var b=e.target.closest('button');if(!b) return;cfg.ph=b.getAttribute('data-v');persist();publishCfg();panel();toast('手機介面改為「'+b.querySelector('b').textContent+'」');});
     $('mbQrv').addEventListener('change',function(){cfg.qrv=$('mbQrv').value;persist();refreshAll();});
     $('mbUrl').addEventListener('change',function(){cfg.url=$('mbUrl').value.trim();persist();refreshAll();});
@@ -8463,12 +8593,456 @@ var MOB=(function(){
       m.textContent='已對所有已登入的手機送出測試通知。';m.className='note tone-ok';
     });
   }
+  function relay(){macFile('/api/ctl',CX.relay(CTL.key()));}   /* 告訴主機程式：哪一把通行碼是主控台 */
+  function ctlUrl(k){
+    var h='#r='+cfg.room+'&k='+k+(cfg.b!=='a'?'&b='+encodeURIComponent(cfg.b):''),b=baseUrl(),g='';
+    if(/^https?:/i.test(b)&&!(hasMac()&&!/^https?:/i.test(cfg.url))) g=b.replace(/[^\/]*$/,'')+'tph0112control3.html'+h;
+    return {git:via()!=='mac'?g:'',mac:hasMac()&&via()!=='git'&&macInfo.url?macInfo.url+'/control'+h:'',hasMac:hasMac()&&via()!=='git'};
+  }
+  var X={net:function(){return net&&netState==='connected'?net:null;},T:T,ev:sendEv,online:onlineRows,nets:brokerText,relay:relay,ctlUrl:ctlUrl,fbSave:macFb,
+    info:function(){return {v:via(),s:netState,m:macInfo.mode||'',l:net&&net.list?net.list().map(function(x){return [x.n,x.ok?1:0];}):[]};},
+    ring:function(id){if(!net||netState!=='connected') return false;sendEv({k:'w',test:1,e:[Date.now(),id==='*'?'*':hashOf(id),'彩排測試','','這是測試通知，不是真的中獎','g'],d:cfg.desk});return true;},
+    newRoom:function(){clearRemote();cfg.room=rnd(10);persist();logins={};nLogin=0;connect();refreshAll();}};
   function init(){
     diff();bind();drawStrip();connect();ui();macPoll();macRestore();
     window.addEventListener('pagehide',disconnect);
     setInterval(onlineUi,4000);
   }
-  return {init:init,changed:changed,publishMq:publishMq,onlineUi:onlineUi,profile:profile,cfgChanged:publishCfg,fbUi:fbUi,snapNow:snapNow,setWt:function(v){cfg.wt=v;persist();publishCfg();},panel:panel,qr:qr,qrOpen:qrOpen,cfg:cfg,state:function(){return {online:onlineRows().length,onlineIds:onlineRows().map(function(r){return r.id;}),fb:fbList().length,net:netState,logins:nLogin,known:Object.keys(known).length,room:cfg.room,url:phoneUrl(),snapBytes:snapBytes,vis:visible().length};}};
+  return {x:X,init:init,changed:changed,publishMq:publishMq,onlineUi:onlineUi,profile:profile,cfgChanged:publishCfg,fbUi:fbUi,snapNow:snapNow,setWt:function(v){cfg.wt=v;persist();publishCfg();},panel:panel,qr:qr,qrOpen:qrOpen,cfg:cfg,state:function(){return {online:onlineRows().length,onlineIds:onlineRows().map(function(r){return r.id;}),fb:fbList().length,net:netState,logins:nLogin,known:Object.keys(known).length,room:cfg.room,url:phoneUrl(),snapBytes:snapBytes,vis:visible().length};}};
+})();
+
+/* ==================== 主控台（大螢幕端）：配對、帳號權限、指令、狀態同步、畫面覆蓋 ==================== */
+var CTL=(function(){
+  var CK='weiya-lottery-ctl',ALL=['live','show','game','music','prize','roster','claim','phone','look','fb','data','end','acct'];
+  var ROLE={admin:ALL,host:['live','show','game','music','claim','end'],sound:['music','game','show'],desk:['claim','roster','fb','phone'],view:[]};
+  var ROLEN={admin:'最高管理員',host:'主持人',sound:'音控',desk:'服務台',view:'只能看'};
+  var D={v:1,on:true,key:'',users:[],sess:[],log:[],marks:{},vote:null,ov:null,bar:null,dim:0,lock:false};
+  try{var o0=JSON.parse(localStorage.getItem(CK)||'null');if(o0&&typeof o0==='object') Object.keys(D).forEach(function(k){if(k in o0&&o0[k]!==undefined) D[k]=o0[k];});}catch(e){}
+  if(!/^[a-z0-9]{20}$/.test(D.key)) D.key=CX.rnd(20);
+  ['users','sess','log'].forEach(function(k){if(!Array.isArray(D[k])) D[k]=[];});if(!D.marks||typeof D.marks!=='object') D.marks={};
+  var pT=0;function persist(){clearTimeout(pT);pT=setTimeout(function(){try{localStorage.setItem(CK,JSON.stringify(D));}catch(e){}},60);uiCtl();}
+  function flushP(){try{localStorage.setItem(CK,JSON.stringify(D));}catch(e){}}
+  window.addEventListener('pagehide',flushP);
+  var ch=CX.chan(D.key),nz={},rev=1,live0='',fails={},acks={},ackL=[],snaps=[],SN='weiya-lottery-snaps';
+  try{var s0=JSON.parse(localStorage.getItem(SN)||'[]');if(Array.isArray(s0)) snaps=s0;}catch(e){}
+  function now(){return Date.now();}
+  function touch(){rev++;}
+  function user(id){return D.users.filter(function(u){return u.id===id;})[0];}
+  function can(u,p){return !p||u.perm.indexOf(p)>=0;}
+  function anyOf(u,l){return l.some(function(p){return can(u,p);});}
+  function active(s){return now()-s.t<40000;}
+  function sess(tok){return D.sess.filter(function(s){return s.tok===tok;})[0];}
+  function logIt(u,x){D.log.push({t:now(),u:u?u.id:'',n:u?u.name:'大螢幕',x:String(x).slice(0,140)});if(D.log.length>500) D.log=D.log.slice(-400);touch();persist();}
+
+  /* ----- 傳送 ----- */
+  function sendTo(sid,o){var n=MOB.x&&MOB.x.net();if(!n) return;ch.pack(JSON.stringify(o),'c').forEach(function(f){n.pub(MOB.x.T('c/'+sid),f,false);});}
+  function ackTo(sid,id,ok,m,d){var o={k:'ok',i:id,ok:ok?1:0,m:m||''};if(d!==undefined) o.d=d;acks[id]=o;ackL.push(id);if(ackL.length>200) delete acks[ackL.shift()];sendTo(sid,o);}
+
+  /* ----- 各區資料 ----- */
+  function per(p){return p?{id:p.id,s:p.store||'',n:p.name||'',r:p.rank||p.title||'',e:eligOf(p)}:null;}
+  function mode(){
+    if(FIN.isOpen()) return 'end';if(introActive) return introReady?'intro2':'intro';if(GRAND.isOpen()) return 'grand';if(BONUS.isOpen()) return 'bonus';
+    if(GAME.isOpen()) return 'game';if(!$('pzv').hidden) return 'showcase';if(!$('rates').hidden) return 'rates';return 'draw';
+  }
+  function hid(p){return !!p.tier&&!winnersOf(p.id).length;}
+  var SEC={
+    live:[null,function(){
+      var p=curPrize(),ws=winnersOf(p.id),ev=evaluate(),st=statsCalc(),mu=MUSIC.state(),g=S.game,gs=GAME.snap();
+      return {mode:mode(),ty:typed,ev:ev.kind,p:per(ev.person),pr:ev.prior?plainById(ev.prior.pid):'',cur:{id:p.id,n:shownName(p),g:groupLabel(p),tier:p.tier||'',q:p.quota,w:ws.length},
+        st:{tot:st.tot,d:st.drawn,pct:st.pct,per:st.persons,ros:S.roster.length},w:S.winners.slice(-8).reverse().map(function(w){var q=prizeById(w.pid);return [w.t+':'+w.id,w.id,w.name,w.store,q?shownName(q):'',w.c?1:0];}),
+        end:S.ended?1:0,on:MOB.state().online,lg:MOB.state().logins,fb:Math.max(0,S.feedback.length-(+S.fbSeen||0)),smp:S.isSample?1:0,
+        mu:{on:S.music.on?1:0,pl:mu.playing?1:0,nm:mu.name,id:mu.id,v:S.music.vol,fx:S.sfxVol==null?70:S.sfxVol,ctx:MUSIC.ctxState()},
+        gm:{op:GAME.isOpen()?1:0,run:gs.run?1:0,left:gs.left,end:gs.endAt,up:GAME.upShown()?1:0,cur:S.gameCur,n:S.games.length,ti:g.title,min:g.min,sec:g.sec,fo:g.focus?1:0},
+        ov:D.ov,bar:D.bar,dim:D.dim,lock:D.lock?1:0,qr:MOB.qrOpen()?1:0,sheet:$('sheet').hidden?0:1,vis:document.hidden?0:1,net:MOB.x?MOB.x.info():null,vt:D.vote?{on:D.vote.on,n:Object.keys(D.vote.a||{}).length}:null,calm:S.calm?1:0,snd:actx()};
+    }],
+    prizes:[['live','prize','claim'],function(u){return S.prizes.map(function(p){return {id:p.id,g:p.tier?'':(p.group||'未分店'),tier:p.tier||'',n:p.tier?(can(u,'prize')?p.name:(hid(p)?'':p.name)):p.name,h:hid(p)?1:0,q:p.quota,w:winnersOf(p.id).length};});}],
+    winners:[['live','claim','data'],function(){return S.winners.map(function(w){return [w.t,w.id,w.name||'',w.store||'',w.pid,w.c||0,w.cb||''];});}],
+    roster:[['roster','live','claim'],function(){return S.roster.map(function(r){return [r.id,r.store||'',r.name||'',r.rank||r.title||'',r.hire||''];});}],
+    fb:[['fb'],function(){return {seen:+S.fbSeen||0,l:S.feedback.map(function(f){var m=D.marks[f.t+f.id]||{};return [f.t,f.id,f.store,f.name,f.rank,f.text,m.s?1:0,m.d?1:0,m.m||''];})};}],
+    online:[['phone','claim'],function(){return MOB.x.online().map(function(r){return [r.id,r.store,r.name,r.rank,Math.round(r.t/10000)*10,r.n];});}],
+    music:[['music'],function(){return {cats:MUSIC.cats,c:S.music.cats,sh:S.music.shuf!==false?1:0,l:MUSIC.tracks().map(function(t){return [t.id,t.name,t.cat];})};}],
+    games:[['game'],function(){return S.games.map(function(g){return {id:g.id,ti:g.title,su:g.sub,ru:g.rules,min:g.min,sec:g.sec,en:g.enter,sz:g.sizes,lv:g.levels,md:g.mode,pk:g.picked.length};});}],
+    gpick:[['game'],function(){return {ch:GAME_CHIPS.map(function(c){return c[0];}),l:GAME.list().map(function(r){return [r.id,r.store||'',r.name||'',r.rank||''];}).slice(0,400)};}],
+    defs:[['look','phone','game','music','prize','roster','end','live','show'],function(u){return defs(u);}],
+    secrets:[['prize','show'],function(){return {st:STYLES,l:S.secrets.map(function(x){return {id:x.id,c:x.code,l:x.label,v:x.level,s:x.style||'fireworks',q:x.quota};})};}],
+    showcase:[['prize'],function(){return S.showcase.map(function(x){return [x.id,x.name,x.qty,x.note||''];});}],
+    phone:[['phone'],function(){var c=MOB.cfg;return {on:c.on?1:0,ph:c.ph,wt:c.wt,fs:c.fs,desk:c.desk,mask:c.mask?1:0,room:c.room,url:MOB.state().url,st:$('mbStatus').textContent,net:MOB.x.nets()};}],
+    acct:[['acct'],function(){return {role:ROLEN,def:ROLE,u:D.users.map(function(u){return {id:u.id,n:u.name,s:u.store||'',r:u.role,p:u.perm,d:u.def?1:0,l:u.last||0,off:u.off?1:0};}),s:D.sess.filter(active).map(function(s){return [s.sid,s.uid,(user(s.uid)||{}).name||'',s.dev||'',s.t0];})};}],
+    log:[['acct','data'],function(){return D.log.slice(-250).map(function(l){return [l.t,l.u,l.n,l.x];});}],
+    flow:[['show','live'],function(){return S.flow||[];}],
+    vote:[['show'],function(){return voteView();}],
+    snaps:[['data'],function(){return snaps.map(function(s){return [s.t,s.n,s.r,s.w,s.p];});}]
+  };
+  function actx(){try{var a=MUSIC.ctxState();return a==='running'||(G2.AU.ctx&&G2.AU.ctx.state==='running')?1:0;}catch(e){return 0;}}
+
+  /* ----- 設定鏡像：把大螢幕的每一個設定讀出來，主控台自動長出一樣的控制項 ----- */
+  var PP={roster:'roster',prizes:'prize',secrets:'prize',anim:'look',game:'game',marquee:'look',mobile:'phone',records:'end'},SKIP=/^(rosterText|pickFile|rosterFile|swapCols|mergeRoster|replaceRoster|pStore|pId|pName|pHire|pRank|pSubmit|pClear|rSearch|copyRoster|copyBox2?|prizeText|prizeDefStore|applyPrizes|npStore|npName|npQty|sc[A-Z]\w*|mbLink|mbCopy|mbOpen|mbCopyBox|onQ|onCopy|onCopyBox|fbDl|fbCopy|fbClear|fbCopyBox|mbRoom|mbTestId|mbTest|mbTestAll|addSecret|dlWinners|copyWinners|clearWinners|copyBackup|backupBox|restoreText|restoreBtn|musicFile|introFontFile|gmPick|gmAdd|gmDup|gmDel|musicPlay|musicPrev|musicNext|setSearch|revMaskStar)$/;
+  var CH=['tkPick','wtBig','wtPh','introFontChips','mbPh','mbVia'];
+  function lab(e){
+    var l=e.id&&document.querySelector('#sheet label[for="'+e.id+'"]')||e.closest('label'),c;if(!l){var f=e.closest('.fld');l=f&&f.querySelector('.lbl');}
+    if(!l) return e.getAttribute('aria-label')||'';c=l.cloneNode(true);Array.prototype.forEach.call(c.querySelectorAll('input,select,textarea,button'),function(x){x.remove();});Array.prototype.forEach.call(c.querySelectorAll('b[id]'),function(b){b.textContent='{v}';});return c.textContent.replace(/\s+/g,' ').trim();
+  }
+  function panels(u){return Object.keys(PP).filter(function(k){return can(u,PP[k])||(k==='anim'&&can(u,'music'));}).map(function(k){return document.querySelector('#sheet .panel[data-panel="'+k+'"]');}).filter(Boolean);}
+  function eachItem(g,fn){
+    var done=[],rad={};
+    Array.prototype.forEach.call(g.querySelectorAll('input,select,textarea,button'),function(e){
+      var c=e.closest(CH.map(function(x){return '#'+x;}).join(',')+',#xfPool');
+      if(c){if(done.indexOf(c)<0){done.push(c);fn(c.id,c.id==='xfPool'?'multi':'choice',c);}return;}
+      if(e.type==='radio'){if(!rad[e.name]){rad[e.name]=1;fn('r:'+e.name,'radio',e);}return;}
+      if(!e.id||SKIP.test(e.id)||/^(pn|pq|sc|sl|sv|ss|sq)-/.test(e.id)) return;
+      if(e.type==='file'){fn(e.id,'img',e);return;}
+      fn(e.id,e.tagName==='SELECT'?'select':e.tagName==='TEXTAREA'?'area':e.tagName==='BUTTON'?'btn':e.type==='checkbox'?'check':e.type==='range'?'range':e.type==='number'?'num':e.type==='date'?'date':'text',e);
+    });
+  }
+  function radios(n){return Array.prototype.slice.call(document.querySelectorAll('#sheet input[type=radio][name="'+n+'"]'));}
+  function defs(u){
+    return panels(u).map(function(p){
+      var key=p.getAttribute('data-panel');
+      return {k:key,l:tabLabel(key),g:Array.prototype.map.call(p.querySelectorAll(':scope>.grp'),function(g){
+        var it=[];
+        eachItem(g,function(k,t,e){
+          var o={k:k,t:t};
+          if(t==='choice') {o.l=(e.closest('.fld')&&e.closest('.fld').querySelector('.lbl')||e.previousElementSibling||{textContent:''}).textContent.trim();o.o=Array.prototype.map.call(e.children,function(b,i){var n=b.querySelector('b,.fc-n')||(b.querySelector('span')||b),s=b.querySelector('small');if(!s&&b.querySelector('b')) s=b.querySelector('span');return [b.getAttribute('data-v')||b.getAttribute('data-f')||String(i),n.textContent.trim(),s?s.textContent.trim():''];});}
+          else if(t==='multi'){o.l='隨機時會用到的款式';o.o=Array.prototype.map.call(e.querySelectorAll('input'),function(i){return [i.value,i.parentNode.textContent.trim()];});}
+          else if(t==='radio'){o.l='播放方式';o.o=radios(e.name).map(function(r){return [r.value,(r.closest('label')||document.querySelector('label[for="'+r.id+'"]')||{textContent:r.value}).textContent.replace(/\s+/g,' ').trim()];});}
+          else if(t==='btn'){o.l=e.textContent.trim();if(/danger/.test(e.className)) o.x=1;}
+          else{
+            o.l=lab(e);
+            if(t==='select') o.o=Array.prototype.map.call(e.options,function(q){return [q.value,q.textContent];});
+            if(t==='range'||t==='num'){o.a=e.min;o.b=e.max;o.s=e.step;}
+            if(t==='text'||t==='area'){if(e.maxLength>0) o.m=e.maxLength;if(e.placeholder) o.h=e.placeholder;if(e.readOnly) o.ro=1;}
+          }
+          it.push(o);
+        });
+        var h=g.querySelector('summary h3'),sm=g.querySelector('summary small');
+        return {h:h?h.textContent.replace(/（.*$/,''):'',s:sm?sm.textContent:'',i:it};
+      }).filter(function(g){return g.i.length;})};
+    });
+  }
+  function val(k,t,e){
+    if(t==='choice'){var r='';Array.prototype.forEach.call(e.children,function(b,i){if(b.classList.contains('on')) r=b.getAttribute('data-v')||b.getAttribute('data-f')||String(i);});return r;}
+    if(t==='multi') return Array.prototype.map.call(e.querySelectorAll('input'),function(i){return i.checked?'1':'0';}).join('');
+    if(t==='radio'){var q=radios(e.name).filter(function(x){return x.checked;})[0];return q?q.value:'';}
+    if(t==='check') return e.checked?1:0;
+    if(t==='btn') return e.textContent.trim()+(e.disabled||e.hidden?'\u0001':'');
+    if(t==='img') return '';
+    return e.value;
+  }
+  function vals(u){var o={};panels(u).forEach(function(p){Array.prototype.forEach.call(p.querySelectorAll(':scope>.grp'),function(g){eachItem(g,function(k,t,e){if(t!=='img') o[k]=val(k,t,e);});});});return o;}
+  function syncDom(){
+    var a=document.activeElement,inS=a&&a.closest&&a.closest('#sheet')&&!$('sheet').hidden;if(inS) return;
+    try{fillMusic();fillGame();fillMq();fillAnim();buildFontChips();}catch(e){}
+    try{if($('sheet').hidden||curTab!=='mobile') MOB.panel();}catch(e){}
+    try{renderEligPanel();$('allowDup').checked=S.allowDup;$('perfMode').value=S.perf;$('calmMode').checked=!!S.calm;}catch(e){}
+    try{var ui=normUi(S.ui);$('showClock').checked=S.showClock!==false;$('clockPos').value=ui.clockPos;$('uiWinners').checked=ui.showWinners;$('uiProgress').checked=ui.showProgress;$('uiRates').checked=ui.showRates;$('creditOn').checked=S.credit.on;$('creditText').value=S.credit.text;$('creditSize').value=S.credit.size;}catch(e){}
+    try{$('revStyle').value=S.reveal.style;$('revLevel').value=String(S.reveal.level);$('revCount').checked=!!S.reveal.countdown;$('revGrand').checked=S.reveal.grand!==false;$('revMaskOn').checked=S.reveal.maskOn!==false;$('revMaskTxt').value=S.reveal.maskTxt;$('revHide').checked=!!S.reveal.hide;}catch(e){}
+  }
+  function permOf(k){
+    var g=null,e=k.slice(0,2)==='r:'?radios(k.slice(2))[0]:$(k);if(!e) return '-';g=e.closest('.panel');if(!g||SKIP.test(k)) return '-';
+    if(/^(music|cat|sfxVol)/.test(k)) return 'music';return PP[g.getAttribute('data-panel')]||'-';
+  }
+  function fire(e,n){e.dispatchEvent(new Event(n,{bubbles:true}));}
+  function setCtl(k,v){
+    var e;if(k.slice(0,2)==='r:'){e=radios(k.slice(2)).filter(function(r){return r.value===v;})[0];if(e&&!e.checked) e.click();return;}
+    e=$(k);if(!e) return;
+    if(CH.indexOf(k)>=0){Array.prototype.forEach.call(Array.prototype.slice.call(e.children),function(b,i){if((b.getAttribute('data-v')||b.getAttribute('data-f')||String(i))===String(v)) b.click();});return;}
+    if(k==='xfPool'){Array.prototype.forEach.call(Array.prototype.slice.call(e.querySelectorAll('input')),function(i,z){var w=String(v).charAt(z)==='1';if(i.checked!==w){i.checked=w;}});var i0=e.querySelector('input');if(i0) fire(i0,'change');return;}
+    if(e.type==='checkbox'){if(e.checked!==!!+v) e.click();return;}
+    e.value=String(v);fire(e,'input');fire(e,'change');
+  }
+  function toFile(d,n){var m=/^data:(image\/[a-z+]+);base64,(.+)$/.exec(d);if(!m) return null;var s=atob(m[2]),b=new Uint8Array(s.length),i;for(i=0;i<s.length;i++) b[i]=s.charCodeAt(i);return new File([b],n||'image.png',{type:m[1]});}
+
+  /* ----- 畫面覆蓋：公告、休息倒數、投票、全黑、亮度 ----- */
+  var box=null,bar=null,dimE=null,ovSig='',tick0=0,lockE=null;
+  function build(){
+    box=el('div','cov');box.id='cov';box.hidden=true;bar=el('div','cbar');bar.hidden=true;dimE=el('div','cdim');dimE.hidden=true;lockE=el('div','clock');lockE.textContent='主控台操作中';lockE.hidden=true;
+    document.body.append(dimE,box,bar,lockE);box.addEventListener('click',function(e){if(e.isTrusted){ovSet(null);persist();touch();}});
+  }
+  function fitB(e,max,min,hh){hh=innerHeight*(hh||.6);e.style.fontSize=max+'px';var g=0;while(g++<40&&(e.scrollWidth>e.clientWidth+1||e.offsetHeight>hh)&&parseFloat(e.style.fontSize)>min) e.style.fontSize=(parseFloat(e.style.fontSize)*.93)+'px';}
+  function ovSet(o){D.ov=o;ovSig='';ovDraw();}
+  function mmss(ms){var s=Math.max(0,Math.ceil(ms/1000)),m=Math.floor(s/60);s%=60;return (m<10?'0':'')+m+':'+(s<10?'0':'')+s;}
+  function ovDraw(){
+    if(!box) return;var o=D.ov,t=now(),sig=JSON.stringify([o,o&&o.k==='vote'?voteView():0]);
+    if(o&&o.k==='notice'&&o.end&&t>=o.end){D.ov=null;persist();touch();o=null;sig='null';}
+    if(D.bar&&D.bar.end&&t>=D.bar.end){D.bar=null;persist();touch();}
+    if(sig!==ovSig){
+      var chg=ovSig!==''||!!o;ovSig=sig;box.textContent='';box.hidden=!o;
+      if(o){
+        box.className='cov k-'+o.k+(chg?' in':'');
+        if(o.k==='black'){if(o.logo) box.append(el('div','cv-logo',brandTitle()));}
+        else{
+          var w=el('div','cv-in');box.append(w);
+          if(o.k==='vote'){
+            var v=voteView();w.classList.add('vt');w.append(el('div','cv-sub',v.on?'拿起手機投票':'投票結果'));var q=el('div','cv-t',v.q);w.append(q);var L=el('div','cv-vl');w.append(L);
+            v.o.forEach(function(x,i){var r=el('div','cv-v'+(v.show&&x[1]>0&&x[1]===v.mx?' top':''));r.style.setProperty('--p',v.show&&v.n?(x[1]/v.n).toFixed(3):0);r.append(el('i'),el('span',null,x[0]),el('b',null,v.show?x[1]+' 票':''));L.append(r);});
+            w.append(el('div','cv-sub',v.n+' 人已投票'));fitB(q,innerWidth*.055,24,.2);
+          }else{
+            if(o.ti) w.append(el('div','cv-sub',o.ti));
+            if(o.k==='break'){var d=el('div','cv-n','--:--');d.id='cvN';w.append(d);if(o.tx) w.append(el('div','cv-x',o.tx));}
+            else{var tt=el('div','cv-t',o.tx||'');w.append(tt);tt.style.whiteSpace='pre';fitB(tt,innerWidth*.1,innerWidth*.05);if(tt.scrollWidth>tt.clientWidth+1||tt.offsetHeight>innerHeight*.6){tt.style.whiteSpace='pre-line';fitB(tt,innerWidth*.062,26);}}
+          }
+        }
+      }
+    }
+    if(o&&o.k==='break'){var n=$('cvN'),lf=o.pz!=null?o.pz:o.end-t;if(n){var s=lf>0?mmss(lf):(o.fin||'準備開始');if(n.textContent!==s) n.textContent=s;n.classList.toggle('done',lf<=0);}
+      if(lf<=0&&!o.rung){o.rung=1;persist();touch();ovSig=JSON.stringify([o,0]);try{SFX.start();}catch(e){}}}
+    var bt=D.bar?D.bar.tx:'';if(bar.textContent!==bt) bar.textContent=bt;bar.hidden=!bt;
+    dimE.hidden=!(D.dim>0);dimE.style.opacity=(D.dim/100).toFixed(2);lockE.hidden=!D.lock;
+  }
+  function voteView(){var v=D.vote;if(!v) return null;var c=v.o.map(function(){return 0;}),n=0,k;for(k in v.a){if(c[v.a[k]]!==undefined){c[v.a[k]]++;n++;}}return {id:v.id,q:v.q,on:v.on?1:0,show:v.show?1:0,n:n,mx:Math.max.apply(null,c.concat([0])),o:v.o.map(function(x,i){return [x,c[i]];})};}
+  function votePub(){var n=MOB.x&&MOB.x.net();if(!n) return;var v=D.vote;n.pub(MOB.x.T('vt'),v?JSON.stringify({v:1,t:now(),id:v.id,q:v.q,o:v.o,on:v.on?1:0,r:v.show&&!v.on?voteView().o.map(function(x){return x[1];}):null}):JSON.stringify({v:1,t:now(),id:''}),true);}
+  function onVote(m,per_){var v=D.vote;if(!v||!v.on||m.v!==v.id||!per_) return false;var i=+m.o;if(!(i>=0&&i<v.o.length)) return false;v.a[per_.id]=i;touch();persist();return true;}
+
+  /* ----- 還原點 ----- */
+  function snap(n){
+    try{var st=JSON.parse(JSON.stringify(S));st.mascot.imgs=[];st.introLogo='';st.logo='';snaps.push({t:now(),n:n,r:S.roster.length,w:S.winners.length,p:S.prizes.length,d:st});while(snaps.length>8) snaps.shift();
+      for(;;){try{localStorage.setItem(SN,JSON.stringify(snaps));break;}catch(e){if(snaps.length<2) break;snaps.shift();}}touch();}catch(e){}
+  }
+  function useState(o,keep){
+    if(keep){o.logo=S.logo;o.introLogo=S.introLogo;o.mascot.imgs=S.mascot.imgs;}
+    S=o;reindex();typed='';idInput.value='';lastWin=null;lastRec=null;openStores=null;document.documentElement.classList.toggle('calm',!!S.calm);save();
+    try{applySkin();applyIntroFont();applyBrand();rebuildMascots();applyBelt();MUSIC.rebuild();}catch(e){}render();renderAdmin();try{MOB.snapNow();MOB.cfgChanged();}catch(e){}
+  }
+
+  /* ----- 指令 ----- */
+  function E(m){var e=new Error(m);e.u=1;throw e;}
+  function leave(){if(introActive) enterIntro();}
+  function closeAll(){
+    if(!$('sheet').hidden) closeSheet();if(!$('pzv').hidden) closeShowcase();if(!$('rates').hidden) closeRates();if(MOB.qrOpen()) MOB.qr(false);if(GAME.upShown()) GAME.closeUp();if(GAME.isOpen()) GAME.close();
+    if(GRAND.isOpen()) GRAND.close();if(BONUS.isOpen()) BONUS.close();if(FIN.isOpen()) FIN.close();if(D.ov) ovSet(null);D.bar=null;ovDraw();
+  }
+  function winKey(k){return S.winners.filter(function(w){return w.t+':'+w.id===k;})[0];}
+  function str(v,n){return String(v==null?'':v).replace(/[\u0000-\u0009\u000b-\u001f]/g,'').slice(0,n).trim();}
+  function num(v,a,b,d){v=Math.round(+v);return isFinite(v)?Math.max(a,Math.min(b,v)):d;}
+  function P(id){var p=prizeById(id);if(!p) E('找不到這個獎項，請重新整理');return p;}
+  var OP={
+    type:['live',function(a){if(introActive) return;setTyped(String(a.v||'').replace(/\D/g,'').slice(0,6));}],
+    win:['live',function(a,u){
+      leave();if(GRAND.isOpen()) GRAND.close();if(BONUS.isOpen()) BONUS.close();
+      if(a.pid&&S.current!==a.pid) E('大螢幕已經換到別的獎項，請再確認一次');if(!/^\d{6}$/.test(a.id||'')) E('請輸入 6 位數員編');
+      if(typed!==a.id) setTyped(a.id);var ev=evaluate(),M={miss:'名單裡沒有這個員編',inelig:'到職日不符合抽獎資格',dup:'這個人已經中過獎',full:'這個獎項名額已滿'};if(ev.kind!=='ok') E(M[ev.kind]||'現在不能記錄');
+      var p=curPrize();confirmWin();return {m:'已記錄 '+(ev.person.name||a.id),x:'記錄中獎：'+(ev.person.store||'')+' '+(ev.person.name||'')+'（'+a.id+'）→ '+shownName(p)};}],
+    next:['live',function(){if(GRAND.isOpen()) GRAND.dismiss();else if(BONUS.isOpen()) BONUS.dismiss();else setTyped('');}],
+    pick:['live',function(a){leave();if(GAME.isOpen()) GAME.close();setPrize(P(a.id).id);}],
+    step:['live',function(a){leave();if(a.s) stepStore(a.d>0?1:-1);else stepPrize(a.d>0?1:-1);}],
+    quota:['live',function(a){var p=P(a.id||S.current),w=winnersOf(p.id).length,q=a.set!=null?num(a.set,1,999,p.quota):p.quota+(+a.d||0);if(q<Math.max(1,w)) E(w?'已抽出 '+w+' 位，名額不能再減少':'名額至少 1 個');p.quota=Math.min(999,q);p.sample=false;save();render();renderAdmin();return {m:'「'+shownName(p)+'」改為 '+p.quota+' 個',x:'名額：'+groupLabel(p)+' '+shownName(p)+' → '+p.quota};}],
+    undo:['live',function(){var w=S.winners[S.winners.length-1];if(!w) E('還沒有中獎紀錄');removeWinner(w);return {m:'已取消 '+(w.name||w.id)+' 的中獎',x:'復原上一位：'+w.name+'（'+w.id+'）'};}],
+    unwin:['claim',function(a){var w=winKey(a.k);if(!w) E('這筆紀錄已經不在了');removeWinner(w);return {m:'已移除 '+(w.name||w.id),x:'移除中獎：'+w.name+'（'+w.id+'）'+plainById(w.pid)};}],
+    claim:['claim',function(a,u){var w=winKey(a.k);if(!w) E('這筆紀錄已經不在了');if(a.v){w.c=now();w.cb=u.name||u.id;}else{delete w.c;delete w.cb;}save();return {m:a.v?'已領獎':'改回未領',x:(a.v?'領獎：':'取消領獎：')+w.name+'（'+w.id+'）'};}],
+    rand:['live',function(a){
+      leave();var p=curPrize(),won={};S.winners.forEach(function(w){won[w.id]=1;});
+      var c=S.roster.filter(function(r){return (!won[r.id]||S.allowDup)&&!(eligCfg().enforce&&eligOf(r)===0)&&(eligCfg().hq||[]).indexOf(String(r.rank||r.title||'').replace(/\s+/g,''))<0&&(!a.st||p.tier||(r.store||'未分店')===p.group);});
+      if(!c.length) E('沒有符合資格又還沒中獎的人');var b=new Uint32Array(1);crypto.getRandomValues(b);var r=c[b[0]%c.length];setTyped(r.id);return {m:'抽到 '+(r.store||'')+' '+r.name+'，確認後按「記錄中獎」',x:'電腦隨機抽出：'+r.name+'（'+r.id+'），從 '+c.length+' 人中',d:{id:r.id}};}],
+    intro:['show',function(a){if(a.v==='enter'){if(!introActive) E('現在不是進場動畫');enterIntro();return {x:'進入抽獎頁'};}closeAll();setTimeout(function(){playIntro(true);},120);return {m:'大螢幕開始播進場動畫',x:'播放進場動畫'};}],
+    curtain:['show',function(){leave();try{INTROSND.prime();VOICE.unlock();}catch(e){}playCurtain({});return {x:'播放布簾'};}],
+    xf:['show',function(a){leave();playXfx(a.s||null,str(a.t,24)||groupLabel(curPrize()),str(a.u,30)||'準備抽獎');return {x:'播放轉場'};}],
+    fx:['show',function(a){leave();BONUS.open(str(a.t,24)||'恭喜',num(a.l,1,3,2),str(a.u,40),{style:a.s||'fireworks'});return {x:'播放慶祝特效：'+(str(a.t,24)||'恭喜')};}],
+    qr:['show',function(a){leave();MOB.qr(!!a.v);}],
+    rates:['show',function(a){leave();if(a.v) openRates();else closeRates();}],
+    showcase:['show',function(a){leave();if(a.v) openShowcase();else closeShowcase();}],
+    closeall:['show',function(){closeAll();return {m:'大螢幕回到抽獎頁'};}],
+    dim:['show',function(a){D.dim=num(a.v,0,90,0);ovDraw();}],
+    lock:['show',function(a){D.lock=!!a.v;ovDraw();return {m:a.v?'電腦的鍵盤滑鼠已鎖定':'已解除鎖定',x:a.v?'鎖定電腦鍵盤滑鼠':'解除鎖定'};}],
+    reload:['show',function(){setTimeout(function(){flushP();location.reload();},400);return {m:'大螢幕重新整理中',x:'重新整理大螢幕'};}],
+    notice:['show',function(a){
+      var tx=str(a.x,200),ti=str(a.t,40);if(!tx) E('請先輸入公告內容');var sec=num(a.s,0,3600,0),to=a.to||'both';
+      if(to!=='phone'){if(a.bar){D.bar={tx:(ti?ti+'　':'')+tx.replace(/\n+/g,'　'),end:sec?now()+sec*1000:0};ovDraw();}else ovSet({k:'notice',ti:ti,tx:tx,end:sec?now()+sec*1000:0});try{SFX.ding();}catch(e){}}
+      if(to!=='big'){if(!can(a._u,'phone')&&!can(a._u,'show')) E('沒有權限');MOB.x.ev({k:'nt',n:CX.rnd(6),t:ti,x:tx,s:str(a.st,40),r:a.r?1:0});}
+      return {m:'公告已送出',x:'公告（'+({big:'大螢幕',phone:'手機',both:'大螢幕＋手機'})[to]+(a.st?'，'+a.st:'')+'）：'+tx.slice(0,50)};}],
+    brk:['show',function(a){var m=num(a.sec,5,14400,600);leave();ovSet({k:'break',ti:str(a.t,30)||'中場休息',tx:str(a.x,80),fin:str(a.f,12)||'準備開始',end:now()+m*1000});return {m:'大螢幕開始倒數',x:'休息倒數 '+mmss(m*1000)};}],
+    brkadd:['show',function(a){var o=D.ov;if(!o||o.k!=='break') E('目前沒有在倒數');var d=(+a.d||0)*1000;if(o.pz!=null) o.pz=Math.max(0,o.pz+d);else o.end=Math.max(now(),o.end+d);o.rung=0;ovSig='';ovDraw();}],
+    brkhold:['show',function(){var o=D.ov;if(!o||o.k!=='break') E('目前沒有在倒數');if(o.pz!=null){o.end=now()+o.pz;delete o.pz;}else o.pz=Math.max(0,o.end-now());ovSig='';ovDraw();}],
+    black:['show',function(a){ovSet(a.v?{k:'black',logo:a.logo?1:0}:null);return {x:a.v?'大螢幕全黑':'恢復畫面'};}],
+    ovoff:['show',function(){ovSet(null);D.bar=null;ovDraw();}],
+    vote:['show',function(a){
+      if(a.v==='new'){var o=(a.o||[]).map(function(x){return str(x,24);}).filter(Boolean).slice(0,6),q=str(a.q,60);if(!q) E('請輸入題目');if(o.length<2) E('至少要兩個選項');D.vote={id:CX.rnd(6),q:q,o:o,on:true,show:a.show!==0,a:{}};votePub();if(a.big!==0){leave();ovSet({k:'vote'});}return {m:'投票開始，手機已跳出題目',x:'開始投票：'+q};}
+      if(!D.vote) E('目前沒有投票');
+      if(a.v==='stop'){D.vote.on=false;D.vote.show=true;votePub();ovSig='';ovDraw();return {m:'投票結束',x:'結束投票：'+D.vote.q+'（'+voteView().n+' 票）'};}
+      if(a.v==='show'){D.vote.show=!!a.s;ovSig='';ovDraw();}
+      if(a.v==='big') ovSet(a.s?{k:'vote'}:null);
+      if(a.v==='clear'){D.vote=null;votePub();if(D.ov&&D.ov.k==='vote') ovSet(null);}}],
+    game:['game',function(a){
+      var v=a.v,g=S.game;
+      if(v==='open'){leave();if(a.i!=null&&+a.i!==S.gameCur) GAME.switchTo(+a.i);GAME.open();return {x:'開啟遊戲：'+S.game.title};}
+      if(v==='close'){GAME.close();return {x:'關閉遊戲'};}
+      if(v==='start'){if(!GAME.isOpen()){leave();GAME.open();}if(!GAME.isRunning()) GAME.toggle();return {x:'遊戲倒數開始：'+S.game.title};}
+      if(v==='pause'){if(GAME.isRunning()) GAME.toggle();return;}
+      if(v==='reset'){GAME.closeUp();GAME.reset();return;}
+      if(v==='add'){GAME.add((+a.d||0)*1000);return;}
+      if(v==='dur'){g.min=num(a.m,0,99,g.min);g.sec=num(a.s,0,59,g.sec);save();if(!GAME.isRunning()) GAME.reset();GAME.render();fillGame();return {m:'時間改為 '+g.min+' 分 '+g.sec+' 秒',x:'遊戲時間：'+g.title+' '+g.min+':'+(g.sec<10?'0':'')+g.sec};}
+      if(v==='go'){GAME.switchTo(num(a.i,0,S.games.length-1,0));return;}
+      if(v==='new'||v==='dup'){GAME.addGame(v==='dup');return {x:'新增遊戲頁面'};}
+      if(v==='del'){var t=g.title;if(S.games.length<2) E('至少要保留一個遊戲');GAME.delGame();return {x:'刪除遊戲：'+t};}
+      if(v==='edit'){if(a.ti!=null) g.title=str(a.ti,24)||g.title;if(a.su!=null) g.sub=str(a.su,40);if(a.ru!=null) g.rules=String(a.ru).slice(0,400);if(a.sz) ['t','s','r'].forEach(function(k){if(a.sz[k]) g.sizes[k]=num(a.sz[k],40,260,100);});if(a.en) g.enter=a.en;S.games[S.gameCur]=normGame(g);bindGame(S);save();GAME.render();fillGame();return;}
+      if(v==='focus'){g.focus=!!a.s;save();GAME.render();return;}
+      if(v==='lv'){g.levels=(a.l||[]).filter(function(x){return GAME_CHIPS.some(function(c){return c[0]===x;});});g.mode='all';g.picked=[];save();GAME.render();return;}
+      if(v==='pick'){GAME.randomPer();return {m:'各店已重新抽人',x:'遊戲各店隨機抽人'};}
+      if(v==='up'){GAME.closeUp();return;}
+      if(v==='horn'){try{SFX.alarm(3);}catch(e){}return;}}],
+    music:['music',function(a){
+      var v=a.v;if(!actx()&&v!=='vol'&&v!=='fx') E('電腦還沒開過聲音：請先在電腦上按一次任意鍵，之後就能遙控');
+      if(v==='toggle') MUSIC.toggle();else if(v==='next') MUSIC.next();else if(v==='prev') MUSIC.prev();else if(v==='play') MUSIC.playId(String(a.id));
+      else if(v==='vol'){S.music.vol=num(a.n,0,100,45);save();syncMusicUi();}else if(v==='fx'){S.sfxVol=num(a.n,0,100,70);save();}
+      else if(v==='on'){if((S.music.on!==false)!==!!a.s) $('musicOn').click();}
+      else if(v==='cat'){S.music.cats[a.c]=!!a.s;save();MUSIC.rebuild();}else if(v==='shuf'){S.music.shuf=!!a.s;save();MUSIC.rebuild();}
+      else if(v==='sfx'){var q={ding:'ding',start:'start',fan:'fanfare',drum:'drumroll',horn:'alarm'}[a.n];if(q) SFX[q](a.n==='drum'||a.n==='horn'?3:undefined);else try{G2.AU.ensure();G2.AU.vols();if(a.n==='cheer') G2.AU.X.cheer(0,1.4);if(a.n==='boom') G2.AU.X.boom(0,1);if(a.n==='gong') G2.AU.X.stamp();if(a.n==='clink') G2.AU.X.clink();if(a.n==='stop') SFX.stop();}catch(e){}}}],
+    say:['music',function(a){var t=str(a.t,80);if(!t) E('請輸入要唸的內容');if(!window.speechSynthesis) E('這台電腦不支援語音');var s=new SpeechSynthesisUtterance(t);s.lang=a.l||'zh-TW';s.rate=.95;s.volume=1;try{MUSIC.duck(true);}catch(e){}s.onend=s.onerror=function(){try{MUSIC.duck(false);}catch(e){}};speechSynthesis.cancel();speechSynthesis.speak(s);return {m:'電腦正在唸',x:'語音播報：'+t.slice(0,40)};}],
+    pzset:['prize',function(a){var p=P(a.id);if(a.n!=null){var n=str(a.n,30);if(!n) E('請輸入獎品名');p.name=n;}if(a.q!=null) p.quota=Math.max(winnersOf(p.id).length||1,num(a.q,1,999,p.quota));if(a.g!=null&&!p.tier) p.group=str(a.g,20)||p.group;p.sample=false;afterPrizeChange();return {m:'已更新',x:'修改獎項：'+groupLabel(p)+(p.tier?'':' '+p.name)+' ×'+p.quota};}],
+    pzadd:['prize',function(a){var g=str(a.g,20),n=str(a.n,30);if(!g||!n) E('請填店別和獎品名');var c=dropSamplePrizes(),r=upsertPrize(g,n,num(a.q,1,999,1));if(c) S.current=r.p.id;afterPrizeChange();renderAdmin();return {m:(r.kind==='add'?'已新增 ':'已更新 ')+n,x:'新增獎項：'+g+' '+n+' ×'+r.p.quota};}],
+    pzdel:['prize',function(a){var ids={},c=0;(a.ids||[a.id]).forEach(function(i){var p=prizeById(i);if(p&&!p.tier){ids[i]=1;c++;}});if(!c) E('大獎不能刪除');snap('刪除獎項前');removePrizeIds(ids);save();render();renderAdmin();return {m:'已刪除 '+c+' 項',x:'刪除 '+c+' 個獎項'};}],
+    pzbulk:['prize',function(a){var r=lotParsePrizes(String(a.t||''),str(a.g,20));if(!r.rows.length) E('看不出店別、獎品名、數量');if(a.dry) return {d:{n:r.rows.length,s:r.skipped,g:r.noStore,l:r.rows.slice(0,5)}};snap('批次匯入獎項前');var c=dropSamplePrizes(),f=null;r.rows.forEach(function(x){var u=upsertPrize(x.store,x.name,x.qty);if(!f) f=u.p;});fixCurrent();if(c&&f) S.current=f.id;save();render();renderAdmin();return {m:'已加入 '+r.rows.length+' 項',x:'批次匯入 '+r.rows.length+' 個獎項'};}],
+    scset:['prize',function(a){if(a.v==='add') scAddItem(a.n,a.q,a.t);else if(a.v==='del') scRemove(a.id);else if(a.v==='import') scImportFromPrizes();else{var x=S.showcase.filter(function(y){return y.id===a.id;})[0];if(!x) E('找不到這個獎品');if(a.n!=null) x.name=str(a.n,30)||x.name;if(a.q!=null) x.qty=num(a.q,0,9999,x.qty);if(a.t!=null) x.note=str(a.t,24);}scChanged();}],
+    secset:['prize',function(a){
+      if(a.v==='add'){addSecret();return {m:'已新增，記得改數字'};}var x=S.secrets.filter(function(y){return y.id===a.id;})[0];if(!x) E('找不到這組加碼');
+      if(a.v==='del'){S.secrets=S.secrets.filter(function(y){return y!==x;});save();return {x:'刪除加碼：'+x.label};}
+      if(a.c!=null){if(!/^\d{6}$/.test(a.c)) E('代碼要 6 位數字');x.code=a.c;}if(a.l!=null) x.label=str(a.l,20)||x.label;if(a.lv!=null) x.level=num(a.lv,1,3,2);if(a.s) x.style=a.s;if(a.q!=null) x.quota=num(a.q,0,999,1);save();return {x:'修改加碼：'+x.label};}],
+    secret:['live',function(a){var x=S.secrets.filter(function(y){return y.id===a.id;})[0];if(!x) E('找不到這組加碼');leave();fireSecret(x,!!a.pv);return {m:a.pv?'播放預覽':'加碼：'+x.label,x:(a.pv?'預覽加碼：':'觸發加碼：')+x.label};}],
+    rsput:['roster',function(a){
+      var id=str(a.id,6),n=str(a.n,20);if(!/^\d{6}$/.test(id)) E('員編要 6 位數字');if(!n) E('請輸入姓名');if(a.add&&byId.get(id)) E('員編 '+id+' 已經是 '+(byId.get(id).name||'')+'，請改用編輯');var h=a.h?lotDate(a.h):'';if(a.h&&!h) E('到職日看不懂，請用 2024/05/01 這種格式');
+      dropSample();var o=byId.get(id),r=str(a.r,12),rk=lotRank(r);if(o){o.store=str(a.s,20);o.name=n;o.rank=rk||'';if(rk||!r) delete o.title;else o.title=r;o.hire=h;}else{o={id:id,store:str(a.s,20),name:n,rank:rk||'',hire:h};if(r&&!rk) o.title=r;S.roster.push(o);}
+      reindex();save();MOB.profile(id);render();renderAdmin();return {m:(a.add?'已新增 ':'已更新 ')+n,x:(a.add?'新增人員：':'修改人員：')+o.store+' '+n+'（'+id+'）'};}],
+    rsdel:['roster',function(a){var r=byId.get(a.id);if(!r) E('名單裡沒有這個人');removePerson(a.id);return {m:'已移除 '+r.name,x:'刪除人員：'+r.name+'（'+a.id+'）'};}],
+    rsbulk:['roster',function(a){
+      var r=lotParse(String(a.t||''));if(!r.rows.length) E('找不到 6 位數員編，請確認欄位');var add=0,upd=0;r.rows.forEach(function(x){if(byId.get(x.id)) upd++;else add++;});
+      if(a.dry) return {d:{n:r.rows.length,add:add,upd:upd,dup:r.dupes||0,skip:r.skipped||0,bad:r.badDate||0,no:r.noDate||0,l:r.rows.slice(0,4).map(function(x){return [x.store,x.id,x.name,x.hire,x.rank||x.title||''];})}};
+      snap('匯入名單前');$('rosterText').value=String(a.t);if(a.rep){if(S.isSample) S.winners=[];S.roster=r.rows;S.isSample=false;typed='';idInput.value='';lastWin=null;lastRec=null;afterRosterChange('主控台已更新名單');}else mergeRoster();
+      return {m:a.rep?'已用 '+r.rows.length+' 人取代名單':'新增 '+add+' 人、更新 '+upd+' 人',x:(a.rep?'整份取代名單：':'匯入名單：')+r.rows.length+' 人'};}],
+    ring:['phone',function(a){if(MOB.x.ring(a.id||'*')===false) E('手機還沒連上');return {m:a.id?'已送出測試通知':'全場手機測試通知已送出',x:'手機響鈴測試：'+(a.id||'全場')};}],
+    room:['phone',function(){MOB.x.newRoom();return {m:'已換房間代碼，手機要重新掃碼',x:'更換手機房間代碼'};}],
+    fbmark:['fb',function(a){var m=D.marks[a.k]||(D.marks[a.k]={});if(a.s!=null) m.s=a.s?1:0;if(a.d!=null) m.d=a.d?1:0;if(a.m!=null) m.m=str(a.m,60);if(!m.s&&!m.d&&!m.m) delete D.marks[a.k];}],
+    fbseen:['fb',function(){if(+S.fbSeen!==S.feedback.length){S.fbSeen=S.feedback.length;save();try{MOB.fbUi();}catch(e){}}}],
+    fbdel:['fb',function(a){if(!can(a._u,'data')) E('刪除回饋需要「備份與清除」權限');var n=S.feedback.length;S.feedback=a.all?[]:S.feedback.filter(function(f){return f.t+f.id!==a.k;});S.fbSeen=Math.min(+S.fbSeen||0,S.feedback.length);save();try{MOB.fbUi();MOB.x.fbSave();}catch(e){}return {m:'已刪除 '+(n-S.feedback.length)+' 則',x:'刪除回饋 '+(n-S.feedback.length)+' 則'};}],
+    set:['*',function(a,u){var p=permOf(String(a.k));if(p==='-') E('這個設定不能遙控');if(!can(u,p)) E('你沒有這項權限');setCtl(String(a.k),a.v);return a.q?null:{x:'設定：'+String(a.l||a.k).replace('{v}','').slice(0,30)+' → '+String(a.v).replace(/\s+/g,' ').slice(0,40)};}],
+    click:['*',function(a,u){var p=permOf(String(a.k)),e=$(a.k);if(p==='-'||!e||e.tagName!=='BUTTON') E('這個按鈕不能遙控');if(!can(u,p)) E('你沒有這項權限');if(e.disabled) E('這個按鈕現在不能按');e.click();if(a.sure&&e.classList.contains('armed')) e.click();return {x:'按鈕：'+String(a.l||a.k).slice(0,30)};}],
+    img:['*',function(a,u){var p=permOf(String(a.k)),e=$(a.k);if(!e||e.type!=='file'||!can(u,p)) E('你沒有這項權限');var f=toFile(String(a.d||''),a.n);if(!f) E('圖片格式不支援');var dt=new DataTransfer();dt.items.add(f);e.files=dt.files;fire(e,'change');return {m:'圖片已送到大螢幕',x:'上傳圖片：'+String(a.l||a.k).slice(0,30)};}],
+    flow:['show',function(a){S.flow=(a.l||[]).slice(0,40).map(function(f){return {id:str(f.id,10)||CX.rnd(6),tm:/^\d{1,2}:\d{2}$/.test(f.tm||'')?f.tm:'',ti:str(f.ti,30),no:str(f.no,120),ac:str(f.ac,12),d:f.d?+f.d||1:0};});save();}],
+    endreal:['end',function(){closeAll();FIN.start(true);return {m:'片尾開始播放，手機已顯示活動結束',x:'活動結束'};}],
+    endprev:['end',function(){closeAll();FIN.start(false);return {m:'預覽片尾（不通知手機）'};}],
+    endstop:['end',function(){FIN.close();}],
+    endundo:['end',function(){S.ended=false;save();try{MOB.snapNow();}catch(e){}return {m:'已恢復成進行中',x:'取消活動結束'};}],
+    clearwin:['data',function(){if(!S.winners.length) E('沒有中獎紀錄');var n=S.winners.length;snap('清空中獎紀錄前');S.winners=[];lastWin=null;lastRec=null;armedW=null;save();render();renderAdmin();return {m:'已清空 '+n+' 筆，可從還原點救回',x:'清空中獎紀錄 '+n+' 筆'};}],
+    snap:['data',function(a){if(a.v==='make'){snap(str(a.n,20)||'手動存檔');return {m:'已建立還原點',x:'建立還原點'};}var s=snaps.filter(function(x){return x.t===a.t;})[0];if(!s) E('找不到這個還原點');if(a.v==='del'){snaps=snaps.filter(function(x){return x!==s;});try{localStorage.setItem(SN,JSON.stringify(snaps));}catch(e){}return;}
+      var o=parseBackup(JSON.stringify(s.d));if(!o) E('這個還原點壞掉了');snap('還原前');useState(o,true);return {m:'已還原到 '+s.n,x:'還原到：'+s.n};}],
+    backup:['data',function(){return {d:JSON.stringify(S),x:'下載完整備份'};}],
+    restore:['data',function(a){var o=parseBackup(String(a.t||''));if(!o) E('這不是有效的備份檔');if(a.dry) return {d:{r:o.roster.length,p:o.prizes.length,w:o.winners.length}};snap('還原備份前');useState(o,false);return {m:'已還原：'+S.roster.length+' 人、中獎 '+S.winners.length+' 人',x:'還原備份檔'};}],
+    report:['claim',function(a){return {d:a.v==='tsv'?winnersTSV():a.v==='roster'?rosterTSV():winnersText().replace(/^\uFEFF/,'')};}],
+    acset:['acct',function(a,u){
+      var id=str(a.id,6),x=user(id);if(!/^\d{6}$/.test(id)) E('帳號要用 6 位數員編');
+      if(a.v==='add'){if(x) E('這個帳號已經有了');addUser(id,a.r,a.n);return {m:'已新增，預設密碼是員編末三碼',x:'新增帳號：'+id};}
+      if(!x) E('找不到這個帳號');var admins=D.users.filter(function(z){return !z.off&&z.perm.indexOf('acct')>=0;});
+      if(a.v==='del'){if(x===u) E('不能刪除自己');if(admins.length<2&&admins[0]===x) E('至少要保留一位管理員');D.users=D.users.filter(function(z){return z!==x;});kick(id);return {m:'已刪除',x:'刪除帳號：'+id};}
+      if(a.v==='reset'){setPw(x,id.slice(-3),true);kick(id,u);return {m:'密碼已改回末三碼',x:'重設密碼：'+id};}
+      if(a.v==='pw'){var w=String(a.w||'');if(w.length<3) E('密碼至少 3 碼');setPw(x,w,false);kick(id,u);return {m:'密碼已更改',x:'更改密碼：'+id};}
+      if(a.v==='off'){if(x===u) E('不能停用自己');x.off=!!a.s;if(x.off) kick(id);return {m:a.s?'已停用':'已啟用',x:(a.s?'停用帳號：':'啟用帳號：')+id};}
+      if(a.v==='perm'){var np=(a.p||[]).filter(function(p){return ALL.indexOf(p)>=0;});if(np.indexOf('acct')<0&&admins.length<2&&admins[0]===x) E('至少要保留一位管理員');x.perm=np;if(a.r&&ROLE[a.r]) x.role=a.r;if(a.n) x.name=str(a.n,12);touch();return {m:'權限已更新',x:'修改權限：'+x.name+'（'+id+'）'};}}],
+    kick:['acct',function(a){var s=D.sess.filter(function(z){return z.sid===a.sid;})[0];if(s){sendTo(s.sid,{k:'out',m:'管理員已將你登出'});D.sess=D.sess.filter(function(z){return z!==s;});}return {m:'已登出那台裝置',x:'強制登出裝置'};}],
+    mypw:['',function(a,u){if(CX.pw(String(a.o||''),u.salt)!==u.hash) E('目前密碼不對');var w=String(a.w||'');if(w.length<4) E('新密碼至少 4 碼');if(w===u.id.slice(-3)) E('不能和預設密碼一樣');setPw(u,w,false);return {m:'密碼已更改',x:'更改自己的密碼'};}],
+    logclr:['acct',function(){D.log=[];return {m:'已清除操作紀錄'};}]
+  };
+  function setPw(u,w,def){u.salt=CX.rnd(12);u.hash=CX.pw(w,u.salt);u.def=!!def;}
+  function addUser(id,role,name){role=ROLE[role]?role:'view';var r=byId.get(id),u={id:id,name:str(name,12)||(r&&!S.isSample?r.name:'')||id,store:r&&!S.isSample?r.store:'',role:role,perm:ROLE[role].slice(),off:false,last:0};setPw(u,id.slice(-3),true);D.users.push(u);touch();persist();return u;}
+  function kick(uid,exc){D.sess=D.sess.filter(function(s){if(s.uid!==uid||(exc&&exc.id===uid)) return true;sendTo(s.sid,{k:'out',m:'帳號設定已變更，請重新登入'});return false;});}
+
+  function onMsg(p){
+    if(!D.on) return;var x=ch.unpack(p,'u');if(x===null) return;var m;try{m=JSON.parse(x);}catch(e){return;}
+    if(!m||!/^\w{6,24}$/.test(m.sid||'')) return;var t=now();
+    if(m.i&&acks[m.i]){sendTo(m.sid,acks[m.i]);return;}
+    if(m.k==='hi'){if(!nz[m.sid]&&Object.keys(nz).length>200) nz={};nz[m.sid]=nz[m.sid]||CX.rnd(10);sendTo(m.sid,{k:'hi',v:1,nz:nz[m.sid],brand:brandTitle(),n:D.users.filter(function(u){return !u.off;}).length});return;}
+    if(m.k==='login'){
+      if(!nz[m.sid]||m.nz!==nz[m.sid]){ackTo(m.sid,m.i,0,'連線剛恢復，請再按一次登入');return;}   /* 一次性號碼：錄下別人的登入封包重送沒有用 */
+      var id=String(m.id||''),fk=fails[id]||(fails[id]={n:0,t:0});if(fk.n>=5&&t-fk.t<60000){ackTo(m.sid,m.i,0,'錯太多次了，請等 1 分鐘再試');return;}if(t-fk.t>60000) fk.n=0;
+      var u=user(id);if(!u||u.off||CX.pw(String(m.pw||''),u.salt)!==u.hash){fk.n++;fk.t=t;ackTo(m.sid,m.i,0,!D.users.length?'還沒有任何帳號。請先在大螢幕「設定 → 主控台」新增管理員':u&&u.off?'這個帳號已停用':'員編或密碼不對');return;}
+      delete fails[id];delete nz[m.sid];u.last=t;D.sess=D.sess.filter(function(s){return s.sid!==m.sid&&t-s.t<86400000;}).slice(-15);var s={tok:CX.rnd(24),uid:u.id,sid:m.sid,t:t,t0:t,q:0,dev:str(m.dev,30),want:[],sent:{}};D.sess.push(s);logIt(u,'登入主控台'+(s.dev?'（'+s.dev+'）':''));
+      ackTo(m.sid,m.i,1,'',hello(u,s));return;
+    }
+    var s1=sess(m.tok),u1=s1&&user(s1.uid);
+    if(!s1||!u1||u1.off){sendTo(m.sid,{k:'out',m:'請重新登入'});return;}
+    if(s1.sid!==m.sid) return;if(!(m.q>s1.q-3000)||(s1.seen&&s1.seen[m.q])) return;   /* 舊指令重送、錄下來重播都不收 */
+    if(!s1.seen||Object.keys(s1.seen).length>400){var o={};Object.keys(s1.seen||{}).forEach(function(k){if(+k>m.q-6000) o[k]=1;});s1.seen=o;}if(m.q<=s1.q0) return;s1.seen[m.q]=1;if(m.q>s1.q) s1.q=m.q;
+    s1.t=t;s1.sent=s1.sent||{};
+    if(m.w) s1.want=m.w.filter(function(k){return SEC[k]||k==='vals';});
+    if(m.h) Object.keys(s1.sent).forEach(function(k){if(k in m.h?m.h[k]!==s1.sent[k].h:s1.want.indexOf(k)>=0||k==='live') delete s1.sent[k];});
+    if(m.k==='re'){s1.sent={};ackTo(m.sid,m.i,1,'',hello(u1,s1));return;}
+    if(m.k==='bye'){D.sess=D.sess.filter(function(z){return z!==s1;});persist();return;}
+    if(m.k==='op'){
+      var q=OP[m.o];if(!q){ackTo(m.sid,m.i,0,'這個版本的大螢幕沒有這項功能，請更新大螢幕網頁');return;}
+      if(q[0]&&q[0]!=='*'&&!can(u1,q[0])){ackTo(m.sid,m.i,0,'你沒有這項權限');return;}
+      var a=m.a&&typeof m.a==='object'?m.a:{},r;a._u=u1;
+      try{r=q[1](a,u1)||{};}catch(e){ackTo(m.sid,m.i,0,e&&e.u?e.message:'大螢幕執行時出錯：'+(e&&e.message||e));return;}
+      if(r.x) logIt(u1,r.x);touch();persist();ackTo(m.sid,m.i,1,r.m||'',r.d);setTimeout(pump,30);
+    }
+  }
+  function hello(u,s){return {tok:s.tok,q:s.q,me:{id:u.id,n:u.name,s:u.store||'',r:u.role,rn:ROLEN[u.role]||'',p:u.perm,d:u.def?1:0},brand:brandTitle(),t:now()};}
+
+  /* ----- 狀態推送：只送有變、而且那台主控台正在看的部分 ----- */
+  var lastSync=0,busy=false;
+  function hs(j){return j.length+'.'+lotHash(j);}
+  function pump(){
+    if(busy||!MOB.x) return;var L=D.sess.filter(active);if(!L.length) return;busy=true;
+    try{
+      var t=now(),cache={},needV=L.some(function(s){return s.want.indexOf('vals')>=0||s.want.indexOf('defs')>=0||s.want.indexOf('phone')>=0;});
+      if(needV&&lastSync!==rev&&t-(pump.t||0)>280){pump.t=t;lastSync=rev;syncDom();}
+      L.forEach(function(s){
+        var u=user(s.uid);if(!u) return;s.sent=s.sent||{};
+        ['live'].concat(s.want).forEach(function(k){
+          if(k==='vals'){
+            if(!anyOf(u,SEC.defs[0])) return;var r=s.sent.vals;if(r&&r.r===lastSync) return;var v=cache['v'+u.id]||(cache['v'+u.id]=vals(u)),d=v,p=0;
+            if(r){d={};p=1;var ch_=0;Object.keys(v).forEach(function(z){if(r.o[z]!==v[z]){d[z]=v[z];ch_++;}});if(!ch_){r.r=lastSync;return;}}
+            var h=(r?+r.h:0)+1;s.sent.vals={r:lastSync,o:v,h:h};sendTo(s.sid,{k:'st',s:'vals',p:p,h:h,d:d});return;
+          }
+          var q=SEC[k];if(!q||(q[0]&&!anyOf(u,q[0]))) return;var r2=s.sent[k];
+          if(r2&&k!=='live'&&k!=='online'&&k!=='phone'&&r2.r===rev) return;if(r2&&(k==='online'||k==='phone')&&t-r2.t<2000) return;
+          var j=JSON.stringify(q[1](u)),h2=hs(j);
+          if(r2&&r2.h===h2){r2.r=rev;if(k==='live'&&t-r2.t>6000){r2.t=t;sendTo(s.sid,{k:'hb',t:t,h:h2});}else if(k!=='live') r2.t=t;return;}
+          s.sent[k]={r:rev,h:h2,t:t};sendTo(s.sid,{k:'st',s:k,h:h2,t:t,d:JSON.parse(j)});
+        });
+      });
+    }catch(e){try{console.error('CTL',e);}catch(z){}}
+    busy=false;
+  }
+
+  /* ----- 大螢幕設定裡的「主控台」分頁 ----- */
+  var showQr=false,uiT=0;
+  function urls(){return MOB.x?MOB.x.ctlUrl(D.key):{};}
+  function code(){return D.key.replace(/(.{4})(?=.)/g,'$1-');}
+  function uiCtl(){clearTimeout(uiT);uiT=setTimeout(renderCtl,80);}
+  function renderCtl(){
+    var b=$('ctlUsers');if(!b||$('sheet').hidden||curTab!=='ctl') return;
+    var U=urls(),wh=$('ctlSrc').value,u=wh==='git'?U.git:U.mac,has=!!u;
+    $('ctlSrcW').hidden=!(U.git&&U.hasMac);if(!U.hasMac) u=U.git;else if(!U.git) u=U.mac;has=!!u;
+    $('ctlOn').checked=D.on!==false;$('ctlQrBox').hidden=!showQr;$('ctlShow').textContent=showQr?'隱藏配對 QR':'顯示配對 QR';
+    if(showQr){$('ctlCode').textContent=code();$('ctlUrl').value=u||'正在取得網址…';try{if(has){var q=WYQR.encode(u,'M');WYQR.draw($('ctlQr'),q,440,3);}}catch(e){}}
+    $('ctlWarn').hidden=!!(U.git||U.hasMac);$('ctlWarn').textContent='目前是直接打開檔案，主控台連不進來。請從「啟動主機.command」開啟，或放到 GitHub 用網址開啟。';
+    var on=D.sess.filter(active);$('ctlOnl').textContent=on.length?'目前連線：'+on.map(function(s){return ((user(s.uid)||{}).name||s.uid)+(s.dev?'（'+s.dev+'）':'');}).join('、'):'目前沒有主控台連線';
+    b.textContent='';if(!D.users.length) b.append(el('p','note tone-warn','還沒有帳號。先在下面輸入你的員編，新增第一位最高管理員。'));
+    D.users.forEach(function(x){
+      var r=el('div','cu');r.append(el('b',null,x.name),el('span',null,x.id),el('em',null,(ROLEN[x.role]||'')+(x.off?'・停用':'')+(x.def?'・預設密碼':'')));
+      var a=el('button','btn small','密碼改回末三碼');a.type='button';a.addEventListener('click',function(){setPw(x,x.id.slice(-3),true);kick(x.id);logIt(null,'重設密碼：'+x.id);toast(x.name+' 的密碼已改回 '+x.id.slice(-3));persist();});
+      var d=el('button','btn danger small','刪除');d.type='button';d.addEventListener('click',function(){if(!d.classList.contains('armed')){d.classList.add('armed');d.textContent='再按一次刪除';setTimeout(uiCtl,3000);return;}D.users=D.users.filter(function(z){return z!==x;});kick(x.id);logIt(null,'刪除帳號：'+x.id);persist();});
+      r.append(a,d);b.append(r);
+    });
+  }
+  function bind(){
+    $('ctlOn').addEventListener('change',function(){D.on=$('ctlOn').checked;persist();});
+    $('ctlShow').addEventListener('click',function(){showQr=!showQr;renderCtl();});
+    $('ctlSrc').addEventListener('change',renderCtl);
+    $('ctlCopy').addEventListener('click',function(){copyText($('ctlUrl').value,'ctlUrl','已複製主控台網址');$('ctlUrl').hidden=false;});
+    var arm=0;$('ctlNew').addEventListener('click',function(){var b=$('ctlNew');if(!arm){arm=1;b.textContent='再按一次：所有主控台要重新配對';b.classList.add('armed');setTimeout(function(){arm=0;b.textContent='重新產生配對碼';b.classList.remove('armed');},4000);return;}
+      D.sess.forEach(function(s){sendTo(s.sid,{k:'out',m:'配對碼已更換，請重新掃描配對 QR',un:1});});D.key=CX.rnd(20);ch=CX.chan(D.key);D.sess=[];persist();MOB.x.relay();logIt(null,'更換配對碼');toast('已更換配對碼');});
+    $('ctlAdd').addEventListener('submit',function(e){e.preventDefault();var i=$('ctlId').value.replace(/\D/g,'');if(!/^\d{6}$/.test(i)){toast('請輸入 6 位數員編');return;}if(user(i)){toast('這個帳號已經有了');return;}var u=addUser(i,D.users.length?$('ctlRole').value:'admin',$('ctlName').value);$('ctlId').value='';$('ctlName').value='';logIt(null,'新增帳號：'+i);toast('已新增 '+u.name+'，預設密碼是員編末三碼');renderCtl();});
+    document.querySelector('.tab[data-tab="ctl"]').addEventListener('click',function(){showQr=false;setTimeout(renderCtl,0);});
+    /* 鎖定：擋掉電腦上的鍵盤滑鼠。連按 5 下 Esc 可在電腦上解除 */
+    var ec=0,et=0;
+    ['keydown','pointerdown','mousedown','click','touchstart','input'].forEach(function(n){window.addEventListener(n,function(e){
+      if(!e.isTrusted) return;
+      if(D.ov&&n==='keydown'&&e.key==='Escape'&&!D.lock){ovSet(null);persist();touch();e.preventDefault();e.stopImmediatePropagation();return;}
+      if(!D.lock) return;
+      if(n==='keydown'&&e.key==='Escape'){var t=now();ec=t-et<1200?ec+1:1;et=t;if(ec>=5){D.lock=false;ec=0;ovDraw();persist();touch();toast('已在電腦上解除鎖定');}}
+      e.preventDefault();e.stopImmediatePropagation();
+    },{capture:true,passive:false});});
+  }
+  function init(){build();bind();D.sess.forEach(function(s){s.sent={};s.want=s.want||[];s.q0=s.q;s.seen=null;});ovDraw();setInterval(ovDraw,250);setInterval(pump,160);setInterval(uiCtl,4000);if(D.vote) setTimeout(votePub,3000);}
+  return {init:init,onMsg:onMsg,changed:touch,onVote:onVote,key:function(){return D.key;},votePub:votePub,tab:renderCtl,_d:D,addUser:addUser};
 })();
 
 document.documentElement.classList.toggle('calm',!!S.calm);
@@ -8482,7 +9056,7 @@ applySkin();applyIntroFont();loadIntroFont().then(function(){applyIntroFont();re
   document.addEventListener('keydown',function(e){if(open&&e.key==='Escape'){set(false);e.stopPropagation();e.preventDefault();}},true);
   window.__menu={isOpen:function(){return open;},set:set};
 })();
-window.__lot={INTRO:INTROSND,FIN:FIN,MUSIC:MUSIC,playXfx:playXfx,playIntro:playIntro,GRAND:GRAND,SFX:SFX,GAME:GAME,FW:FW,MOB:MOB};try{MOB.init();}catch(err){}FW.schedule();playIntro();
+window.__lot={INTRO:INTROSND,FIN:FIN,MUSIC:MUSIC,playXfx:playXfx,playIntro:playIntro,GRAND:GRAND,SFX:SFX,GAME:GAME,FW:FW,MOB:MOB};try{MOB.init();}catch(err){}try{CTL.init();}catch(err){console.error(err);}window.__lot.CTL=CTL;FW.schedule();playIntro();
 try{idInput.focus();}catch(e){}
 })();
 </script>

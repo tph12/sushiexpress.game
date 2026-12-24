@@ -88,6 +88,9 @@ input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px
 #app{grid-template-columns:216px minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto}.side{display:flex;flex-direction:column;gap:2px;grid-row:1/-1;grid-column:1;overflow-y:auto;padding:max(14px,env(safe-area-inset-top)) 10px 16px;border-right:1px solid var(--ln);background:var(--s1)}.side .br{padding:4px 10px 10px;font-weight:700;font-size:1.1rem;line-height:1.3}.side .br small{display:block;color:var(--mu);font-size:.8rem;font-weight:400}.side h3{padding:12px 10px 3px;color:var(--mu);font-size:.78rem;font-weight:600}.side button{position:relative;display:flex;align-items:center;gap:10px;min-height:39px;padding:4px 10px;border:0;border-radius:10px;background:none;font-size:.94rem;text-align:left}.side button:hover{background:var(--s2)}.side button.on{background:color-mix(in srgb,var(--pri) 15%,transparent);color:var(--pri);font-weight:700}.side svg.i{width:1.25em;height:1.25em}.side .bdg{position:static;margin-left:auto}
 .nav{display:none}.topw,main,.strip{grid-column:2}main{padding:18px 22px 28px}.kp button{min-height:56px}.scr .pn{font-size:1.5rem}.g3x{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (min-width:1000px) and (orientation:landscape) and (max-height:920px){.kp button{min-height:46px;font-size:1.35rem}.dg span{min-height:0;height:58px}main{padding-top:12px}.pgs{gap:11px}}
+.lcs{display:flex;flex-wrap:wrap;gap:8px}.lcs button{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px 0 9px;border:1px solid var(--ln);border-radius:99px;background:none;color:inherit;font:inherit;cursor:pointer}.lcs i{width:24px;height:24px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1px rgba(0,0,0,.25)}.lcs .on{border-color:var(--pri);box-shadow:0 0 0 1px var(--pri)}
+.sgs{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}.sgs .emp{grid-column:1/-1}.sg{position:relative;display:grid;gap:1px;padding:8px;border:1px solid var(--ln);border-radius:12px;min-width:0}.sg canvas{width:100%;height:auto;border-radius:8px;background:#2a0b14}.sg b,.sg small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sg small{color:var(--mu)}.sg .sb{position:absolute;right:4px;bottom:4px;width:40px;min-height:40px;height:40px}.sg b,.sg small{padding-right:38px}
+.rtl{display:grid;gap:8px;padding:12px 0;border-bottom:1px solid var(--ln)}.rth{display:flex;align-items:center;gap:12px}.rth b:first-child{flex:1}.rtn{font-size:1.35rem;min-width:2em;text-align:right}.rts{width:130px;height:24px;background:linear-gradient(90deg,#f5a623 var(--p),var(--ln) var(--p));-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2l3 6.500 7 .8-5.200 4.800 1.400 7L12 17.500 5.800 21l1.400-7L2 9.300l7-.8z'/%3E%3C/svg%3E") 0 0/26px 24px repeat-x;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2l3 6.500 7 .8-5.200 4.800 1.400 7L12 17.500 5.800 21l1.400-7L2 9.300l7-.8z'/%3E%3C/svg%3E") 0 0/26px 24px repeat-x}.rtb{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;align-items:end}.rtb div{display:grid;gap:3px;justify-items:stretch;text-align:center}.rtb i{display:block;border-radius:4px 4px 0 0;background:var(--pri);opacity:.75}.rtb small{color:var(--mu);font-size:.8rem}
 </style>
 </head>
 <body>
@@ -542,6 +545,30 @@ var CX=(function(){
   return {sha:function(x){return hex(sha(x));},hmac:hmac,chacha:chacha,chan:chan,rnd:rnd,pw:pw,relay:function(s){return hex(sha('wy-ctl|relay|'+s)).slice(0,32);},hex:hex};
 })();
 
+/* 簽名的壓縮與畫法（手機、大螢幕、主控台共用）：座標 0-250 × 0-125，一點兩個位元組 */
+var SIG=(function(){
+  var COL=['#ffd45e','#ff7d9c','#ff9a4d','#7be7d8','#fff6e6'];
+  function enc(st){
+    var o=[],i,j;function rdp(p,a,b,e,k){var m=0,x=0,dx=p[b][0]-p[a][0],dy=p[b][1]-p[a][1],L=Math.hypot(dx,dy)||1,q;for(q=a+1;q<b;q++){var d=L<=1?Math.hypot(p[q][0]-p[a][0],p[q][1]-p[a][1]):Math.abs(dy*(p[q][0]-p[a][0])-dx*(p[q][1]-p[a][1]))/L;if(d>m){m=d;x=q;}}if(m>e){k[x]=1;rdp(p,a,x,e,k);rdp(p,x,b,e,k);}}
+    for(var e=.0035;e<.05;e*=1.35){o=[];for(i=0;i<st.length&&o.length<1700;i++){var p=st[i],k={};if(!p.length) continue;k[0]=1;k[p.length-1]=1;if(p.length>2) rdp(p,0,p.length-1,e,k);if(o.length) o.push(255,255);for(j=0;j<p.length;j++) if(k[j]) o.push(Math.max(0,Math.min(250,Math.round(p[j][0]*250))),Math.max(0,Math.min(125,Math.round(p[j][1]*250))));}if(o.length<=1500) break;}
+    return btoa(String.fromCharCode.apply(null,o.slice(0,1700)));
+  }
+  function dec(s){var r=[],c=[],b='',i;try{b=atob(String(s));}catch(e){return r;}for(i=0;i+1<b.length;i+=2){var x=b.charCodeAt(i),y=b.charCodeAt(i+1);if(x===255){if(c.length) r.push(c);c=[];}else c.push([Math.min(250,x)/250,Math.min(125,y)/250]);}if(c.length) r.push(c);return r;}
+  function len(st){var n=0;st.forEach(function(p){for(var i=1;i<p.length;i++) n+=Math.hypot(p[i][0]-p[i-1][0],p[i][1]-p[i-1][1]);});return n;}
+  /* 畫在 (x,y) 寬 w、高 w/2 的框裡；fitBox 時把簽名放大置中 */
+  function draw(c,st,x,y,w,col,o){
+    o=o||{};var sx=0,sy=0,k=1;if(!st.length) return;
+    if(o.fit){var a=1,b=1,d=0,e=0;st.forEach(function(p){p.forEach(function(q){a=Math.min(a,q[0]);b=Math.min(b,q[1]);d=Math.max(d,q[0]);e=Math.max(e,q[1]);});});k=Math.min(.92/Math.max(.08,d-a),.44/Math.max(.05,e-b),2.6);sx=.5-(a+d)/2*k;sy=.25-(b+e)/2*k;}
+    var lw=w*(o.lw||.0165);c.save();c.lineCap='round';c.lineJoin='round';
+    function P(q){return [x+(q[0]*k+sx)*w,y+(q[1]*k+sy)*w];}
+    function pass(col,m){c.strokeStyle=c.fillStyle=col;st.forEach(function(p){
+      if(p.length<2){var z=P(p[0]);c.beginPath();c.arc(z[0],z[1],lw*m*.75,0,7);c.fill();return;}
+      var A=P(p[0]),W=1.05;for(var i=1;i<p.length;i++){var B=P(p[i]),n=p[i+1]?P(p[i+1]):null,M=n?[(B[0]+n[0])/2,(B[1]+n[1])/2]:B,d=Math.hypot(p[i][0]-p[i-1][0],p[i][1]-p[i-1][1]);W+=((1.28-Math.min(1,d*k*7)*.62)-W)*.45;c.lineWidth=Math.max(.6,lw*m*W);c.beginPath();c.moveTo(A[0],A[1]);c.quadraticCurveTo(B[0],B[1],M[0],M[1]);c.stroke();A=M;}});}
+    if(o.glow){c.save();c.strokeStyle=c.fillStyle=col;[[4.6,.10],[3,.16]].forEach(function(z){c.globalAlpha=(o.al==null?1:o.al)*z[1];c.lineWidth=lw*z[0];c.beginPath();st.forEach(function(p){var A=P(p[0]);if(p.length<2){c.moveTo(A[0],A[1]);c.lineTo(A[0]+.1,A[1]);return;}c.moveTo(A[0],A[1]);for(var i=1;i<p.length;i++){var Q=P(p[i]),n=p[i+1]?P(p[i+1]):null;c.quadraticCurveTo(Q[0],Q[1],n?(Q[0]+n[0])/2:Q[0],n?(Q[1]+n[1])/2:Q[1]);}});c.stroke();});c.restore();}pass(col,1);c.restore();
+  }
+  return {COL:COL,enc:enc,dec:dec,draw:draw,len:len};
+})();
+
 /* append 也接受陣列，並略過空值 */
 (function(){var a=Element.prototype.append;Element.prototype.append=function(){return a.apply(this,Array.prototype.concat.apply([],arguments).filter(function(x){return x!=null&&x!==false;}));};})();
 'use strict';
@@ -682,7 +709,7 @@ function showLogin(hi_,msg){
   (C.last?p:i).focus();
 }
 /* ==================== 主控台：外框與共用元件 ==================== */
-var PG={},ORDER=[['控場',['live','game','music','notice','vote','flow']],['資料',['winners','prizes','roster','fb','stats']],['設定',['phone','words','set']],['管理',['end','acct','log','data','me']]];
+var PG={},ORDER=[['控場',['live','game','music','notice','party','vote','flow']],['資料',['winners','prizes','roster','rate','fb','stats']],['設定',['phone','words','set']],['管理',['end','acct','log','data','me']]];
 function page_(k,t,icn,perm,secs,fn){PG[k]={t:t,i:icn,p:perm,s:secs,f:fn};}
 function okPg(k){return PG[k]&&can(PG[k].p);}
 function badge(k){var L=ST.live;if(!L) return 0;if(k==='fb') return can('fb')?L.fb:0;return 0;}
@@ -697,7 +724,7 @@ function nav(){
   var s=$('side');s.textContent='';s.append(h('div',{class:'br'},ST.brand||'尾牙之夜',h('small',{text:'主控台'})));
   ORDER.forEach(function(g){var l=g[1].filter(okPg);if(!l.length) return;s.append(h('h3',{text:g[0]}));l.forEach(function(k){var b=badge(k);s.append(h('button',{type:'button',class:page===k?'on':'',onclick:function(){go(k);}},ic(PG[k].i),PG[k].t,b?h('span',{class:'bdg',text:b}):null));});});
 }
-function short(k){return ({all:'全部',live:'現場',game:'遊戲',music:'音樂',notice:'公告',winners:'中獎',vote:'投票',flow:'流程',prizes:'獎項',roster:'名單',fb:'回饋',stats:'統計',phone:'手機',words:'文字',set:'設定',end:'結束',acct:'帳號',log:'紀錄',data:'備份',me:'我的'})[k]||PG[k].t;}
+function short(k){return ({all:'全部',live:'現場',game:'遊戲',music:'音樂',notice:'公告',winners:'中獎',vote:'投票',party:'同樂',rate:'評分',flow:'流程',prizes:'獎項',roster:'名單',fb:'回饋',stats:'統計',phone:'手機',words:'文字',set:'設定',end:'結束',acct:'帳號',log:'紀錄',data:'備份',me:'我的'})[k]||PG[k].t;}
 function menu(){
   var b=h('div'),w;ORDER.forEach(function(g){var l=g[1].filter(okPg);if(!l.length) return;b.append(h('h3',{class:'gh3',text:g[0]}),h('div',{class:'tl',css:'margin:10px 0 14px'},l.map(function(k){var n=badge(k);return h('button',{type:'button',onclick:function(){w.close();go(k);}},ic(PG[k].i),PG[k].t,n?h('span',{class:'bdg',css:'left:auto;right:8px;top:8px',text:n}):null);})));});
   w=dlg('全部功能',b,function(c){return [h('button',{class:'b',text:'關閉',onclick:c})];});w.firstChild.style.width='min(100%,720px)';
@@ -959,7 +986,7 @@ page_('vote','現場投票','vote','show',['vote'],function(w){
 });
 
 /* ---------- 流程表 ---------- */
-var ACT=[['','只提醒，不動作'],['intro','播進場動畫','intro',{v:'play'}],['enter','進入抽獎頁','intro',{v:'enter'}],['brk5','休息倒數 5 分','brk',{sec:300,t:'中場休息'}],['brk10','休息倒數 10 分','brk',{sec:600,t:'中場休息'}],['brk20','用餐倒數 20 分','brk',{sec:1200,t:'用餐時間',x:'用餐後繼續抽獎'}],['game','打開遊戲','game',{v:'open'}],['gstart','遊戲開始倒數','game',{v:'start'}],['qr','顯示手機 QR','qr',{v:1}],['show','顯示獎品一覽','showcase',{v:1}],['rates','顯示中獎率','rates',{v:1}],['mplay','播放／暫停音樂','music',{v:'toggle'}],['cheer','歡呼音效','music',{v:'sfx',n:'cheer'}],['clap','鼓掌音效','music',{v:'sfx',n:'clap'}],['fan','得獎號角','music',{v:'sfx',n:'fan'}],['call','公告：請回座','notice',{x:'抽獎即將開始，請大家回到座位',s:20,r:1}],['calls','公告：請回座（加語音）','notice',{x:'抽獎即將開始，請大家回到座位',s:20,d:['big','phone','say']}],['close','回到抽獎頁','closeall',{}],['black','全黑','black',{v:1}]];
+var ACT=[['','只提醒，不動作'],['intro','播進場動畫','intro',{v:'play'}],['enter','進入抽獎頁','intro',{v:'enter'}],['brk5','休息倒數 5 分','brk',{sec:300,t:'中場休息'}],['brk10','休息倒數 10 分','brk',{sec:600,t:'中場休息'}],['brk20','用餐倒數 20 分','brk',{sec:1200,t:'用餐時間',x:'用餐後繼續抽獎'}],['game','打開遊戲','game',{v:'open'}],['gstart','遊戲開始倒數','game',{v:'start'}],['qr','顯示手機 QR','qr',{v:1}],['show','顯示獎品一覽','showcase',{v:1}],['rates','顯示中獎率','rates',{v:1}],['mplay','播放／暫停音樂','music',{v:'toggle'}],['cheer','歡呼音效','music',{v:'sfx',n:'cheer'}],['clap','鼓掌音效','music',{v:'sfx',n:'clap'}],['fan','得獎號角','music',{v:'sfx',n:'fan'}],['call','公告：請回座','notice',{x:'抽獎即將開始，請大家回到座位',s:20,r:1}],['calls','公告：請回座（加語音）','notice',{x:'抽獎即將開始，請大家回到座位',s:20,d:['big','phone','say']}],['wall','打開簽名牆','wall',{v:'open'}],['light','全場燈海 30 秒','light',{m:'wave',c:['#ffc53d','#ff4f4f','#ff7a2f'],s:30}],['rate','開放滿意度評分','rate',{v:'on'}],['close','回到抽獎頁','closeall',{}],['black','全黑','black',{v:1}]];
 page_('flow','流程表','flow',['show','live'],['flow'],function(w){
   var ls=h('div',{class:'pgs'}),hd=h('div');w.append(hd,ls);
   function save(l){ST.flow=l;return op('flow',{l:l},{quiet:1}).catch(function(){});}
@@ -1166,6 +1193,55 @@ $('cPill').addEventListener('click',function(){var L=net&&net.list?net.list():[]
 $('onl').addEventListener('click',function(){if(okPg('phone')) go('phone');});$('uBtn').addEventListener('click',function(){go('me');});
 $('uBtn').append(ic('me'));
 if(C.key&&C.room) {showLogin(null);start();}else showPair();
+/* ---------- 同樂：燈海、簽名牆、恭喜 ---------- */
+page_('party','同樂活動','spark','show',['party','defs','vals'],function(w){
+  /* 燈海 */
+  var CL=[['#ffc53d','金'],['#ff4f4f','紅'],['#ff7a2f','橘'],['#ff6fa3','粉'],['#fff0c2','暖白'],['#3fd6c0','青'],['#5fd068','綠'],['#58a6ff','藍']],PK=['#ffc53d'],MD='breath',BIG=false,SEC_=30,cs=h('div',{class:'lcs'}),lt=h('p',{class:'nt'}),tx=inp('',{maxlength:'12',placeholder:'把手機舉高高'}),off_;
+  function cR(){Array.prototype.forEach.call(cs.children,function(b){var y=PK.indexOf(b.getAttribute('data-c'))>=0;b.className=y?'on':'';b.setAttribute('aria-pressed',y?'true':'false');});}
+  CL.forEach(function(c){cs.append(h('button',{type:'button','data-c':c[0],css:'--c:'+c[0],onclick:function(){var i=PK.indexOf(c[0]);if(i>=0){if(PK.length===1){toast('至少要選一個顏色',1);return;}PK.splice(i,1);}else if(PK.length>=6){toast('最多 6 個顏色',1);return;}else PK.push(c[0]);cR();}},h('i'),c[1]));});cR();
+  function lit(o){return fire('light',Object.assign({m:MD,c:PK,x:tx.value.trim(),s:SEC_,big:BIG?1:0},o||{}));}
+  off_=btn('關掉燈海',function(){return fire('light',{v:'off'});},'d','x');
+  var lc=card('全場燈海',lt,h('p',{class:'nt',text:'按下去，全場打開網頁的手機會一起亮。請大家把手機舉高，搭配場燈關暗最漂亮。'}),
+    h('div',{class:'g3'},[['金光呼吸',{m:'breath',c:['#ffc53d']}],['金紅波浪',{m:'wave',c:['#ffc53d','#ff4f4f','#ff7a2f']}],['彩色派對',{m:'party',c:['#ffc53d','#ff4f4f','#ff6fa3','#3fd6c0','#fff0c2']}],['溫暖星光',{m:'mix',c:['#fff0c2','#ffc53d','#ff7a2f']}],['各店不同色',{m:'store',c:['#ffc53d','#ff4f4f','#ff6fa3','#3fd6c0','#5fd068','#ff7a2f']}],['全場純白',{m:'solid',c:['#fff0c2']}]].map(function(p){return btn(p[0],function(){return lit(p[1]);},'','sun');})),
+    h('details',{class:'grp'},h('summary',null,'自己調顏色和動作'),h('div',{class:'in',css:'display:grid;gap:14px;padding:2px 16px 16px;grid-template-columns:minmax(0,1fr)'},h('div',{class:'f'},h('span',{text:'顏色（可以多選）'}),cs),h('div',{class:'f'},h('span',{text:'動作'}),seg([['breath','呼吸'],['wave','波浪'],['mix','閃爍'],['party','派對'],['store','各店一色'],['solid','恆亮']],function(){return MD;},function(v){MD=v;})),h('div',{class:'f'},h('span',{text:'亮多久'}),seg([['15','15 秒'],['30','30 秒'],['60','1 分'],['180','3 分'],['600','10 分']],function(){return SEC_;},function(v){SEC_=+v;})),fld('手機上的文字',tx),tgl('大螢幕也一起亮',function(){return BIG;},function(v){BIG=v;}),btn('點亮全場',function(){return lit();},'p w','sun'))),off_);
+  var au=tgl('揭曉頭獎、二獎、三獎時自動亮燈海',function(){return ST.party&&ST.party.au;},function(v){fire('lauto',{v:v?1:0},{quiet:1});},'輸入得主員編後先亮金光，揭曉後變成慶祝閃光，約 14 秒自動關掉');lc.append(au);w.append(lc);
+
+  /* 簽名牆 */
+  var wi=h('p',{class:'nt'}),wt=inp('',{maxlength:'6'}),ls=h('div',{class:'sgs'}),pgN=0,pgT=h('span',{class:'nt'}),lastT=-1,ob;
+  function setT(t){wt.value=t;return fire('wall',{v:'text',t:t});}
+  wt.addEventListener('change',function(){if(wt.value.trim()) setT(wt.value.trim());});
+  ob=btn('打開簽名牆',function(){return fire('wall',{v:ST.party.wl.open?'close':'open'});},'p','edit');
+  var tr=tgl('自動放大巡禮',function(){return ST.party&&ST.party.wl.tour;},function(v){fire('wall',{v:'tour',s:v?1:0},{quiet:1});},'沒有新簽名時，鏡頭會慢慢放大，讓大家看清楚名字');
+  function L_(){return op('wall',{v:'list',p:pgN},{quiet:1}).then(function(r){var d=r.d,m=Math.max(1,Math.ceil(d.n/24));if(pgN>=m&&pgN){pgN=m-1;return L_();}ls.textContent='';if(!d.n) ls.append(empty('還沒有人簽名。員工在手機主頁點「簽名牆」就能寫。'));d.l.forEach(function(x){var c=h('canvas',{width:240,height:120});SIG.draw(c.getContext('2d'),SIG.dec(x[4]),0,0,240,SIG.COL[x[3]]||SIG.COL[0],{fit:1,lw:.022});ls.append(h('div',{class:'sg'},c,h('b',{text:x[1]||x[0]}),h('small',{text:x[2]}),h('button',{type:'button',class:'sb','aria-label':'拿掉 '+(x[1]||x[0])+' 的簽名',onclick:function(){ask('拿掉這個簽名？',(x[2]+'　'+x[1]).trim()+'　簽名會從大螢幕移除，本人可以再簽一次。','拿掉','取消',1).then(function(y){if(y) fire('wall',{v:'del',id:x[0]}).then(L_);});}},ic('trash'))));});pgT.textContent='第 '+(pgN+1)+' / '+m+' 頁';pb.hidden=m<2;},function(){});}
+  var pb=h('div',{class:'rw'},btn('上一頁',function(){if(pgN){pgN--;return L_();}},'s'),pgT,btn('下一頁',function(){pgN++;return L_();},'s'));pb.hidden=true;
+  w.append(card('簽名牆',wi,h('div',{class:'f'},h('span',{text:'簽名拼成什麼圖案'}),h('div',{class:'chs wr'},['2027','爭鮮','尾牙','愛心','星星'].map(function(t){return h('button',{type:'button',class:'ch',text:t,onclick:function(){setT(t);}});}))),fld('或自己輸入（最多 6 個字）',wt),tr,h('div',{class:'rw'},ob,can('data')?btn('全部清空',function(){return ask('清空全部簽名？','共 '+(ST.party?ST.party.wl.n:0)+' 個，清空後無法復原。','全部清空','取消',1).then(function(y){if(y) return fire('wall',{v:'clear'}).then(L_);});},'d'):null)),card('看簽名（有不適合的可以拿掉）',ls,pb));
+
+  /* 恭喜 */
+  var cg=card('恭喜同事'),cb=h('div',{class:'ls'}),cn=h('p',{class:'nt'});cg.append(cn,cb);w.append(cg);
+  function R(){
+    var P=ST.party;if(!P) return;var l=P.lt&&(!P.lt.end||P.lt.end>now())?P.lt:null;lt.textContent=l?'燈海亮著'+(l.end?'，還有 '+Math.max(0,Math.ceil((l.end-now())/1000))+' 秒':''):'目前沒有開燈';lt.className='nt'+(l?' ok':'');off_.disabled=!l;au.sync();tr.sync();
+    wi.textContent=(P.f.sg===0?'手機簽名功能目前關閉。':'')+'已有 '+P.wl.n+' 位同仁簽名'+(P.wl.open?'，大螢幕正在顯示':'');ob.lastChild.textContent=P.wl.open?'關閉簽名牆':'打開簽名牆';if(document.activeElement!==wt) wt.value=P.wl.t;Array.prototype.forEach.call(w.querySelectorAll('.ch'),function(b){if(['2027','爭鮮','尾牙','愛心','星星'].indexOf(b.textContent)>=0) b.classList.toggle('on',b.textContent===P.wl.t);});
+    var k=P.wl.last+'/'+P.wl.n;if(k!==lastT){lastT=k;clearTimeout(R.t);R.t=setTimeout(function(){if(w.isConnected&&pgN===0||!ls.children.length) L_();},500);}
+    cn.textContent=P.cg.n?'今晚一共送出 '+P.cg.n+' 個恭喜':'有人中獎後，其他人可以在手機上按「恭喜」，得主會看到人數。';cb.textContent='';P.cg.l.forEach(function(x,i){cb.append(h('div',{class:'li'},h('b',{css:'width:2em;color:var(--pri)',text:String(i+1)}),h('div',{class:'m'},h('b',{text:x[0]}),h('small',{text:[x[1],x[2]].filter(Boolean).join('　')})),h('b',{text:x[3]+' 個恭喜'})));});
+  }
+  on('party',R);var iv=setInterval(function(){if(!w.isConnected){clearInterval(iv);return;}R();},1000);
+  mset(w,[['手機上要開放哪些功能',['pyFt','pyYr','pyPh','pyWp','pyCd','pyCg','pySg']],['年資紀念的祝福文字',['pyTy0','pyTy5','pyTy10','pyTy15','pyTy20']],['運勢籤',['pyFl']]]);
+});
+
+/* ---------- 滿意度 ---------- */
+page_('rate','滿意度評分','star','fb',['rate'],function(w){
+  var top_=h('div',{class:'pgs'}),q=inp('',{maxlength:'30'}),os=h('div',{css:'display:grid;gap:8px'}),sg='',ae=tgl('活動結束時自動開放評分',function(){return ST.rate&&ST.rate.ae;},function(v){fire('rate',{v:'auto',s:v?1:0},{quiet:1});});
+  function ao(v){if(os.children.length>=6){toast('最多 6 個項目',1);return;}os.append(inp(v||'',{maxlength:'10',placeholder:'項目 '+(os.children.length+1),'aria-label':'評分項目'}));}
+  w.append(top_,card('評分內容',fld('問題',q),h('div',{class:'f'},h('span',{text:'評分項目（1 到 6 個，留空就不顯示）'}),os),h('div',{class:'rw'},btn('加一個項目',function(){ao();},'s','plus'),btn('儲存',function(){function go_(){return fire('rate',{v:'set',q:q.value,it:Array.prototype.map.call(os.children,function(e){return e.value.trim();}).filter(Boolean)});}var n=Array.prototype.map.call(os.children,function(e){return e.value.trim();}).filter(Boolean).join();if(ST.rate.n&&n!==ST.rate.it.join()) return ask('換掉評分項目？','已經收到 '+ST.rate.n+' 份評分，換項目會重新開始計算。建議先下載。','換掉並重新計算','取消',1).then(function(y){if(y) return go_();});return go_();},'p s')),ae));
+  function R(){
+    var v=ST.rate;if(!v) return;ae.sync();var s=JSON.stringify([v.q,v.it]);if(s!==sg&&!w.contains(document.activeElement)||!sg){sg=s;q.value=v.q;os.textContent='';v.it.forEach(ao);}
+    top_.textContent='';var c=card(v.on?'評分開放中':'評分目前關閉',h('p',{class:'nt',text:'共 '+v.n+' 人評分。每個人可以改自己的分數，以最後一次為準。'}));
+    v.it.forEach(function(n,i){var d=v.ds[i],m=Math.max.apply(0,d.concat([1]));c.append(h('div',{class:'rtl'},h('div',{class:'rth'},h('b',{text:n}),h('span',{class:'rts',css:'--p:'+(v.av[i]/5*100)+'%','aria-hidden':'true'}),h('b',{class:'rtn',text:v.n?v.av[i].toFixed(1):'—'})),h('div',{class:'rtb'},d.map(function(x,j){return h('div',{title:(j+1)+' 星：'+x+' 人'},h('i',{css:'height:'+Math.round(x/m*34+2)+'px'}),h('small',{text:(j+1)+'★ '+x}));}))));});
+    c.append(h('div',{class:'rw'},v.on?btn('關閉評分',function(){return fire('rate',{v:'off'});},'d'):btn('開放手機評分',function(){return fire('rate',{v:'on'});},'p'),can('show')?btn(v.big?'大螢幕關閉結果':'大螢幕公布結果',function(){return fire('rate',{v:'big',s:v.big?0:1},{quiet:1});}):null,btn('下載結果',function(){return op('rate',{v:'text'}).then(function(r){dl('尾牙滿意度_'+stamp()+'.txt','\uFEFF'+r.d.replace(/\n/g,'\r\n'));},function(){});},'','disk'),can('data')&&v.n?btn('清空評分',function(){return ask('清空全部評分？','共 '+v.n+' 份，清空後無法復原。建議先下載。','清空','取消',1).then(function(y){if(y) return fire('rate',{v:'clear'});});},'d'):null));top_.append(c);
+    if(v.x.length){var x=card('留言（'+v.x.length+'）');v.x.forEach(function(m){x.append(h('div',{class:'li'},h('div',{class:'m'},h('span',{css:'white-space:pre-line;overflow-wrap:anywhere',text:m[2]}),h('small',{text:[m[1],m[0],hm(m[3])].filter(Boolean).join('　')}))));});top_.append(x);}
+  }
+  on('rate',R);
+});
 
 </script>
 </body>

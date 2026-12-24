@@ -91,6 +91,8 @@ input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px
 .lcs{display:flex;flex-wrap:wrap;gap:8px}.lcs button{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px 0 9px;border:1px solid var(--ln);border-radius:99px;background:none;color:inherit;font:inherit;cursor:pointer}.lcs i{width:24px;height:24px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1px rgba(0,0,0,.25)}.lcs .on{border-color:var(--pri);box-shadow:0 0 0 1px var(--pri)}
 .sgs{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}.sgs .emp{grid-column:1/-1}.sg{position:relative;display:grid;gap:1px;padding:8px;border:1px solid var(--ln);border-radius:12px;min-width:0}.sg canvas{width:100%;height:auto;border-radius:8px;background:#2a0b14}.sg b,.sg small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sg small{color:var(--mu)}.sg .sb{position:absolute;right:4px;bottom:4px;width:40px;min-height:40px;height:40px}.sg b,.sg small{padding-right:38px}
 .rtl{display:grid;gap:8px;padding:12px 0;border-bottom:1px solid var(--ln)}.rth{display:flex;align-items:center;gap:12px}.rth b:first-child{flex:1}.rtn{font-size:1.35rem;min-width:2em;text-align:right}.rts{width:130px;height:24px;background:linear-gradient(90deg,#f5a623 var(--p),var(--ln) var(--p));-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2l3 6.500 7 .8-5.200 4.800 1.400 7L12 17.500 5.800 21l1.400-7L2 9.300l7-.8z'/%3E%3C/svg%3E") 0 0/26px 24px repeat-x;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2l3 6.500 7 .8-5.200 4.800 1.400 7L12 17.500 5.800 21l1.400-7L2 9.300l7-.8z'/%3E%3C/svg%3E") 0 0/26px 24px repeat-x}.rtb{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;align-items:end}.rtb div{display:grid;gap:3px;justify-items:stretch;text-align:center}.rtb i{display:block;border-radius:4px 4px 0 0;background:var(--pri);opacity:.75}.rtb small{color:var(--mu);font-size:.8rem}
+
+.ftl{display:grid}.ftr{display:grid;grid-template-columns:2em minmax(0,1fr) 122px 44px;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--ln)}.ftr[hidden]{display:none}.ftr .no{color:var(--pri);text-align:center}.ftr .ab{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}@media (max-width:640px){.ftr{grid-template-columns:1.6em minmax(0,1fr) 44px;gap:8px}.ftr .ab{grid-template-columns:minmax(0,1fr)}.ftr select{grid-column:2;grid-row:2}.ftr .no{grid-row:1/3}.ftr .sb{grid-column:3;grid-row:1/3}}
 </style>
 </head>
 <body>
@@ -709,7 +711,7 @@ function showLogin(hi_,msg){
   (C.last?p:i).focus();
 }
 /* ==================== 主控台：外框與共用元件 ==================== */
-var PG={},ORDER=[['控場',['live','game','music','notice','party','vote','flow']],['資料',['winners','prizes','roster','rate','fb','stats']],['設定',['phone','words','set']],['管理',['end','acct','log','data','me']]];
+var PG={},ORDER=[['控場',['live','game','music','notice','party','vote','flow']],['資料',['winners','prizes','roster','rate','fb','stats']],['設定',['phone','fort','words','set']],['管理',['end','acct','log','data','me']]];
 function page_(k,t,icn,perm,secs,fn){PG[k]={t:t,i:icn,p:perm,s:secs,f:fn};}
 function okPg(k){return PG[k]&&can(PG[k].p);}
 function badge(k){var L=ST.live;if(!L) return 0;if(k==='fb') return can('fb')?L.fb:0;return 0;}
@@ -724,7 +726,7 @@ function nav(){
   var s=$('side');s.textContent='';s.append(h('div',{class:'br'},ST.brand||'尾牙之夜',h('small',{text:'主控台'})));
   ORDER.forEach(function(g){var l=g[1].filter(okPg);if(!l.length) return;s.append(h('h3',{text:g[0]}));l.forEach(function(k){var b=badge(k);s.append(h('button',{type:'button',class:page===k?'on':'',onclick:function(){go(k);}},ic(PG[k].i),PG[k].t,b?h('span',{class:'bdg',text:b}):null));});});
 }
-function short(k){return ({all:'全部',live:'現場',game:'遊戲',music:'音樂',notice:'公告',winners:'中獎',vote:'投票',party:'同樂',rate:'評分',flow:'流程',prizes:'獎項',roster:'名單',fb:'回饋',stats:'統計',phone:'手機',words:'文字',set:'設定',end:'結束',acct:'帳號',log:'紀錄',data:'備份',me:'我的'})[k]||PG[k].t;}
+function short(k){return ({all:'全部',live:'現場',game:'遊戲',music:'音樂',notice:'公告',winners:'中獎',vote:'投票',party:'同樂',rate:'評分',fort:'籤詩',flow:'流程',prizes:'獎項',roster:'名單',fb:'回饋',stats:'統計',phone:'手機',words:'文字',set:'設定',end:'結束',acct:'帳號',log:'紀錄',data:'備份',me:'我的'})[k]||PG[k].t;}
 function menu(){
   var b=h('div'),w;ORDER.forEach(function(g){var l=g[1].filter(okPg);if(!l.length) return;b.append(h('h3',{class:'gh3',text:g[0]}),h('div',{class:'tl',css:'margin:10px 0 14px'},l.map(function(k){var n=badge(k);return h('button',{type:'button',onclick:function(){w.close();go(k);}},ic(PG[k].i),PG[k].t,n?h('span',{class:'bdg',css:'left:auto;right:8px;top:8px',text:n}):null);})));});
   w=dlg('全部功能',b,function(c){return [h('button',{class:'b',text:'關閉',onclick:c})];});w.firstChild.style.width='min(100%,720px)';
@@ -1216,6 +1218,9 @@ page_('party','同樂活動','spark','show',['party','defs','vals'],function(w){
   var pb=h('div',{class:'rw'},btn('上一頁',function(){if(pgN){pgN--;return L_();}},'s'),pgT,btn('下一頁',function(){pgN++;return L_();},'s'));pb.hidden=true;
   w.append(card('簽名牆',wi,h('div',{class:'f'},h('span',{text:'簽名拼成什麼圖案'}),h('div',{class:'chs wr'},['2027','爭鮮','尾牙','愛心','星星'].map(function(t){return h('button',{type:'button',class:'ch',text:t,onclick:function(){setT(t);}});}))),fld('或自己輸入（最多 6 個字）',wt),tr,h('div',{class:'rw'},ob,can('data')?btn('全部清空',function(){return ask('清空全部簽名？','共 '+(ST.party?ST.party.wl.n:0)+' 個，清空後無法復原。','全部清空','取消',1).then(function(y){if(y) return fire('wall',{v:'clear'}).then(L_);});},'d'):null)),card('看簽名（有不適合的可以拿掉）',ls,pb));
 
+  /* 運勢籤 */
+  w.append(card('運勢籤',h('p',{class:'nt',text:'每一首籤詩都可以看、可以改。'}),btn('查看與編輯籤詩',function(){go('fort');},'','edit')));
+
   /* 恭喜 */
   var cg=card('恭喜同事'),cb=h('div',{class:'ls'}),cn=h('p',{class:'nt'});cg.append(cn,cb);w.append(cg);
   function R(){
@@ -1225,7 +1230,7 @@ page_('party','同樂活動','spark','show',['party','defs','vals'],function(w){
     cn.textContent=P.cg.n?'今晚一共送出 '+P.cg.n+' 個恭喜':'有人中獎後，其他人可以在手機上按「恭喜」，得主會看到人數。';cb.textContent='';P.cg.l.forEach(function(x,i){cb.append(h('div',{class:'li'},h('b',{css:'width:2em;color:var(--pri)',text:String(i+1)}),h('div',{class:'m'},h('b',{text:x[0]}),h('small',{text:[x[1],x[2]].filter(Boolean).join('　')})),h('b',{text:x[3]+' 個恭喜'})));});
   }
   on('party',R);var iv=setInterval(function(){if(!w.isConnected){clearInterval(iv);return;}R();},1000);
-  mset(w,[['手機上要開放哪些功能',['pyFt','pyYr','pyPh','pyWp','pyCd','pyCg','pySg']],['年資紀念的祝福文字',['pyTy0','pyTy5','pyTy10','pyTy15','pyTy20']],['運勢籤',['pyFl']]]);
+  mset(w,[['手機上要開放哪些功能',['pyMu','pyFt','pyYr','pyPh','pyCd','pyCg','pySg']],['年資紀念的祝福文字',['pyTy0','pyTy5','pyTy10','pyTy15','pyTy20']]]);
 });
 
 /* ---------- 滿意度 ---------- */
@@ -1241,6 +1246,27 @@ page_('rate','滿意度評分','star','fb',['rate'],function(w){
     if(v.x.length){var x=card('留言（'+v.x.length+'）');v.x.forEach(function(m){x.append(h('div',{class:'li'},h('div',{class:'m'},h('span',{css:'white-space:pre-line;overflow-wrap:anywhere',text:m[2]}),h('small',{text:[m[1],m[0],hm(m[3])].filter(Boolean).join('　')}))));});top_.append(x);}
   }
   on('rate',R);
+});
+
+/* ---------- 運勢籤：每一首都看得到、改得動 ---------- */
+page_('fort','運勢籤','star','show',['fort'],function(w){
+  var q=inp('',{type:'search',placeholder:'搜尋籤詩'}),sm=h('p',{class:'nt'}),ls=h('div',{class:'ftl'}),rs,A=inp('',{maxlength:'14',placeholder:'上句，例如：今晚坐得穩'}),B=inp('',{maxlength:'14',placeholder:'下句，例如：驚喜自然來'}),V='',vs=h('div'),rows={},ws=h('div',{class:'g3'}),wa={};
+  function lvs(v,f){return sel([['','籤運隨機']].concat(ST.fort.lv.map(function(x){return [x,x];})),v,f);}
+  rs=btn('全部恢復內建',function(){return ask('恢復內建的籤詩？','你改過和新增的籤詩都會不見。','恢復內建','取消',1).then(function(y){if(y) return fire('fort',{v:'reset'});});},'d s');
+  w.append(card('',h('div',{class:'rw'},h('div',{class:'gr'},q),rs),sm,ls),card('新增一首',h('div',{class:'g2'},fld('上句',A),fld('下句',B)),h('div',{class:'f'},h('span',{text:'籤運'}),vs),btn('新增',function(){return op('fort',{v:'add',a:A.value,b:B.value,l:V}).then(function(){A.value=B.value='';A.focus();},function(){});},'p','plus')));
+  [['d','宜（一行一個）'],['n','忌（一行一個）'],['e','幸運一盤（一行一個）']].forEach(function(x){var t=wa[x[0]]=h('textarea',{rows:'8'});t.addEventListener('change',function(){fire('fort',{v:'w',k:x[0],l:t.value.split(/\n+/)},{quiet:1});});ws.append(fld(x[1],t));});
+  w.append(card('籤上的其他字',h('p',{class:'nt',text:'抽籤時會隨機搭配。清空其中一欄，那一欄會恢復內建。'}),ws));
+  function row(x){
+    var a=inp(x[0],{maxlength:'14','aria-label':'上句'}),b=inp(x[1],{maxlength:'14','aria-label':'下句'}),no=h('b',{class:'no'}),lv=lvs(x[2],function(){send();}),r=h('div',{class:'ftr'},no,h('div',{class:'ab'},a,b),lv,h('button',{type:'button',class:'sb','aria-label':'刪除這首',onclick:function(){ask('刪除這首籤詩？',a.value+'　'+b.value,'刪除','取消',1).then(function(y){if(y) fire('fort',{v:'del',id:x[3]});});}},ic('trash')));
+    function send(){fire('fort',{v:'set',id:x[3],a:a.value,b:b.value,l:lv.value},{quiet:1});}a.addEventListener('change',send);b.addEventListener('change',send);lv.setAttribute('aria-label','籤運');
+    r.up=function(y,i){no.textContent=i+1;var f=document.activeElement;if(f!==a) a.value=y[0];if(f!==b) b.value=y[1];if(f!==lv) lv.value=y[2];};return r;
+  }
+  function R(){
+    var F=ST.fort,k=q.value.trim();if(!F) return;if(!vs.firstChild) vs.append(lvs('',function(v){V=v;}));sm.textContent='共 '+F.l.length+' 首'+(F.c?'（已經改過）':'，目前全部是內建的')+'。改完直接點別的地方就會存，還沒抽籤的人會抽到新的內容。'+(F.on?'':'　手機的運勢籤目前是關閉的。');rs.disabled=!F.c;
+    var seen={};F.l.forEach(function(x,i){seen[x[3]]=1;var r=rows[x[3]];if(!r){r=rows[x[3]]=row(x);}r.up(x,i);r.hidden=!!k&&(x[0]+x[1]+x[2]).indexOf(k)<0;if(ls.children[i]!==r) ls.insertBefore(r,ls.children[i]||null);});Object.keys(rows).forEach(function(z){if(!seen[z]){rows[z].remove();delete rows[z];}});
+    Object.keys(wa).forEach(function(z){if(document.activeElement!==wa[z]) wa[z].value=F.w[z].join('\n');});
+  }
+  q.addEventListener('input',R);on('fort',R);
 });
 
 </script>

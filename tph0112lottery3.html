@@ -2511,8 +2511,9 @@ body{font-weight:var(--w4,400);font-variant-numeric:tabular-nums}
     <div class="grp-b">
     <label class="chk" for="pyFt"><input type="checkbox" id="pyFt"> 今晚運勢籤</label>
     <label class="chk" for="pyYr"><input type="checkbox" id="pyYr"> 年資紀念（登入後播一次）</label>
-    <label class="chk" for="pyPh"><input type="checkbox" id="pyPh"> 拍照相框（54 款）</label>
+    <label class="chk" for="pyPh"><input type="checkbox" id="pyPh"> 拍照相框（112 款、拍貼機四格 28 款）</label>
     <label class="chk" for="pyMu"><input type="checkbox" id="pyMu"> 手機音樂音效（進場動畫、年資紀念、運勢籤）</label>
+    <label class="chk" for="pyBg"><input type="checkbox" id="pyBg"> 手機背景音樂（小聲循環，每個主題一首）</label>
     <label class="chk" for="pyCd"><input type="checkbox" id="pyCd"> 中獎分享卡</label>
     <label class="chk" for="pyCg"><input type="checkbox" id="pyCg"> 恭喜同事</label>
     <label class="chk" for="pySg"><input type="checkbox" id="pySg"> 簽名牆</label>
@@ -8780,7 +8781,7 @@ var SIG=(function(){
   return {NM:NM,COL:COL,enc:enc,dec:dec,draw:draw,len:len};
 })();
 /* ==================== 運勢籤的內容（手機、大螢幕、主控台共用） ==================== */
-var FORT={LV:['上上籤','超級吉','大吉','中吉','小吉','吉'],RD:['上上籤','大吉','大吉','中吉','中吉','小吉','吉','超級吉'],
+var FORT={LV:['霹靂無敵吉','超大吉','上上籤','超級吉','大吉','中吉','小吉','吉','咘吉'],RD:['上上籤','大吉','大吉','中吉','中吉','小吉','吉','超級吉','超大吉','霹靂無敵吉','咘吉','咘吉'],
   LN:[['燈火正暖人正好','一杯一笑都是福'],['風從好處吹過來','笑聲先到你桌邊'],['盤子轉呀轉','好事輪到你'],['今晚坐得穩','驚喜自然來'],['好友在身邊','運氣不用追'],['一年辛苦值得','今夜放心開懷'],['杯子碰一下','煩惱少一半'],['掌聲響起處','你也在發光'],['慢慢吃 慢慢笑','好運慢慢到'],['抬頭有燈','低頭有肉'],['說出的祝福','都會繞回來'],['手氣剛剛好','胃口也剛好'],['今晚的主角','不只台上那位'],['好消息在路上','先把這口吃完'],['星星排好隊','等你許個願'],['夥伴一條心','來年步步高'],['笑紋多一條','福氣多一分'],['該來的會來','先把酒倒滿'],['舊的一年收好','新的一年上菜'],['有人惦記你','只是還沒說'],['腳步放輕鬆','貴人就在同桌'],['努力有人看見','今晚特別明顯'],['好運不挑座位','每一桌都有'],['心寬路就寬','胃寬菜就香'],['往前一小步','快樂一大步'],['火鍋會滾','日子會旺'],['平安最值錢','今晚全都有'],['拍張好照片','留住這一刻']],
   DO:['跟隔壁桌乾杯','多夾一塊肉','大聲幫同事加油','跟店長合照','笑到臉痠','說出一句謝謝','第一個鼓掌','把甜點吃完','抱抱老同事','認識一位新朋友','上台跳一段','拍一張全店合照','喝口熱湯','唱最大聲'],
   NO:['一直滑手機','空腹喝酒','太早回家','想工作的事','客氣不夾菜','忘記帶外套','酒後開車','躲在角落'],
@@ -9153,13 +9154,35 @@ var THEME=(function(){
     if(typeof FOOD!=='undefined'){c.fillStyle={party:'#22111a',collage:'#f3e2c4',doodle:'#83c85e',vapor:'#1d0b52',shop:YL,toon:'#ff8cc8'}[u];c.fillRect(0,566,390,66);for(i=0;i<4;i++) FOOD.draw(c,u,[0,25,54,44][i],52+i*98,598,.68);}
     return IM[u+w]=v;
   }
-  return {list:L,norm:norm,bg:bg,mini:mini,_:{palm:palm,disc:disc,orb:orb,win:win,gem:gem,cur:cur,T2:T2,star5:star5,burst:burst}};
+  /* ----- 簽名用的深色底：手機簽名頁和大螢幕簽名牆共用；四周裝飾，中間留給簽名 ----- */
+  var SK={party:['#ffe3a4','#ffe9cf','#ffcf7a','#ffd682','#ffb03a'],collage:['#fff3d6','#f3e3c4','#f2b63c','#ffe2a0','#e8a04a'],doodle:['#ffe98a','#eaf7e6','#ffffff','#fff6c4','#8fd06a'],vapor:['#ffffff','#e6dcff','#ff7be0','#c9fbff','#ff3fc8'],shop:['#ffd95a','#fff7e0','#f7c646','#ffe39a','#d93a2b'],toon:['#ffd83d','#fff3fb','#ff7fc0','#ffe27a','#9a7bff']};
+  function sign(u,c,W,H,rv){
+    u=norm(u);if(u==='party') return false;var s=H/390,V=W-(rv||0),q=DOO.rn(63),i,j,g;c.save();
+    if(u==='collage'){c.fillStyle='#dcc59a';c.fillRect(0,0,W,H);for(i=0;i<900;i++){c.fillStyle='rgba(110,70,30,'+(q()*.16).toFixed(3)+')';c.fillRect(q()*W,q()*H,(1+q()*2)*s,(1+q()*2)*s);}
+      function jg(a,z,k){var S=9*s,x;c.beginPath();for(x=a;x<=W-a;x+=S) c.lineTo(x,a+q()*z);for(x=a;x<=H-a;x+=S) c.lineTo(W-a-q()*z,x);for(x=W-a;x>=a;x-=S) c.lineTo(x,H-a-q()*z);for(x=H-a;x>=a;x-=S) c.lineTo(a+q()*z,x);c.closePath();c.fillStyle=k;c.fill();}
+      jg(6*s,4*s,'#fffaf0');jg(11*s,3*s,'#29364a');for(i=0;i<1500;i++){c.fillStyle='rgba(255,255,255,'+(q()*.05).toFixed(3)+')';c.fillRect(14*s+q()*(W-28*s),14*s+q()*(H-28*s),(1+q()*2)*s,s);}
+      [[34,H/s-30,'#e8604a','#f7d25a',1],[74,H/s-20,'#f7c548','#d5472f',.72],[V/s-34,H/s-30,'#6fb6a8','#fffaf0',1],[V/s-76,H/s-20,'#ef9f9a','#c9503a',.72]].forEach(function(p,n){c.save();c.translate(p[0]*s,p[1]*s);c.scale(s*p[4],s*p[4]);for(var r=0;r<2;r++){c.fillStyle=p[2];c.shadowColor='rgba(0,0,0,.35)';c.shadowBlur=6*s;for(i=0;i<6;i++){c.save();c.rotate(i/6*TAU+r*.5+n);c.beginPath();c.ellipse(0,-16+r*5,8.500-r*1.500,14-r*3,0,0,TAU);c.fill();c.restore();}}c.shadowColor='transparent';c.fillStyle=p[3];c.beginPath();c.arc(0,0,7.500,0,TAU);c.fill();c.restore();});
+      strip(c,V-150*s,H-13*s,92*s,20*s,-.05,'#8fc7ba',1);strip(c,150*s,H-13*s,92*s,20*s,.05,'#f2b63c',0);
+    }else if(u==='doodle'){c.fillStyle='#8a5a34';c.fillRect(0,0,W,H);c.fillStyle='#c98d52';c.fillRect(3*s,3*s,W-6*s,H-6*s);c.strokeStyle='rgba(90,50,20,.35)';c.lineWidth=1.200*s;for(i=0;i<5;i++){c.strokeRect((4.500+i*2)*s,(4.500+i*2)*s,W-(9+i*4)*s,H-(9+i*4)*s);}g=lin(c,0,0,W,H,[[0,'#2c5a49'],[.5,'#346654'],[1,'#274f41']]);rr(c,13*s,13*s,W-26*s,H-26*s,7*s);c.fillStyle=g;c.fill();c.lineWidth=2.600*s;c.strokeStyle='#2a1a1c';c.stroke();c.save();c.clip();
+      for(i=0;i<16;i++){c.save();c.translate(q()*W,q()*H);c.rotate(-.35+q()*.3);c.fillStyle='rgba(255,255,255,'+(.012+q()*.024).toFixed(3)+')';c.beginPath();c.ellipse(0,0,(60+q()*120)*s,(12+q()*26)*s,0,0,TAU);c.fill();c.restore();}c.restore();
+      c.save();c.globalAlpha=.75;c.lineCap=c.lineJoin='round';function ck(k,w,f){c.strokeStyle=k;c.lineWidth=w*s;c.beginPath();f();c.stroke();}[[V-150*s,H-44*s,13,'#ffe98a'],[128*s,H-46*s,11,'#ffb3c4'],[V-186*s,H-32*s,7,'#bfeaff']].forEach(function(p){ck(p[3],2.200,function(){for(i=0;i<=10;i++){var a=-Math.PI/2+i*Math.PI/5,R=(i%2?.45:1)*p[2]*s;c.lineTo(p[0]+Math.cos(a)*R,p[1]+Math.sin(a)*R);}});});ck('#fffdf0',2,function(){for(i=0;i<9;i++) c.lineTo((150+i*9)*s,H-(i%2?30:37)*s);});c.restore();
+      DOO.draw(c,'sheep',62*s,H-46*s,.42*s,-.04,1);DOO.draw(c,'fox',V-66*s,H-48*s,.42*s,.04,2);
+    }else if(u==='vapor'){c.fillStyle=lin(c,0,0,0,H,[[0,'#170a48'],[.7,'#2d1268'],[1,'#4a1a7e']]);c.fillRect(0,0,W,H);for(i=0;i<70;i++){c.fillStyle='rgba(255,255,255,'+(.12+q()*.4).toFixed(2)+')';c.fillRect(q()*W,q()*H*.7,(1+q())*s,(1+q())*s);}var y=H*.86;c.strokeStyle='rgba(255,95,216,.5)';c.lineWidth=1.200*s;c.beginPath();for(i=-22;i<23;i++){c.moveTo(W/2+i*W*.03,y);c.lineTo(W/2+i*W*.085,H);}for(i=0;i<5;i++){j=y+(H-y)*Math.pow(i/5,1.700);c.moveTo(0,j);c.lineTo(W,j);}c.stroke();
+      c.lineWidth=5*s;c.strokeStyle='#d8d2e6';c.strokeRect(2.500*s,2.500*s,W-5*s,H-5*s);c.lineWidth=1.500*s;c.strokeStyle='#ffffff';c.strokeRect(.75*s,.75*s,W-1.500*s,H-1.500*s);c.strokeStyle='#5d5288';c.strokeRect(5.500*s,5.500*s,W-11*s,H-11*s);c.fillStyle=lin(c,0,0,W,0,[[0,'#4f28c8'],[.62,'#c23aa8'],[1,'#ff8fcb']]);c.fillRect(6.200*s,6.200*s,W-12.400*s,58*s);
+      gem(c,34*s,H-38*s,.8*s,.3);gem(c,64*s,H-26*s,.5*s,-.4);gem(c,V-34*s,H-38*s,.8*s,-.3);disc(c,V-84*s,H-28*s,26*s,11*s,-.1);
+    }else if(u==='shop'){c.fillStyle=CR;c.fillRect(0,0,W,H);var z=13*s;for(j=0;j*z<H;j++) for(i=0;i*z<W;i++) if((i+j)%2&&(i<1||j<1||(i+1)*z>=W-1||(j+1)*z>=H-1)){c.fillStyle=RD;c.fillRect(i*z,j*z,z,z);}c.fillStyle='#1c3580';c.fillRect(z,z,W-2*z,H-2*z);c.lineWidth=2*s;c.strokeStyle=DK;c.strokeRect(z,z,W-2*z,H-2*z);c.save();c.setLineDash([7*s,5*s]);c.lineWidth=1.500*s;c.strokeStyle='rgba(255,217,90,.6)';c.strokeRect(z+7*s,z+7*s,W-2*z-14*s,H-2*z-14*s);c.restore();
+      c.save();c.translate(W/2,H*1.050);c.beginPath();c.fillStyle='rgba(255,255,255,.035)';for(i=0;i<24;i+=2){c.beginPath();c.moveTo(0,0);c.arc(0,0,H*1.200,Math.PI+i/24*Math.PI,Math.PI+(i+1)/24*Math.PI);c.fill();}c.restore();burst(c,52*s,H-50*s,30*s,14,RD,.1);T2(c,'讚',52*s,H-50*s,22*s,YL,{r:-.1});burst(c,V-52*s,H-50*s,30*s,14,GN,.2);T2(c,'好運',V-52*s,H-50*s,16*s,CR,{r:.1});[[96,34,8,YL],[V/s-96,34,8,YL],[116,48,5,CR],[V/s-116,48,5,CR]].forEach(function(p){star5(c,p[0]*s,H-p[1]*s,p[2]*s,p[3],.2);});
+    }else{c.fillStyle='#55d3ec';c.fillRect(0,0,W,H);c.fillStyle='#86e6f6';for(i=0;i*22*s<W+H;i+=2){c.beginPath();c.moveTo(i*22*s,0);c.lineTo((i+1)*22*s,0);c.lineTo((i+1)*22*s-H,H);c.lineTo(i*22*s-H,H);c.fill();}rr(c,11*s,11*s,W-22*s,H-22*s,24*s);c.fillStyle='#2a1c4c';c.fill();c.lineWidth=4*s;c.strokeStyle=TOON.K;c.stroke();c.save();c.clip();c.fillStyle='rgba(255,255,255,.045)';for(j=0;j*20*s<H;j++) for(i=0;i*20*s<W;i++){c.beginPath();c.arc((i+(j%2?.5:0))*20*s,j*20*s,2.600*s,0,TAU);c.fill();}c.restore();
+      TOON.draw(c,'pudding',58*s,H-62*s,.38*s,{p:1});TOON.draw(c,'packet',V-60*s,H-62*s,.38*s,{p:1,gg:1});TOON.bit(c,'star',118*s,H-40*s,.5*s,0);TOON.bit(c,'heart',V-122*s,H-38*s,.4*s,.1);TOON.bit(c,'spark',142*s,H-28*s,.45*s,0);TOON.bit(c,'note',V-150*s,H-32*s,.4*s,0);
+    }c.restore();return true;
+  }
+  return {sign:sign,SK:SK,list:L,norm:norm,bg:bg,mini:mini,_:{palm:palm,disc:disc,orb:orb,win:win,gem:gem,cur:cur,T2:T2,star5:star5,burst:burst,pat:pat,dash:dash,column:column,torn:torn,vapor:vapor}};
 })();
 /* ==================== 同樂功能（大螢幕端）：手機功能設定、燈海、恭喜、滿意度、簽名牆 ==================== */
 var PTY=(function(){
   var K='weiya-lottery-party',KR='weiya-lottery-rate',KC='weiya-lottery-cong',KW='weiya-lottery-wish',KV='weiya-lottery-ava',KD='weiya-lottery-dev',FK=['ft','yr','cg','cd','ph','sg','mu','ws','av','ap','tu'],
     WC=['$600 以下','$600～$1200','$1200～$3600','$3600～$9900','$9999～$15000'],
-    P={v:1,lc:2,nl:[],wc:WC.slice(),f:{ft:1,yr:1,cg:1,cd:1,ph:1,sg:1,mu:1,ws:1,av:1,ap:1,tu:1},tx:{y0:'',y5:'',y10:'',y15:'',y20:''},fl:'',fo:null,fw:null,lt:null,au:true,rt:{id:'',on:false,q:'今晚玩得開心嗎？',it:['餐點','節目','獎品','場地','整體']},ae:true,wl:{t:'2027',tour:true}},R={},C={},SG={},SO=[],WS={},AV={},DV={},dirty={};
+    P={v:1,lc:2,nl:[],wc:WC.slice(),f:{ft:1,yr:1,cg:1,cd:1,ph:1,sg:1,mu:1,bg:1,ws:1,av:1,ap:1,tu:1},tx:{y0:'',y5:'',y10:'',y15:'',y20:''},fl:'',fo:null,fw:null,lt:null,au:true,rt:{id:'',on:false,q:'今晚玩得開心嗎？',it:['餐點','節目','獎品','場地','整體']},ae:true,wl:{t:'2027',tour:true}},R={},C={},SG={},SO=[],WS={},AV={},DV={},dirty={};
   function jg(k){try{return JSON.parse(localStorage.getItem(k)||'null');}catch(e){return null;}}
   var o=jg(K);if(o&&typeof o==='object') Object.keys(P).forEach(function(k){if(o[k]===undefined) return;if(P[k]&&typeof P[k]==='object'&&o[k]&&typeof o[k]==='object'&&!Array.isArray(P[k])) P[k]=Object.assign({},P[k],o[k]);else P[k]=o[k];});R=jg(KR)||{};C=jg(KC)||{};WS=jg(KW)||{};AV=jg(KV)||{};DV=jg(KD)||{};
   /* ----- 運勢籤：每一首都能改；沒改過就用內建的 ----- */
@@ -9290,7 +9313,7 @@ var PTY=(function(){
   function who(id){var p=byId.get(id)||{};return [p.name||'',p.store||''];}
 
   var WALL=(function(){
-    var e=null,cv,c,W,H,D,raf=0,bg,ly,lc,pos=[],s0=60,it=[],spr={},q=[],spot=null,t0=0,cam={z:1,x:.5,y:.5},tr=0,mk_=null,qr=null,Z=2,lastN=-1;
+    var HC=THEME.SK.party,e=null,cv,c,W,H,D,raf=0,bg,ly,lc,pos=[],s0=60,it=[],spr={},q=[],spot=null,t0=0,cam={z:1,x:.5,y:.5},tr=0,mk_=null,qr=null,Z=2,lastN=-1;
     function mk(w,h){var x=document.createElement('canvas');x.width=Math.max(1,Math.round(w));x.height=Math.max(1,Math.round(h));return x;}
     function rnd(s){return function(){s=(s*16807)%2147483647;return s/2147483647;};}
     function sp(s){var k=s.id+s.t;if(spr[k]) return spr[k];var x=mk(176,88),g=x.getContext('2d');SIG.draw(g,SIG.dec(s.g),0,0,176,SIG.COL[s.c],{glow:1,fit:1,lw:.022});return spr[k]=x;}
@@ -9307,8 +9330,11 @@ var PTY=(function(){
       var rr=rnd(77);b=b.map(function(p){return [p[0],p[1],rr()];}).sort(function(a,b){return a[2]-b[2];});pos=b.map(function(p){return [p[0]*W,p[1]*H,(p[2]*7919%1-.5)*.16];});s0=bs*W/480;
     }
     function build(){   /* 背景 */
-      bg=mk(W*D,H*D);var g=bg.getContext('2d');g.scale(D,D);var r=g.createRadialGradient(W/2,H*.5,0,W/2,H*.5,W*.62);r.addColorStop(0,'#5b1626');r.addColorStop(.6,'#2c0a14');r.addColorStop(1,'#12040a');g.fillStyle=r;g.fillRect(0,0,W,H);var a=rnd(5),i;for(i=0;i<60;i++){g.fillStyle='rgba(255,'+(150+a()*80|0)+',110,'+(.02+a()*.06)+')';g.beginPath();g.arc(a()*W,a()*H,(10+a()*60)*W/1600,0,7);g.fill();}for(i=0;i<240;i++){g.fillStyle='rgba(255,226,160,'+(.08+a()*.35)+')';g.beginPath();g.arc(a()*W,a()*H,(.5+a()*1.5)*W/1600,0,7);g.fill();}
-      mk_=mk(W*D,H*D);g=mk_.getContext('2d');g.scale(D,D);g.translate(0,H*.13);g.globalAlpha=.10;paintShape(g,W,H*.77,'fill',0,'#ffcf7a');g.globalAlpha=1;var o1=mk(W*D,H*D),g2=o1.getContext('2d');g2.scale(D,D);g2.translate(0,H*.13);var kk=paintShape(g2,W,H*.77,'s',W/1600*14,'#ffd682');g2.globalCompositeOperation='destination-out';paintShape(g2,W,H*.77,'fill',0,'#000');g.setTransform(1,0,0,1,0,0);g.shadowColor='#ffb03a';g.shadowBlur=26*W/1600*D;g.globalAlpha=.85;g.drawImage(o1,0,0);
+      var U_=THEME.norm(MOB.cfg.ph);HC=THEME.SK[U_];bg=mk(W*D,H*D);var g=bg.getContext('2d');g.scale(D,D);var u0=Math.min(W/1920,H/1080);if(THEME.sign(U_,g,W,H,Math.min(150*u0,H*.17)+50*u0)){mask(g);return;}var r=g.createRadialGradient(W/2,H*.5,0,W/2,H*.5,W*.62);r.addColorStop(0,'#5b1626');r.addColorStop(.6,'#2c0a14');r.addColorStop(1,'#12040a');g.fillStyle=r;g.fillRect(0,0,W,H);var a=rnd(5),i;for(i=0;i<60;i++){g.fillStyle='rgba(255,'+(150+a()*80|0)+',110,'+(.02+a()*.06)+')';g.beginPath();g.arc(a()*W,a()*H,(10+a()*60)*W/1600,0,7);g.fill();}for(i=0;i<240;i++){g.fillStyle='rgba(255,226,160,'+(.08+a()*.35)+')';g.beginPath();g.arc(a()*W,a()*H,(.5+a()*1.5)*W/1600,0,7);g.fill();}
+      mask(g);
+    }
+    function mask(g){   /* 圖案的底色和發光外框 */
+      mk_=mk(W*D,H*D);g=mk_.getContext('2d');g.scale(D,D);g.translate(0,H*.13);g.globalAlpha=.10;paintShape(g,W,H*.77,'fill',0,HC[2]);g.globalAlpha=1;var o1=mk(W*D,H*D),g2=o1.getContext('2d');g2.scale(D,D);g2.translate(0,H*.13);var kk=paintShape(g2,W,H*.77,'s',W/1600*14,HC[3]);g2.globalCompositeOperation='destination-out';paintShape(g2,W,H*.77,'fill',0,'#000');g.setTransform(1,0,0,1,0,0);g.shadowColor=HC[4];g.shadowBlur=26*W/1600*D;g.globalAlpha=.85;g.drawImage(o1,0,0);
     }
     function size(){W=innerWidth;H=innerHeight;D=Math.min(devicePixelRatio||1,1920/W,1.5);cv.width=Math.round(W*D);cv.height=Math.round(H*D);cv.style.width=W+'px';cv.style.height=H+'px';build();arrange(true);}
     function arrange(quick){   /* 每個簽名飛到自己的格子 */
@@ -9319,8 +9345,8 @@ var PTY=(function(){
     function ez(t){t=Math.max(0,Math.min(1,t));return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;}
     function txt(g,t,x,y,sz,col,al,w){g.font=(w||800)+' '+sz+'px '+getComputedStyle(document.body).fontFamily;g.textAlign=al||'center';g.textBaseline='middle';g.fillStyle=col;g.fillText(t,x,y);}
     function hud(g,U){
-      var n=SO.length;g.save();g.shadowColor='rgba(0,0,0,.6)';g.shadowBlur=14*U;txt(g,brandTitle()+'　簽名牆',W/2,H*.075,50*U,'#ffe3a4','center',900);g.restore();txt(g,n?'已有 '+n+' 位同仁簽名':'拿起手機，點「簽名牆」留下你的名字',W/2,H*.955,28*U,'#ffe9cf','center',700);
-      if(qr){var s=Math.min(150*U,H*.17),x=W-s-26*U,y=H-s-58*U;g.fillStyle='#fff';g.beginPath();g.roundRect?g.roundRect(x-9*U,y-9*U,s+18*U,s+18*U,10*U):g.rect(x-9*U,y-9*U,s+18*U,s+18*U);g.fill();g.drawImage(qr,x,y,s,s);txt(g,'掃碼後點「簽名牆」',x+s/2,y+s+28*U,19*U,'#ffe9cf','center',700);}
+      var n=SO.length;g.save();g.shadowColor='rgba(0,0,0,.6)';g.shadowBlur=14*U;txt(g,brandTitle()+'　簽名牆',W/2,H*.075,50*U,HC[0],'center',900);g.restore();txt(g,n?'已有 '+n+' 位同仁簽名':'拿起手機，點「簽名牆」留下你的名字',W/2,H*.955,28*U,HC[1],'center',700);
+      if(qr){var s=Math.min(150*U,H*.17),x=W-s-26*U,y=H-s-58*U;g.fillStyle='#fff';g.beginPath();g.roundRect?g.roundRect(x-11*U,y-11*U,s+22*U,s+48*U,10*U):g.rect(x-11*U,y-11*U,s+22*U,s+48*U);g.fill();g.drawImage(qr,x,y,s,s);txt(g,'掃碼後點「簽名牆」',x+s/2,y+s+18*U,s*.108,'#3a1420','center',800);}
     }
     function frame(n){
       raf=requestAnimationFrame(frame);var U=Math.min(W/1600,H/900),i,now=n;if(!t0) t0=n;
@@ -9368,7 +9394,7 @@ var PTY=(function(){
   }
 
   /* ----- 設定面板 ----- */
-  var CB=[['pyWs','ws'],['pyAv','av'],['pyAp','ap'],['pyTu','tu'],['pyFt','ft'],['pyYr','yr'],['pyCg','cg'],['pyCd','cd'],['pyPh','ph'],['pySg','sg'],['pyMu','mu']],TXI=['y0','y5','y10','y15','y20'];
+  var CB=[['pyWs','ws'],['pyAv','av'],['pyAp','ap'],['pyTu','tu'],['pyFt','ft'],['pyYr','yr'],['pyCg','cg'],['pyCd','cd'],['pyPh','ph'],['pySg','sg'],['pyMu','mu'],['pyBg','bg']],TXI=['y0','y5','y10','y15','y20'];
   function fill(){CB.forEach(function(x){$(x[0]).checked=P.f[x[1]]!==0;});$('pyAu').checked=!!P.au;$('pyAe').checked=!!P.ae;$('pyLc').value=String(P.lc);P.wc.forEach(function(x,i){$('pyW'+i).value=x;});TXI.forEach(function(k){$('pyT'+k).value=P.tx[k]||'';});$('pyFl').value=fText();$('pyWt').value=P.wl.t||'2027';$('pyTour').checked=P.wl.tour!==false;}
   function bind(){
     CB.forEach(function(x){$(x[0]).addEventListener('change',function(e){P.f[x[1]]=e.target.checked?1:0;save();pub();});});$('pyAu').addEventListener('change',function(e){P.au=e.target.checked;if(!P.au&&auto) light(null);save();});$('pyAe').addEventListener('change',function(e){P.ae=e.target.checked;save();});

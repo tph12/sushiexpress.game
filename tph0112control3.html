@@ -1243,7 +1243,7 @@ page_('party','同樂活動','spark','show',['party','defs','vals'],function(w){
     cn.textContent=P.cg.n?'今晚一共送出 '+P.cg.n+' 個恭喜':'有人中獎後，其他人可以在手機上按「恭喜」，得主會看到人數。';cb.textContent='';P.cg.l.forEach(function(x,i){cb.append(h('div',{class:'li'},h('b',{css:'width:2em;color:var(--pri)',text:String(i+1)}),h('div',{class:'m'},h('b',{text:x[0]}),h('small',{text:[x[1],x[2]].filter(Boolean).join('　')})),h('b',{text:x[3]+' 個恭喜'})));});
   }
   on('party',R);var iv=setInterval(function(){if(!w.isConnected){clearInterval(iv);return;}R();},1000);
-  mset(w,[['手機上要開放哪些功能',['pyMu','pyAv','pyAp','pyFt','pyYr','pyPh','pyCd','pyCg','pySg','pyWs','pyTu']],['年資紀念的祝福文字',['pyTy0','pyTy5','pyTy10','pyTy15','pyTy20']]]);
+  mset(w,[['手機上要開放哪些功能',['pyMu','pyBg','pyAv','pyAp','pyFt','pyYr','pyPh','pyCd','pyCg','pySg','pyWs','pyTu']],['年資紀念的祝福文字',['pyTy0','pyTy5','pyTy10','pyTy15','pyTy20']]]);
 });
 
 /* ---------- 滿意度 ---------- */

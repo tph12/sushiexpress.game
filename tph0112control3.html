@@ -99,6 +99,8 @@ input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px
 .hkc{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:0;user-select:all;-webkit-user-select:all}.hkc span{display:grid;place-items:center;height:56px;border-radius:10px;background:var(--s1);border:1px solid var(--ln);font-size:1.7rem;font-weight:800;font-variant-numeric:tabular-nums}
 .hkl{display:block;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}.hkl small.ok{color:var(--ok)}.hkl small.bad{color:var(--bad)}.li .hks{font-size:1.05rem;letter-spacing:.08em;font-variant-numeric:tabular-nums}
 .cug{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}.cug label{display:grid;gap:4px;justify-items:center;font-weight:600}.cug input{width:100%;min-width:0;text-align:center;padding-left:2px;padding-right:2px;font-size:1.2rem;-moz-appearance:textfield}.cug input::-webkit-inner-spin-button{display:none}@media(max-width:420px){.cug{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+.hqb{display:flex;gap:6px;flex:none}.hqb .b{min-width:74px}
 </style>
 </head>
 <body>
@@ -750,15 +752,15 @@ function showLogin(hi_,msg){
 var PG={},ORDER=[['控場',['live','game','music','notice','party','vote','flow']],['資料',['winners','prizes','roster','wish','cap','hid','rate','fb','stats']],['設定',['phone','fort','words','set']],['管理',['end','acct','log','data','me']]];
 function page_(k,t,icn,perm,secs,fn){PG[k]={t:t,i:icn,p:perm,s:secs,f:fn};}
 function okPg(k){return PG[k]&&can(PG[k].p);}
-function badge(k){var L=ST.live;if(!L) return 0;if(k==='fb') return can('fb')?L.fb:0;return 0;}
+function badge(k){var L=ST.live;if(!L) return 0;if(k==='fb') return can('fb')?L.fb:0;if(k==='hid') return can('hid')?L.hq||0:0;return 0;}
 function go(k,force){
   if(!okPg(k)) k='live';if(k===page&&!force) return;page=k;subs=[];wants=PG[k].s.slice();var m=$('pg');m.textContent='';$('ti').textContent=PG[k].t;var w=h('div',{class:'pgs'});m.append(w);m.scrollTop=0;
   ping();try{PG[k].f(w);}catch(e){console.error(e);w.append(h('p',{class:'emp',text:'這一頁顯示失敗：'+e.message}));}nav();shell();
 }
 var navSig='';
 function nav(){
-  var f=C.fav.filter(okPg).slice(0,5),sig=JSON.stringify([page,f,ME&&ME.p,badge('fb'),ST.brand]);if(sig===navSig) return;navSig=sig;
-  var n=$('nav');n.textContent='';f.concat(['all']).forEach(function(k){var P=k==='all'?{t:'全部',i:'all'}:PG[k],bd=k==='all'?(f.indexOf('fb')<0?badge('fb'):0):badge(k);n.append(h('button',{type:'button',class:page===k||(k==='all'&&f.indexOf(page)<0)?'on':'','aria-current':page===k?'page':null,onclick:function(){if(k==='all') menu();else go(k);}},ic(P.i),P.s2||short(k),bd?h('span',{class:'bdg',text:bd>99?'99+':bd}):null));});
+  var f=C.fav.filter(okPg).slice(0,5),sig=JSON.stringify([page,f,ME&&ME.p,badge('fb'),badge('hid'),ST.brand]);if(sig===navSig) return;navSig=sig;
+  var n=$('nav');n.textContent='';f.concat(['all']).forEach(function(k){var P=k==='all'?{t:'全部',i:'all'}:PG[k],bd=k==='all'?(f.indexOf('fb')<0?badge('fb'):0)+(f.indexOf('hid')<0?badge('hid'):0):badge(k);n.append(h('button',{type:'button',class:page===k||(k==='all'&&f.indexOf(page)<0)?'on':'','aria-current':page===k?'page':null,onclick:function(){if(k==='all') menu();else go(k);}},ic(P.i),P.s2||short(k),bd?h('span',{class:'bdg',text:bd>99?'99+':bd}):null));});
   var s=$('side');s.textContent='';s.append(h('div',{class:'br'},ST.brand||'尾牙之夜',h('small',{text:'主控台'})));
   ORDER.forEach(function(g){var l=g[1].filter(okPg);if(!l.length) return;s.append(h('h3',{text:g[0]}));l.forEach(function(k){var b=badge(k);s.append(h('button',{type:'button',class:page===k?'on':'',onclick:function(){go(k);}},ic(PG[k].i),PG[k].t,b?h('span',{class:'bdg',text:b}):null));});});
 }
@@ -768,9 +770,9 @@ function menu(){
   w=dlg('全部功能',b,function(c){return [h('button',{class:'b',text:'關閉',onclick:c})];});w.firstChild.style.width='min(100%,720px)';
 }
 /* 下方常駐列：遊戲倒數中就顯示時間，平常是音樂 */
-var stSig='';
+var stSig='',hqL=-1;
 function shell(){
-  var L=ST.live;if(!L||gate!=='app') return;nav();
+  var L=ST.live;if(!L||gate!=='app') return;nav();if(can('hid')){var hq=L.hq||0;if(hqL>=0&&hq>hqL&&page!=='hid') toast('隱藏版有新的申請，'+hq+' 位等你確認');hqL=hq;}
   var o=$('onl');o.lastChild.textContent=L.on+' 人在線';
   var s=$('strip'),brk=L.ov&&L.ov.k==='break',k=(L.gm.run||L.gm.op)&&can('game')?'g':brk&&can('show')?'b':can('music')?'m':'';
   var sig=k+(k==='g'?L.gm.run:k==='b'?(L.ov.pz!=null):k==='m'?L.mu.pl:'');s.hidden=!k;
@@ -1184,7 +1186,7 @@ page_('end','活動結束','end','end',['defs','vals'],function(w){
 });
 
 /* ---------- 帳號權限 ---------- */
-var PN={live:['抽獎操作','輸入員編、記錄中獎、切換獎項、名額'],show:['大螢幕畫面','進場、轉場、公告、倒數、投票、流程表'],game:['遊戲','開關遊戲、倒數、遊戲文字'],music:['音樂音效','播放、音量、音效、語音播報'],prize:['獎項','新增修改獎項，看得到大獎名稱'],roster:['名單','新增、修改、刪除、匯入'],claim:['中獎與領獎','領獎打勾、移除中獎、匯出名單'],phone:['手機','手機介面、文字大小、響鈴、在線名單'],look:['文字與外觀','跑馬燈、字體、動畫等設定'],fb:['回饋','查看與標記手機回饋'],data:['備份與清除','還原點、備份、清空紀錄'],end:['活動結束','播放片尾、結束活動'],hid:['隱藏版驗證碼','產生、傳送、收回隱藏版主題的驗證碼'],acct:['帳號與權限','新增帳號、改權限、看操作紀錄']};
+var PN={live:['抽獎操作','輸入員編、記錄中獎、切換獎項、名額'],show:['大螢幕畫面','進場、轉場、公告、倒數、投票、流程表'],game:['遊戲','開關遊戲、倒數、遊戲文字'],music:['音樂音效','播放、音量、音效、語音播報'],prize:['獎項','新增修改獎項，看得到大獎名稱'],roster:['名單','新增、修改、刪除、匯入'],claim:['中獎與領獎','領獎打勾、移除中獎、匯出名單'],phone:['手機','手機介面、文字大小、響鈴、在線名單'],look:['文字與外觀','跑馬燈、字體、動畫等設定'],fb:['回饋','查看與標記手機回饋'],data:['備份與清除','還原點、備份、清空紀錄'],end:['活動結束','播放片尾、結束活動'],hid:['隱藏版驗證碼','確認 IG 追蹤、傳送和收回隱藏版的驗證碼'],acct:['帳號與權限','新增帳號、改權限、看操作紀錄']};
 page_('acct','帳號權限','key','acct',['acct','roster'],function(w){
   var id=inp('',{maxlength:'6',inputmode:'numeric',placeholder:'6 位數'}),nm=inp('',{maxlength:'12',placeholder:'可留空，會從名單帶入'}),rl='host',ls=h('div',{class:'pgs'}),se=card('目前登入的裝置'),rs=h('div');
   w.append(card('新增帳號',h('div',{class:'g3'},fld('員工編號',id),fld('名字',nm),h('div',{class:'f'},h('span',{text:'身分'}),rs)),h('p',{class:'nt',text:'預設密碼是員編末三碼，第一次登入會提醒更改。'}),btn('新增',function(){return op('acset',{v:'add',id:id.value.trim(),n:nm.value,r:rl}).then(function(){id.value='';nm.value='';},function(){});},'p','plus')),ls,se);
@@ -1362,9 +1364,22 @@ page_('fort','運勢籤','star','show',['fort'],function(w){
   q.addEventListener('input',R);on('fort',R);
 });
 
-/* ---------- 隱藏版驗證碼：輸入員編產生一組，再用公告單獨傳給本人 ---------- */
+/* ---------- 隱藏版驗證碼：員工追蹤後自己送申請過來，按確認就會產生驗證碼並傳給本人 ---------- */
 page_('hid','隱藏版驗證碼','lock','hid',['hid'],function(w){
-  var id=inp('',{maxlength:'6',inputmode:'numeric',pattern:'[0-9]*',placeholder:'6 位數員工編號',enterkeyhint:'go'}),tp=h('p',{class:'nt'}),box=h('div',{class:'hkb',hidden:true}),cur_=null,ls=h('div',{class:'ls'}),q=inp('',{type:'search',placeholder:'搜尋員編、姓名、店別或驗證碼'}),v2='',pgN=0,pgT=h('span',{class:'nt'}),last='',tm=0;
+  /* --- 等你確認：員工追蹤後送來的申請，按確認就好 --- */
+  var rq=h('div',{class:'ls'}),rqN=0,rqT=h('span',{class:'nt'}),rqH=h('p',{class:'nt',css:'font-size:1rem'}),allB=btn('全部確認',function(){return okAll();},'p w');
+  function who(x){return [x[2],x[0],hm(x[3])].filter(Boolean).join('　');}
+  function okOne(x){return op('hid',{v:'ok',id:x[0]}).then(function(){Q_();L_();return 1;},function(){Q_();});}
+  function noOne(x){return op('hid',{v:'no',id:x[0]}).then(function(){Q_();return 1;},function(){Q_();});}
+  function all_(){var A=[];return (function go(p){return op('hid',{v:'req',p:p,c:100},{quiet:1}).then(function(r){A=A.concat(r.d.l);return A.length<r.d.n&&r.d.l.length?go(p+1):A;});})(0);}
+  function okAll(){return all_().then(function(A){if(!A.length){toast('目前沒有要確認的',1);return;}
+    return ask('全部確認 '+A.length+' 位？','確認後會自動產生驗證碼，傳到每個人的手機。','全部確認','取消').then(function(y){if(!y) return;var I=A.map(function(x){return x[0];});return (function go(){if(!I.length) return;return op('hid',{v:'ok',ids:I.splice(0,60)}).then(go);})().then(function(){Q_();L_();},function(){Q_();});});},function(){});}
+  function Q_(){return op('hid',{v:'req',p:rqN},{quiet:1}).then(function(r){var d=r.d,m=Math.max(1,Math.ceil(d.n/30));if(rqN>=m&&rqN){rqN=m-1;return Q_();}rq.textContent='';rqH.textContent=d.n?d.n+' 位按過追蹤了。按確認，驗證碼就會自動傳到他的手機。':'目前沒有人在等';if(!d.n) rq.append(empty('員工按追蹤之後，員編會自動出現在這裡'));
+      d.l.forEach(function(x){rq.append(h('div',{class:'li hqr'},h('div',{class:'m'},h('b',{text:x[1]||x[0]}),h('small',{text:who(x)})),h('div',{class:'hqb'},btn('確認',function(){return okOne(x);},'p s'),btn('沒追蹤',function(){return noOne(x);},'s'))));});
+      allB.hidden=d.n<2;rqT.textContent='第 '+(rqN+1)+' / '+m+' 頁';rb.hidden=m<2;},function(){});}
+  var rb=h('div',{class:'rw'},btn('上一頁',function(){if(rqN){rqN--;return Q_();}},'s'),rqT,btn('下一頁',function(){rqN++;return Q_();},'s'));rb.hidden=allB.hidden=true;
+  w.append(card('等你確認',rqH,rq,rb,allB,h('p',{class:'nt',text:'他按過「追蹤」就會自動出現在這裡。IG 不開放程式查詢粉絲，有沒有真的追蹤要由你判斷。'})));
+  var id=inp('',{maxlength:'6',inputmode:'numeric',pattern:'[0-9]*',placeholder:'6 位數員工編號',enterkeyhint:'go'}),tp=h('p',{class:'nt'}),box=h('div',{class:'hkb',hidden:true}),cur_=null,ls=h('div',{class:'ls'}),q=inp('',{type:'search',placeholder:'搜尋員編、姓名、店別或驗證碼'}),v2='',pgN=0,pgT=h('span',{class:'nt'}),last='',lq='',tm=0;
   function st(r){return r[7]?['已啟用　'+hm(r[7]),'ok']:r[6]?['已看到公告，還沒啟用　'+hm(r[6]),'']:r[5]?['已傳送，等他打開網頁　'+hm(r[5]),'']:['還沒傳送','bad'];}
   function gen(nw){var v=id.value.replace(/[０-９]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-65248);}).replace(/\D/g,'');id.value=v;if(v.length!==6){toast('請輸入 6 碼員工編號',1);id.focus();return;}return op('hid',{v:'gen',id:v,nw:nw?1:0}).then(function(r){show(r.d);if(!pgN) L_();},function(){});}
   function send(r){return op('hid',{v:'send',id:r[0]}).then(function(x){if(cur_&&cur_[0]===r[0]) show(x.d);L_();},function(){});}
@@ -1374,14 +1389,14 @@ page_('hid','隱藏版驗證碼','lock','hid',['hid'],function(w){
       h('div',{class:'rw'},btn('換一組新的',function(){return ask('換一組新的驗證碼？',r[7]?(r[1]||r[0])+' 已經啟用。換新之後，他的隱藏版會先鎖起來，要輸入新的驗證碼才能再用。':'舊的 '+r[3]+' 會立刻失效。','換新','取消',1).then(function(y){if(y){id.value=r[0];return gen(1);}});},'s'),btn('收回',function(){return ask('收回這組驗證碼？',(r[1]||r[0])+'　'+r[3]+(r[7]?'\n他的隱藏版主題會鎖回去。':'\n這組驗證碼會失效。'),'收回','取消',1).then(function(y){if(y) return op('hid',{v:'del',id:r[0]}).then(function(){show(null);L_();},function(){});});},'s d')));
   }
   function L_(){return op('hid',{v:'list',q:q.value.trim(),v2:v2,p:pgN},{quiet:1}).then(function(r){var d=r.d,m=Math.max(1,Math.ceil(d.n/30));if(pgN>=m&&pgN){pgN=m-1;return L_();}ls.textContent='';if(!d.n) ls.append(empty(q.value.trim()||v2?'沒有符合的人':'還沒有產生過驗證碼'));
-      d.l.forEach(function(x){var s=st(x);ls.append(h('div',{class:'li'},h('button',{type:'button',class:'m hkl',onclick:function(){id.value=x[0];show(x);box.scrollIntoView({block:'center',behavior:'smooth'});}},h('b',{text:x[1]||x[0]}),h('small',{text:[x[2],x[0]].filter(Boolean).join('　')}),h('small',{class:s[1],text:s[0]})),h('b',{class:'hks',text:x[3]}),x[7]?null:h('button',{type:'button',class:'sb','aria-label':'傳給 '+(x[1]||x[0]),onclick:function(e){run(e.currentTarget,send(x));}},ic('mail'))));});
+      d.l.forEach(function(x){var s=st(x);ls.append(h('div',{class:'li'},h('button',{type:'button',class:'m hkl',onclick:function(){id.value=x[0];show(x);box.scrollIntoView({block:'center',behavior:'smooth'});}},h('b',{text:x[1]||x[0]}),h('small',{text:[x[2],x[0],''].filter(Boolean).join('　')}),h('small',{class:s[1],text:s[0]})),h('b',{class:'hks',text:x[3]}),x[7]?null:h('button',{type:'button',class:'sb','aria-label':'傳給 '+(x[1]||x[0]),onclick:function(e){run(e.currentTarget,send(x));}},ic('mail'))));});
       pgT.textContent='第 '+(pgN+1)+' / '+m+' 頁';pb.hidden=m<2;},function(){});}
   var pb=h('div',{class:'rw'},btn('上一頁',function(){if(pgN){pgN--;return L_();}},'s'),pgT,btn('下一頁',function(){pgN++;return L_();},'s'));pb.hidden=true;
   id.addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.isComposing) gen();});id.addEventListener('input',function(){if(cur_&&id.value!==cur_[0]) show(null);});
   q.addEventListener('input',function(){clearTimeout(tm);tm=setTimeout(function(){pgN=0;L_();},260);});
-  w.append(card('產生驗證碼',tp,fld('員工編號',id),btn('產生驗證碼',function(){return gen();},'p w','lock'),box,h('p',{class:'nt',text:'每個人的驗證碼都不一樣，別人拿去輸入不會過。按「傳給他」會用公告單獨送到他的手機，其他人看不到。產生前請先確認他已經追蹤你的 IG，網頁沒辦法自動查。'})),
-    card('發出去的驗證碼',seg([['','全部'],['n','沒傳送'],['s','已傳送'],['u','已啟用']],function(){return v2;},function(v){v2=v;pgN=0;L_();}),q,ls,pb));
-  function R(){var v=ST.hid;if(!v) return;tp.textContent=(v.on?'':'手機的隱藏版主題目前是關閉的。')+'已產生 '+v.n+' 組，傳送 '+v.s+' 組，啟用 '+v.u+' 人。';var k=JSON.stringify(v);if(k!==last){last=k;L_();if(cur_) op('hid',{v:'get',id:cur_[0]},{quiet:1,mute:1}).then(function(r){if(cur_&&r.d&&r.d[0]===cur_[0]&&!r.d[8]) show(r.d);},function(){});}}
+  w.append(card('發出去的驗證碼',tp,seg([['','全部'],['n','沒傳送'],['s','已傳送'],['u','已啟用']],function(){return v2;},function(v){v2=v;pgN=0;L_();}),q,ls,pb),
+    card('直接給某個人',h('p',{class:'nt',text:'不用等他送申請，輸入員編就能產生驗證碼。每個人的都不一樣，別人拿去輸入不會過。'}),fld('員工編號',id),btn('產生驗證碼',function(){return gen();},'p w','lock'),box));
+  function R(){var v=ST.hid;if(!v) return;tp.textContent=(v.on?'':'手機的隱藏版主題目前是關閉的。')+'已產生 '+v.n+' 組，傳送 '+v.s+' 組，啟用 '+v.u+' 人。';var k=JSON.stringify(v),z=[v.w,v.wz].join();if(z!==lq){lq=z;Q_();}if(k!==last){last=k;L_();if(cur_) op('hid',{v:'get',id:cur_[0]},{quiet:1,mute:1}).then(function(r){if(cur_&&r.d&&r.d[0]===cur_[0]&&!r.d[8]) show(r.d);},function(){});}}
   on('hid',R);
 });
 

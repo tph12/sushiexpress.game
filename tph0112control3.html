@@ -94,6 +94,11 @@ input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px
 
 .ftl{display:grid}.ftr{display:grid;grid-template-columns:2em minmax(0,1fr) 122px 44px;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--ln)}.ftr[hidden]{display:none}.ftr .no{color:var(--pri);text-align:center}.ftr .ab{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}@media (max-width:640px){.ftr{grid-template-columns:1.6em minmax(0,1fr) 44px;gap:8px}.ftr .ab{grid-template-columns:minmax(0,1fr)}.ftr select{grid-column:2;grid-row:2}.ftr .no{grid-row:1/3}.ftr .sb{grid-column:3;grid-row:1/3}}
 .wr_{position:relative}.wr_::before{content:"";position:absolute;left:0;bottom:0;height:3px;width:var(--p);background:var(--pri);opacity:.5;border-radius:2px}
+
+.hkb{display:grid;gap:10px;padding:16px;border:1px solid var(--ln);border-radius:14px;background:var(--s2)}.hkb[hidden]{display:none}.hkn b{font-size:1.15rem;font-weight:700}.hkn small{display:block;color:var(--mu);font-size:.88rem}
+.hkc{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:0;user-select:all;-webkit-user-select:all}.hkc span{display:grid;place-items:center;height:56px;border-radius:10px;background:var(--s1);border:1px solid var(--ln);font-size:1.7rem;font-weight:800;font-variant-numeric:tabular-nums}
+.hkl{display:block;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}.hkl small.ok{color:var(--ok)}.hkl small.bad{color:var(--bad)}.li .hks{font-size:1.05rem;letter-spacing:.08em;font-variant-numeric:tabular-nums}
+.cug{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}.cug label{display:grid;gap:4px;justify-items:center;font-weight:600}.cug input{width:100%;min-width:0;text-align:center;padding-left:2px;padding-right:2px;font-size:1.2rem;-moz-appearance:textfield}.cug input::-webkit-inner-spin-button{display:none}@media(max-width:420px){.cug{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style>
 </head>
 <body>
@@ -544,8 +549,37 @@ var CX=(function(){
       }
     };
   }
+  function text(b){var u=new Uint8Array(b),e;if(u[0]===255&&u[1]===254) return new TextDecoder('utf-16le').decode(u);if(u[0]===254&&u[1]===255) return new TextDecoder('utf-16be').decode(u);try{return new TextDecoder('utf-8',{fatal:true}).decode(u);}catch(e){}try{return new TextDecoder('big5').decode(u);}catch(e){return new TextDecoder().decode(u);}}
   function pw(p,salt){var h=sha(salt+'|'+p),z;for(z=0;z<1500;z++) h=sha(cat(h,u8(salt)));return hex(h);}
-  return {sha:function(x){return hex(sha(x));},hmac:hmac,chacha:chacha,chan:chan,rnd:rnd,pw:pw,relay:function(s){return hex(sha('wy-ctl|relay|'+s)).slice(0,32);},hex:hex};
+  /* 手機和大螢幕各出一把公開鑰匙，算出只有兩邊知道的密鑰（X25519）。時光膠囊的信經過公共連線服務時，別人看不到內容 */
+  var BI=typeof BigInt==='function'?BigInt:null,PP=null;
+  function un16(h){var r=new Uint8Array(h.length/2),z;for(z=0;z<r.length;z++) r[z]=parseInt(h.substr(z*2,2),16);return r;}
+  function x255(k,u){
+    if(!PP) PP=BI('0x7fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffed');var O=BI(0),I=BI(1),A24=BI(121665),P=PP;
+    function num(b){var h='',z;for(z=b.length-1;z>=0;z--) h+=(b[z]<16?'0':'')+b[z].toString(16);return BI('0x'+h);}
+    function md(x){x=x%P;return x<O?x+P:x;}
+    k=k.slice();k[0]&=248;k[31]=k[31]&127|64;u=u.slice();u[31]&=127;
+    var x1=md(num(u)),x2=I,z2=O,x3=x1,z3=I,sw=0,t,b,q;
+    for(t=254;t>=0;t--){b=k[t>>3]>>(t&7)&1;if(sw^b){q=x2;x2=x3;x3=q;q=z2;z2=z3;z3=q;}sw=b;var A=x2+z2,AA=A*A%P,B=md(x2-z2),BB=B*B%P,E=md(AA-BB),DA=md(x3-z3)*A%P,CB=(x3+z3)*B%P;q=DA+CB;x3=q*q%P;q=md(DA-CB);z3=x1*(q*q%P)%P;x2=AA*BB%P;z2=E*(AA+A24*E)%P;}
+    if(sw){x2=x3;z2=z3;}var r=I,e=P-BI(2),bs=e.toString(2);for(t=0;t<bs.length;t++){r=r*r%P;if(bs.charAt(t)==='1') r=r*z2%P;}
+    var h=(x2*r%P).toString(16);while(h.length<64) h='0'+h;return un16(h).reverse();
+  }
+  function pair(){if(!BI) return null;try{var s=new Uint8Array(32),b=new Uint8Array(32);crypto.getRandomValues(s);b[0]=9;return {s:hex(s),p:hex(x255(s,b))};}catch(e){return null;}}
+  function share(s,p){return chan('cap|'+hex(sha(x255(un16(s),un16(p)))));}
+  return {pair:pair,share:share,_x:x255,_un:un16,text:text,sha:function(x){return hex(sha(x));},hmac:hmac,chacha:chacha,chan:chan,rnd:rnd,pw:pw,relay:function(s){return hex(sha('wy-ctl|relay|'+s)).slice(0,32);},hex:hex};
+})();
+
+/* 時間長度：年、月、日、時、分、秒 */
+var DUR=(function(){
+  var U=['年','個月','天','小時','分鐘','秒'],MX=[99,999,9999,9999,9999,9999],DF=[1,0,0,0,0,0];
+  function norm(d){if(!Array.isArray(d)||d.length!==6) return null;var o=d.map(function(x,i){x=Math.floor(Number(x));return x>0?Math.min(MX[i],x):0;});return o.some(Boolean)?o:null;}
+  function add(t,d){d=norm(d)||DF;var x=new Date(t),k=x.getDate();if(d[0]||d[1]){x.setDate(1);x.setMonth(x.getMonth()+d[0]*12+d[1]);x.setDate(Math.min(k,new Date(x.getFullYear(),x.getMonth()+1,0).getDate()));}if(d[2]) x.setDate(x.getDate()+d[2]);return +x+(d[3]*3600+d[4]*60+d[5])*1000;}
+  function text(d){d=norm(d)||DF;if(d.join()==='1,0,0,0,0,0') return '一年';return d.map(function(n,i){return n?n+' '+U[i]:'';}).filter(Boolean).join(' ');}
+  function ago(a,b){var s=Math.max(1,(b-a)/1000),n;if(s>=350*86400){n=Math.round(s/31557600);return n===1?'一年':n+' 年';}if(s>=28*86400) return Math.max(1,Math.round(s/2629800))+' 個月';if(s>=86400) return Math.round(s/86400)+' 天';if(s>=3600) return Math.round(s/3600)+' 小時';if(s>=60) return Math.round(s/60)+' 分鐘';return Math.round(s)+' 秒';}
+  function sp(t){return (/^\d/.test(t)?' ':'')+t;}
+  function fine(d){d=norm(d)||DF;return !!(d[3]||d[4]||d[5]);}   /* 有用到時分秒：日期後面要寫幾點 */
+  function at(t,f){var d=new Date(t),z=function(n){return (n<10?'0':'')+n;};return d.getFullYear()+' 年 '+(d.getMonth()+1)+' 月 '+d.getDate()+' 日'+(f?' '+z(d.getHours())+':'+z(d.getMinutes())+':'+z(d.getSeconds()):'');}
+  return {U:U,L:['年','月','日','時','分','秒'],MX:MX,DF:DF,norm:norm,add:add,text:text,ago:ago,sp:sp,fine:fine,at:at};
 })();
 
 /* 簽名的壓縮與畫法（手機、大螢幕、主控台共用）：座標 0-250 × 0-125，一點兩個位元組 */
@@ -584,7 +618,7 @@ function h(t,a){
   for(i=2;i<arguments.length;i++) add(e,arguments[i]);return e;
 }
 function add(e,c){if(c==null||c===false) return;if(Array.isArray(c)) c.forEach(function(x){add(e,x);});else e.append(c);}
-var IC={stop:'M6 6h12v12H6z',live:'M4 5h16v11H4zM9 20h6M12 16v4M8 9h3M8 12h6',game:'M7 8h10a5 5 0 0 1 4.8 6.4c-.6 2-2.8 2.6-4.2 1.1L15.8 14H8.2l-1.8 1.5C5 17 2.800 16.400 2.200 14.400A5 5 0 0 1 7 8zM8 10v3M6.500 11.500h3M16 10.500v.1M18 12.500v.1',music:'M9 18V6l10-2v11M9 18a2.500 2.500 0 1 1-5 0 2.500 2.500 0 0 1 5 0zM19 15a2.500 2.500 0 1 1-5 0 2.500 2.500 0 0 1 5 0z',say:'M4 10v4h3l7 4V6l-7 4zM17.500 9a4 4 0 0 1 0 6M20 6.500a8 8 0 0 1 0 11',win:'M7 4h10v5a5 5 0 0 1-10 0zM7 6H4c0 3 1 4.500 3.300 4.800M17 6h3c0 3-1 4.500-3.300 4.800M12 14v4M8 20h8',all:'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z',
+var IC={mail:'M3 6h18v12H3zM3 7l9 7 9-7',stop:'M6 6h12v12H6z',live:'M4 5h16v11H4zM9 20h6M12 16v4M8 9h3M8 12h6',game:'M7 8h10a5 5 0 0 1 4.8 6.4c-.6 2-2.8 2.6-4.2 1.1L15.8 14H8.2l-1.8 1.5C5 17 2.800 16.400 2.200 14.400A5 5 0 0 1 7 8zM8 10v3M6.500 11.500h3M16 10.500v.1M18 12.500v.1',music:'M9 18V6l10-2v11M9 18a2.500 2.500 0 1 1-5 0 2.500 2.500 0 0 1 5 0zM19 15a2.500 2.500 0 1 1-5 0 2.500 2.500 0 0 1 5 0z',say:'M4 10v4h3l7 4V6l-7 4zM17.500 9a4 4 0 0 1 0 6M20 6.500a8 8 0 0 1 0 11',win:'M7 4h10v5a5 5 0 0 1-10 0zM7 6H4c0 3 1 4.500 3.300 4.800M17 6h3c0 3-1 4.500-3.300 4.800M12 14v4M8 20h8',all:'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z',
 vote:'M4 20V10M10 20V4M16 20v-7M21 20H3',flow:'M9 6h11M9 12h11M9 18h11M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2',prize:'M4 10h16v10H4zM3 7h18v3H3zM12 7v13M12 7C9 7 7 6 7.500 4.500S11 4 12 7c1-3 4-4 4.500-2.500S15 7 12 7z',people:'M9 11a3.500 3.500 0 1 0 0-7 3.500 3.500 0 0 0 0 7zM2.500 20c.3-4 3-6 6.500-6s6.200 2 6.500 6M16 4.500a3.500 3.500 0 0 1 0 6.500M18 14.500c2.200.8 3.300 2.700 3.500 5.500',fb:'M4 5h16v11H9l-5 4zM8 9h8M8 12h5',stat:'M4 4v16h16M8 16l4-5 3 3 5-7',phone:'M7 3h10v18H7zM11 18h2',text:'M4 7V4h16v3M12 4v16M8 20h8',set:'M4 7h9M17 7h3M4 12h3M11 12h9M4 17h10M18 17h2M15 5v4M9 10v4M16 15v4',end:'M5 21V4M5 4h12l-2 4 2 4H5',key:'M14 10a4 4 0 1 0-3.900 5L12 13h2v-2h2l1-1M8 11v.1M14 10l6 6v3h-3l-1-1',log:'M6 3h9l4 4v14H6zM9 9h6M9 13h7M9 17h5',disk:'M12 4v10M8 10l4 4 4-4M4 18v2h16v-2',me:'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4.500 20c.6-4 3.600-6 7.500-6s6.900 2 7.500 6',
 play:'M7 4l13 8-13 8z',pause:'M8 5v14M16 5v14',next:'M5 5l10 7-10 7zM18 5v14',prev:'M19 5L9 12l10 7zM6 5v14',left:'M15 5l-7 7 7 7',right:'M9 5l7 7-7 7',back:'M9 7H5V3M5 7a8 8 0 1 1-1 7',x:'M6 6l12 12M18 6L6 18',plus:'M12 5v14M5 12h14',minus:'M5 12h14',qr:'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 18h2v2h-2zM18 14h2M14 18v2',lock:'M6 11h12v9H6zM8.500 11V8a3.500 3.500 0 0 1 7 0v3',sun:'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 3v2M12 19v2M3 12h2M19 12h2M5.600 5.600l1.400 1.400M17 17l1.400 1.400M5.600 18.400L7 17M17 7l1.400-1.400',moon:'M20 14A8.500 8.500 0 0 1 10 4a8.500 8.500 0 1 0 10 10z',star:'M12 3l2.700 5.800 6.300.8-4.600 4.300 1.200 6.200L12 17l-5.600 3.100 1.200-6.200L3 9.600l6.300-.8z',dice:'M5 5h14v14H5zM9 9v.1M15 9v.1M12 12v.1M9 15v.1M15 15v.1',undo:'M8 5L4 9l4 4M4 9h9a6 6 0 0 1 0 12h-3',film:'M4 5h16v14H4zM8 5v14M16 5v14M4 10h4M4 14h4M16 10h4M16 14h4',spark:'M12 3v5M12 16v5M3 12h5M16 12h5M6 6l3 3M15 15l3 3M18 6l-3 3M9 15l-3 3',cup:'M6 4h12v6a6 6 0 0 1-12 0zM12 16v4M8 20h8',chart:'M5 20V9M12 20V4M19 20v-8',eye:'M2.500 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z',edit:'M4 20l1-4L16 5l3 3L8 19zM14 7l3 3',trash:'M5 7h14M9 7V4h6v3M7 7l1 13h8l1-13',search:'M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM16 16l5 5',bell:'M6 17V11a6 6 0 0 1 12 0v6l1.500 1.500h-15zM10 21h4',clock:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3.500 2',cur:'M4 4h16v4H4zM6 8v12M12 8v12M18 8v12M4 20h16'};
 function ic(n){var s=document.createElementNS('http://www.w3.org/2000/svg','svg'),p=document.createElementNS('http://www.w3.org/2000/svg','path');s.setAttribute('viewBox','0 0 24 24');s.setAttribute('class','i');s.setAttribute('aria-hidden','true');p.setAttribute('d',IC[n]||IC.star);s.append(p);return s;}
@@ -713,7 +747,7 @@ function showLogin(hi_,msg){
   (C.last?p:i).focus();
 }
 /* ==================== 主控台：外框與共用元件 ==================== */
-var PG={},ORDER=[['控場',['live','game','music','notice','party','vote','flow']],['資料',['winners','prizes','roster','wish','rate','fb','stats']],['設定',['phone','fort','words','set']],['管理',['end','acct','log','data','me']]];
+var PG={},ORDER=[['控場',['live','game','music','notice','party','vote','flow']],['資料',['winners','prizes','roster','wish','cap','hid','rate','fb','stats']],['設定',['phone','fort','words','set']],['管理',['end','acct','log','data','me']]];
 function page_(k,t,icn,perm,secs,fn){PG[k]={t:t,i:icn,p:perm,s:secs,f:fn};}
 function okPg(k){return PG[k]&&can(PG[k].p);}
 function badge(k){var L=ST.live;if(!L) return 0;if(k==='fb') return can('fb')?L.fb:0;return 0;}
@@ -728,7 +762,7 @@ function nav(){
   var s=$('side');s.textContent='';s.append(h('div',{class:'br'},ST.brand||'尾牙之夜',h('small',{text:'主控台'})));
   ORDER.forEach(function(g){var l=g[1].filter(okPg);if(!l.length) return;s.append(h('h3',{text:g[0]}));l.forEach(function(k){var b=badge(k);s.append(h('button',{type:'button',class:page===k?'on':'',onclick:function(){go(k);}},ic(PG[k].i),PG[k].t,b?h('span',{class:'bdg',text:b}):null));});});
 }
-function short(k){return ({all:'全部',live:'現場',game:'遊戲',music:'音樂',notice:'公告',winners:'中獎',vote:'投票',party:'同樂',rate:'評分',wish:'許願',fort:'籤詩',flow:'流程',prizes:'獎項',roster:'名單',fb:'回饋',stats:'統計',phone:'手機',words:'文字',set:'設定',end:'結束',acct:'帳號',log:'紀錄',data:'備份',me:'我的'})[k]||PG[k].t;}
+function short(k){return ({all:'全部',live:'現場',game:'遊戲',music:'音樂',notice:'公告',winners:'中獎',vote:'投票',party:'同樂',rate:'評分',wish:'許願',cap:'膠囊',hid:'隱藏版',fort:'籤詩',flow:'流程',prizes:'獎項',roster:'名單',fb:'回饋',stats:'統計',phone:'手機',words:'文字',set:'設定',end:'結束',acct:'帳號',log:'紀錄',data:'備份',me:'我的'})[k]||PG[k].t;}
 function menu(){
   var b=h('div'),w;ORDER.forEach(function(g){var l=g[1].filter(okPg);if(!l.length) return;b.append(h('h3',{class:'gh3',text:g[0]}),h('div',{class:'tl',css:'margin:10px 0 14px'},l.map(function(k){var n=badge(k);return h('button',{type:'button',onclick:function(){w.close();go(k);}},ic(PG[k].i),PG[k].t,n?h('span',{class:'bdg',css:'left:auto;right:8px;top:8px',text:n}):null);})));});
   w=dlg('全部功能',b,function(c){return [h('button',{class:'b',text:'關閉',onclick:c})];});w.firstChild.style.width='min(100%,720px)';
@@ -853,7 +887,7 @@ page_('live','現場抽獎','live','',['roster'],function(w){
   var rc=null;w.append(scr);
   if(L0){
     w.append(card('',chs,chp));
-    rc=h('div',{class:'rc'});w.append(h('div',{class:'lv'},card('',dg,mk,who,okb,kp,h('div',{class:'rw'},h('div',{class:'gr'},btn('電腦抽一位',function(){clearTimeout(setD.t);var st=!P().tier;return op('rand',{st:st}).then(function(r){DG=r.d.id;dgT=Date.now();draw();});},'w','dice')),h('div',{class:'gr'},btn('收起揭曉畫面',function(){clearTimeout(setD.t);DG='';draw();return fire('next');},'w','next'))),mk2),
+    rc=h('div',{class:'rc'});w.append(h('div',{class:'lv'},card('',dg,mk,who,okb,kp,h('div',{class:'rw'},h('div',{class:'gr'},btn('收起揭曉畫面',function(){clearTimeout(setD.t);DG='';draw();return fire('next');},'w','next'))),mk2),
       (rc.append(card('最近中獎',rec,btn('取消上一位',function(){var l=ST.live.w[0];if(!l){toast('還沒有中獎紀錄',1);return;}return ask('取消上一位中獎？',l[3]+'　'+l[2]+'（'+l[1]+'）\n'+l[4],'取消中獎','保留',1).then(function(y){if(y) return op('undo');});},'d','undo'))),rc)));
   }else w.append(card('最近中獎',rec));
   var qa=h('div',{class:'qa'});if(can('show')) (rc||w).append(card('大螢幕快捷',qa));
@@ -1027,7 +1061,7 @@ page_('winners','中獎與領獎','win',['claim','live','data'],['winners'],func
   on('winners prizes live',function(){var s={},v=st;ST.winners.forEach(function(x){s[x[3]]=1;});var l=Object.keys(s).sort();if(ss.l_!==l.join()){ss.l_=l.join();ss.textContent='';[['','全部店別']].concat(l.map(function(z){return [z,z];})).forEach(function(o){ss.append(h('option',{value:o[0],text:o[1]}));});ss.value=v;}var sg=HS.winners+HS.prizes;if(R.s===sg) return;R.s=sg;R();});
 });
 /* ---------- 獎項 ---------- */
-page_('prizes','獎項','prize','prize',['defs','vals','secrets','showcase'],function(w){
+page_('prizes','獎項','prize','prize',['defs','vals','secrets'],function(w){
   var top_=h('div',{class:'pgs'}),q=inp('',{type:'search',placeholder:'搜尋店別或獎品'}),ls=h('div',{class:'pgs'}),open_={},eye=false,dl_=h('datalist',{id:'dlS'});w.append(dl_);
   var g=inp('',{maxlength:'20',list:'dlS',placeholder:'店別'}),n=inp('',{maxlength:'30',placeholder:'獎品名'}),c=inp('1',{type:'number',min:'1',max:'999',inputmode:'numeric'}),tx=h('textarea',{rows:'5',placeholder:'店別　獎品名　數量\n可以直接從 Excel 複製三欄貼上'}),pv=h('p',{class:'nt'});
   w.append(top_,card('新增小獎',h('div',{class:'g3'},fld('店別',g),fld('獎品名',n),fld('數量',c)),btn('新增',function(){return fire('pzadd',{g:g.value,n:n.value,q:+c.value}).then(function(r){if(r){n.value='';c.value='1';n.focus();}});},'p','plus')),h('div',null,q),ls,
@@ -1051,9 +1085,8 @@ page_('prizes','獎項','prize','prize',['defs','vals','secrets','showcase'],fun
   on('secrets',function(){if(sb.contains(document.activeElement)&&document.activeElement.tagName!=='BUTTON') return;sb.textContent='';ST.secrets.l.forEach(function(x){
     function I(v,k,a){var e=inp(v,a);e.addEventListener('change',function(){var o={id:x.id};o[k]=e.value;fire('secset',o,{quiet:1});});return e;}
     sb.append(h('div',{class:'li',css:'display:grid;gap:10px'},h('div',{class:'g3'},fld('代碼',I(x.c,'c',{maxlength:'6',inputmode:'numeric'})),fld('獎項名稱',I(x.l,'l',{maxlength:'20'})),fld('名額',I(x.q,'q',{type:'number',min:'0',max:'999'}))),h('div',{class:'g3'},fld('動畫',sel(ST.secrets.st,x.s,function(v){fire('secset',{id:x.id,s:v},{quiet:1});})),fld('強度',sel([['1','小小驚喜'],['2','浮誇'],['3','爆炸浮誇']],String(x.v),function(v){fire('secset',{id:x.id,lv:+v},{quiet:1});})),h('div',{class:'rw',css:'align-self:end'},btn('觸發',function(){return ask('觸發「'+x.l+'」？','大螢幕會播動畫並切到這個加碼獎項。','觸發').then(function(y){if(y) return fire('secret',{id:x.id});});},'p s'),btn('預覽',function(){return fire('secret',{id:x.id,pv:1});},'s'),btn('刪除',function(){return ask('刪除這組加碼？','','刪除','取消',1).then(function(y){if(y) return fire('secset',{v:'del',id:x.id});});},'s d')))));});});
-  var sh=card('獎品一覽表',h('p',{class:'nt',text:'按「獎品一覽」時，大螢幕和手機顯示的清單'})),shb=h('div',{class:'ls'});sh.append(shb,h('div',{class:'rw'},btn('新增獎品',function(){return fire('scset',{v:'add',n:'新獎品',q:1});},'','plus'),btn('從獎項帶入',function(){return fire('scset',{v:'import'});})));w.append(sh);
-  on('showcase',function(){if(shb.contains(document.activeElement)&&document.activeElement.tagName==='INPUT') return;shb.textContent='';if(!ST.showcase.length) shb.append(empty('還沒有獎品'));ST.showcase.forEach(function(x){function I(v,k,a){var e=inp(v,a);e.addEventListener('change',function(){var o={id:x[0]};o[k]=e.value;fire('scset',o,{quiet:1});});return e;}
-    shb.append(h('div',{class:'li'},h('div',{class:'m'},I(x[1],'n',{maxlength:'30','aria-label':'獎品'})),h('div',{css:'width:92px;flex:none'},I(x[2],'q',{type:'number',min:'0','aria-label':'數量'})),h('div',{class:'m'},I(x[3],'t',{maxlength:'24',placeholder:'備註','aria-label':'備註'})),h('button',{type:'button',class:'sb','aria-label':'刪除',onclick:function(){fire('scset',{v:'del',id:x[0]},{quiet:1});}},ic('trash'))));});});
+  var sh=card('獎品一覽表',h('p',{class:'nt',text:'大螢幕的一覽表和手機的獎品清單，直接顯示下面各店小獎的全部獎品，同名的合併數量，改了會自動更新。'}));w.insertBefore(sh,top_.nextSibling);
+  if(can('show')) sh.append(h('div',{class:'rw'},btn('在大螢幕開啟',function(){return fire('showcase',{v:1});},'p','prize'),btn('上一頁',function(){return fire('showcase',{v:'pg',d:-1},{quiet:1});}),btn('下一頁',function(){return fire('showcase',{v:'pg',d:1},{quiet:1});}),btn('收起',function(){return fire('showcase',{v:0},{quiet:1});})));
   mset(w,[['揭曉方式',['tierLook','revStyle','revLevel','revCount','revGrand','revMaskOn','revMaskTxt','revMaskStar','revMaskPre','revHide','allowDup','grandPreview','revPreview']]]);
 });
 function main_(){return $('pg');}
@@ -1151,7 +1184,7 @@ page_('end','活動結束','end','end',['defs','vals'],function(w){
 });
 
 /* ---------- 帳號權限 ---------- */
-var PN={live:['抽獎操作','輸入員編、記錄中獎、切換獎項、名額'],show:['大螢幕畫面','進場、轉場、公告、倒數、投票、流程表'],game:['遊戲','開關遊戲、倒數、遊戲文字'],music:['音樂音效','播放、音量、音效、語音播報'],prize:['獎項','新增修改獎項，看得到大獎名稱'],roster:['名單','新增、修改、刪除、匯入'],claim:['中獎與領獎','領獎打勾、移除中獎、匯出名單'],phone:['手機','手機介面、文字大小、響鈴、在線名單'],look:['文字與外觀','跑馬燈、字體、動畫等設定'],fb:['回饋','查看與標記手機回饋'],data:['備份與清除','還原點、備份、清空紀錄'],end:['活動結束','播放片尾、結束活動'],acct:['帳號與權限','新增帳號、改權限、看操作紀錄']};
+var PN={live:['抽獎操作','輸入員編、記錄中獎、切換獎項、名額'],show:['大螢幕畫面','進場、轉場、公告、倒數、投票、流程表'],game:['遊戲','開關遊戲、倒數、遊戲文字'],music:['音樂音效','播放、音量、音效、語音播報'],prize:['獎項','新增修改獎項，看得到大獎名稱'],roster:['名單','新增、修改、刪除、匯入'],claim:['中獎與領獎','領獎打勾、移除中獎、匯出名單'],phone:['手機','手機介面、文字大小、響鈴、在線名單'],look:['文字與外觀','跑馬燈、字體、動畫等設定'],fb:['回饋','查看與標記手機回饋'],data:['備份與清除','還原點、備份、清空紀錄'],end:['活動結束','播放片尾、結束活動'],hid:['隱藏版驗證碼','產生、傳送、收回隱藏版主題的驗證碼'],acct:['帳號與權限','新增帳號、改權限、看操作紀錄']};
 page_('acct','帳號權限','key','acct',['acct','roster'],function(w){
   var id=inp('',{maxlength:'6',inputmode:'numeric',placeholder:'6 位數'}),nm=inp('',{maxlength:'12',placeholder:'可留空，會從名單帶入'}),rl='host',ls=h('div',{class:'pgs'}),se=card('目前登入的裝置'),rs=h('div');
   w.append(card('新增帳號',h('div',{class:'g3'},fld('員工編號',id),fld('名字',nm),h('div',{class:'f'},h('span',{text:'身分'}),rs)),h('p',{class:'nt',text:'預設密碼是員編末三碼，第一次登入會提醒更改。'}),btn('新增',function(){return op('acset',{v:'add',id:id.value.trim(),n:nm.value,r:rl}).then(function(){id.value='';nm.value='';},function(){});},'p','plus')),ls,se);
@@ -1243,7 +1276,7 @@ page_('party','同樂活動','spark','show',['party','defs','vals'],function(w){
     cn.textContent=P.cg.n?'今晚一共送出 '+P.cg.n+' 個恭喜':'有人中獎後，其他人可以在手機上按「恭喜」，得主會看到人數。';cb.textContent='';P.cg.l.forEach(function(x,i){cb.append(h('div',{class:'li'},h('b',{css:'width:2em;color:var(--pri)',text:String(i+1)}),h('div',{class:'m'},h('b',{text:x[0]}),h('small',{text:[x[1],x[2]].filter(Boolean).join('　')})),h('b',{text:x[3]+' 個恭喜'})));});
   }
   on('party',R);var iv=setInterval(function(){if(!w.isConnected){clearInterval(iv);return;}R();},1000);
-  mset(w,[['手機上要開放哪些功能',['pyMu','pyBg','pyAv','pyAp','pyFt','pyYr','pyPh','pyCd','pyCg','pySg','pyWs','pyTu']],['年資紀念的祝福文字',['pyTy0','pyTy5','pyTy10','pyTy15','pyTy20']]]);
+  mset(w,[['手機上要開放哪些功能',['pyMu','pyBg','pyAv','pyAp','pyFt','pyYr','pyPh','pyCd','pyCg','pySg','pyWs','pyTc','pyHd','pyTu']],['年資紀念的祝福文字',['pyTy0','pyTy5','pyTy10','pyTy15','pyTy20']]]);
 });
 
 /* ---------- 滿意度 ---------- */
@@ -1283,6 +1316,31 @@ page_('wish','明年許願池','star','fb',['wish'],function(w){
   on('wish',R);
 });
 
+/* ---------- 時光膠囊 ---------- */
+page_('cap','時光膠囊','mail','fb',['cap'],function(w){
+  var tp=h('p',{class:'nt',css:'font-size:1rem'}),D=can('data'),tab='w',q=inp('',{type:'search',placeholder:'搜尋姓名、員編或店別'}),ls=h('div',{class:'ls'}),pgN=0,pgT=h('span',{class:'nt'}),last='',tm=0,fi=h('input',{type:'file',accept:'.csv,.txt,text/csv,text/plain',hidden:true,'aria-label':'選擇時光膠囊檔案'});
+  function L_(){return op('cap',{v:'list',w:tab,q:q.value.trim(),p:pgN},{quiet:1}).then(function(r){var d=r.d,m=Math.max(1,Math.ceil(d.n/30));if(pgN>=m&&pgN){pgN=m-1;return L_();}ls.textContent='';if(!d.n) ls.append(empty(q.value.trim()?'沒有符合的人':tab==='w'?'還沒有人寫信':'還沒有開放打開的信'));
+      d.l.forEach(function(x){var t=new Date(x[3]);ls.append(h('div',{class:'li'},h('div',{class:'m'},h('b',{text:x[1]||x[0]}),h('small',{text:[x[2],x[0],t.getFullYear()+'/'+(t.getMonth()+1)+'/'+t.getDate()+' '+hm(x[3]),x[5],tab==='w'?(x[4]?'改過 '+x[4]+' 次':''):(x[4]?'看過了':'還沒看')].filter(Boolean).join('　')})),D?h('button',{type:'button',class:'sb','aria-label':'刪除這封信',onclick:function(){ask('刪除這封信？',(x[2]+'　'+x[1]).trim()+'　刪除後無法復原。','刪除','取消',1).then(function(y){if(y) fire('cap',{v:'del',id:x[0],w:tab}).then(L_);});}},ic('trash')):null));});
+      pgT.textContent='第 '+(pgN+1)+' / '+m+' 頁';pb.hidden=m<2;},function(){});}
+  var pb=h('div',{class:'rw'},btn('上一頁',function(){if(pgN){pgN--;return L_();}},'s'),pgT,btn('下一頁',function(){pgN++;return L_();},'s'));pb.hidden=true;
+  function down(){var R=[],H='';function nx(p){return op('cap',{v:'csv',p:p},{quiet:1}).then(function(r){H=r.d.h;R=R.concat(r.d.l);if((p+1)*80<r.d.n) return nx(p+1);});}return nx(0).then(function(){dl('時光膠囊_'+stamp()+'.csv','\uFEFF'+[H].concat(R).join('\r\n')+'\r\n','text/csv');toast('已下載 '+R.length+' 封信');},function(){});}
+  fi.addEventListener('change',function(){var f=fi.files[0];if(!f) return;f.arrayBuffer().then(function(b){fi.value='';var t=CX.text(b);return op('cap',{v:'imp',t:t,dry:1},{big:1}).then(function(r){return ask('開放這些信？',r.d.m+'\n上傳後，這些同仁登入手機頁就會看到自己之前寫的信。','上傳並開放');}).then(function(y){if(y) return op('cap',{v:'imp',t:t},{big:1}).then(function(){tab='o';sg.sync();L_();});});}).catch(function(){});});
+  var b1=btn('下載全部的信',down,'p','disk'),b2=btn('上傳之前的信',function(){fi.click();},'','plus'),b3=btn('開放給大家看',function(){return ask('現在就開放？','收到的 '+ST.cap.n+' 封信會馬上出現在同仁的手機上，不用等時間到。','開放','取消',1).then(function(y){if(y) return fire('cap',{v:'open'}).then(L_);});});
+  w.append(card('',tp,D?h('div',{class:'rw'},b1,b2,b3):h('p',{class:'nt',text:'下載、上傳和刪除需要「備份與清除」權限。'}),fi,h('p',{class:'nt',text:'時間到的時候，大螢幕的抽獎頁要開著，信才會自動送到本人的手機。如果要隔很久才打開，活動結束後先下載收好，之後匯入員工名單再上傳，信就會出現。這裡不顯示信的內容。'})));
+  /* 多久後打開 */
+  var ci=DUR.L.map(function(t,i){return h('input',{type:'number',inputmode:'numeric',min:'0',max:String(DUR.MX[i]),id:'cu'+i,disabled:!D});}),cp=h('p',{class:'nt'}),self_=0,ct=tgl('同仁寫信時可以自己選時間長度',function(){return ST.cap&&ST.cap.cs;},function(v){self_=v?1:0;put(ST.cap.cu,1);},'打開後，手機的寫信頁會多出一樣的六格'),cg=h('div',{class:'cug'},ci.map(function(e,i){return h('label',{'for':'cu'+i},e,h('span',{text:DUR.L[i]}));}));
+  function rd_(){return DUR.norm(ci.map(function(e){return e.value;}));}
+  function pv(){var d=rd_();cp.textContent=d?'現在寫的信，會在 '+DUR.at(DUR.add(now(),d),DUR.fine(d))+' 打開。':'至少要有一格大於 0。';}
+  function put(d,q){if(!d){toast('至少要有一格大於 0',1);return;}var s=ct.lastChild.getAttribute('aria-checked')==='true'?1:0;return op('cap',{v:'dur',d:d,cs:s,dry:1},{quiet:1}).then(function(r){return r.d.n&&!q?ask('改成 '+DUR.text(d)+'？','已經收到的信有 '+r.d.n+' 封時間已經到了，按下去會馬上打開，送到同仁的手機。','改，並馬上打開','取消',1):true;}).then(function(y){if(y) return op('cap',{v:'dur',d:d,cs:s}).then(L_);},function(){});}
+  ci.forEach(function(e){e.addEventListener('input',pv);});
+  w.append(card('寫好之後，多久可以打開',cg,cp,D?h('div',{class:'rw'},[['1 年',[1,0,0,0,0,0]],['1 個月',[0,1,0,0,0,0]],['1 天',[0,0,1,0,0,0]],['1 小時',[0,0,0,1,0,0]],['30 秒',[0,0,0,0,0,30]]].map(function(x){return btn(x[0],function(){ci.forEach(function(e,i){e.value=x[1][i];});pv();},'s');})):null,D?btn('儲存時間長度',function(){return put(rd_());},'p'):null,D?ct:null,h('p',{class:'nt',text:'還沒打開的信會跟著新的時間走；同仁自己選過時間的信不受影響。'})));
+  var sg=seg([['w','收到的信'],['o','已開放的信']],function(){return tab;},function(v){tab=v;pgN=0;L_();});
+  q.addEventListener('input',function(){clearTimeout(tm);tm=setTimeout(function(){pgN=0;L_();},260);});
+  w.append(card('',sg,q,ls,pb,D?btn('清空這一類',function(){return ask('全部清空？',(tab==='w'?'收到的 '+ST.cap.n:'已開放的 '+ST.cap.o)+' 封信會刪除，無法復原。建議先下載。','全部清空','取消',1).then(function(y){if(y) return fire('cap',{v:'clear',w:tab}).then(L_);});},'d'):null));
+  var cS='';function R(){var v=ST.cap;if(!v) return;ct.sync();var cz=v.cu.join();if(cz!==cS&&ci.indexOf(document.activeElement)<0){cS=cz;ci.forEach(function(e,i){e.value=v.cu[i];});pv();}tp.textContent=(v.on?'':'手機的時光膠囊目前是關閉的。')+'收到 '+v.n+' 封信'+(v.n?v.nd?'，有 '+v.nd+' 封還沒下載':'，都下載過了':'')+'。'+(v.o?'已開放 '+v.o+' 封，'+v.r+' 人看過。':'');b1.disabled=b3.disabled=!v.n;var k=JSON.stringify([v.n,v.o,v.r]);if(k!==last){last=k;if(!pgN) L_();}}
+  on('cap',R);
+});
+
 /* ---------- 運勢籤：每一首都看得到、改得動 ---------- */
 page_('fort','運勢籤','star','show',['fort'],function(w){
   var q=inp('',{type:'search',placeholder:'搜尋籤詩'}),sm=h('p',{class:'nt'}),ls=h('div',{class:'ftl'}),rs,A=inp('',{maxlength:'14',placeholder:'上句，例如：今晚坐得穩'}),B=inp('',{maxlength:'14',placeholder:'下句，例如：驚喜自然來'}),V='',vs=h('div'),rows={},ws=h('div',{class:'g3'}),wa={};
@@ -1302,6 +1360,29 @@ page_('fort','運勢籤','star','show',['fort'],function(w){
     Object.keys(wa).forEach(function(z){if(document.activeElement!==wa[z]) wa[z].value=F.w[z].join('\n');});
   }
   q.addEventListener('input',R);on('fort',R);
+});
+
+/* ---------- 隱藏版驗證碼：輸入員編產生一組，再用公告單獨傳給本人 ---------- */
+page_('hid','隱藏版驗證碼','lock','hid',['hid'],function(w){
+  var id=inp('',{maxlength:'6',inputmode:'numeric',pattern:'[0-9]*',placeholder:'6 位數員工編號',enterkeyhint:'go'}),tp=h('p',{class:'nt'}),box=h('div',{class:'hkb',hidden:true}),cur_=null,ls=h('div',{class:'ls'}),q=inp('',{type:'search',placeholder:'搜尋員編、姓名、店別或驗證碼'}),v2='',pgN=0,pgT=h('span',{class:'nt'}),last='',tm=0;
+  function st(r){return r[7]?['已啟用　'+hm(r[7]),'ok']:r[6]?['已看到公告，還沒啟用　'+hm(r[6]),'']:r[5]?['已傳送，等他打開網頁　'+hm(r[5]),'']:['還沒傳送','bad'];}
+  function gen(nw){var v=id.value.replace(/[０-９]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-65248);}).replace(/\D/g,'');id.value=v;if(v.length!==6){toast('請輸入 6 碼員工編號',1);id.focus();return;}return op('hid',{v:'gen',id:v,nw:nw?1:0}).then(function(r){show(r.d);if(!pgN) L_();},function(){});}
+  function send(r){return op('hid',{v:'send',id:r[0]}).then(function(x){if(cur_&&cur_[0]===r[0]) show(x.d);L_();},function(){});}
+  function show(r){cur_=r;box.textContent='';box.hidden=!r;if(!r) return;var s=st(r),cd=h('p',{class:'hkc','aria-label':'驗證碼 '+r[3].split('').join(' ')},r[3].split('').map(function(c){return h('span',{text:c});}));
+    box.append(h('div',{class:'hkn'},h('b',{text:r[1]||r[0]}),h('small',{text:[r[2],r[0],r[9]?'在線上':'不在線上'].filter(Boolean).join('　')})),cd,h('p',{class:'nt '+s[1],text:s[0]}),
+      h('div',{class:'rw'},btn(r[5]?'再傳一次給他':'傳給 '+(r[1]||'本人'),function(){return send(cur_);},'p','mail'),btn('複製',function(){copy(r[3]);})),
+      h('div',{class:'rw'},btn('換一組新的',function(){return ask('換一組新的驗證碼？',r[7]?(r[1]||r[0])+' 已經啟用。換新之後，他的隱藏版會先鎖起來，要輸入新的驗證碼才能再用。':'舊的 '+r[3]+' 會立刻失效。','換新','取消',1).then(function(y){if(y){id.value=r[0];return gen(1);}});},'s'),btn('收回',function(){return ask('收回這組驗證碼？',(r[1]||r[0])+'　'+r[3]+(r[7]?'\n他的隱藏版主題會鎖回去。':'\n這組驗證碼會失效。'),'收回','取消',1).then(function(y){if(y) return op('hid',{v:'del',id:r[0]}).then(function(){show(null);L_();},function(){});});},'s d')));
+  }
+  function L_(){return op('hid',{v:'list',q:q.value.trim(),v2:v2,p:pgN},{quiet:1}).then(function(r){var d=r.d,m=Math.max(1,Math.ceil(d.n/30));if(pgN>=m&&pgN){pgN=m-1;return L_();}ls.textContent='';if(!d.n) ls.append(empty(q.value.trim()||v2?'沒有符合的人':'還沒有產生過驗證碼'));
+      d.l.forEach(function(x){var s=st(x);ls.append(h('div',{class:'li'},h('button',{type:'button',class:'m hkl',onclick:function(){id.value=x[0];show(x);box.scrollIntoView({block:'center',behavior:'smooth'});}},h('b',{text:x[1]||x[0]}),h('small',{text:[x[2],x[0]].filter(Boolean).join('　')}),h('small',{class:s[1],text:s[0]})),h('b',{class:'hks',text:x[3]}),x[7]?null:h('button',{type:'button',class:'sb','aria-label':'傳給 '+(x[1]||x[0]),onclick:function(e){run(e.currentTarget,send(x));}},ic('mail'))));});
+      pgT.textContent='第 '+(pgN+1)+' / '+m+' 頁';pb.hidden=m<2;},function(){});}
+  var pb=h('div',{class:'rw'},btn('上一頁',function(){if(pgN){pgN--;return L_();}},'s'),pgT,btn('下一頁',function(){pgN++;return L_();},'s'));pb.hidden=true;
+  id.addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.isComposing) gen();});id.addEventListener('input',function(){if(cur_&&id.value!==cur_[0]) show(null);});
+  q.addEventListener('input',function(){clearTimeout(tm);tm=setTimeout(function(){pgN=0;L_();},260);});
+  w.append(card('產生驗證碼',tp,fld('員工編號',id),btn('產生驗證碼',function(){return gen();},'p w','lock'),box,h('p',{class:'nt',text:'每個人的驗證碼都不一樣，別人拿去輸入不會過。按「傳給他」會用公告單獨送到他的手機，其他人看不到。產生前請先確認他已經追蹤你的 IG，網頁沒辦法自動查。'})),
+    card('發出去的驗證碼',seg([['','全部'],['n','沒傳送'],['s','已傳送'],['u','已啟用']],function(){return v2;},function(v){v2=v;pgN=0;L_();}),q,ls,pb));
+  function R(){var v=ST.hid;if(!v) return;tp.textContent=(v.on?'':'手機的隱藏版主題目前是關閉的。')+'已產生 '+v.n+' 組，傳送 '+v.s+' 組，啟用 '+v.u+' 人。';var k=JSON.stringify(v);if(k!==last){last=k;L_();if(cur_) op('hid',{v:'get',id:cur_[0]},{quiet:1,mute:1}).then(function(r){if(cur_&&r.d&&r.d[0]===cur_[0]&&!r.d[8]) show(r.d);},function(){});}}
+  on('hid',R);
 });
 
 </script>
